@@ -1,0 +1,41 @@
+# Hoja de evidencia
+
+Tareas 0.8, 1.E y 2.E. Complementa la [bitácora de IA](bitacora-ia.md).
+Los enlaces a grabaciones de Teams no están en el repo: cada responsable los pega en la columna correspondiente. No inventar enlaces.
+
+## 1. Registro de reuniones y grabaciones (Teams)
+
+| Fecha | Reunión | Fase | Enlace a la grabación | Responsable del registro | Estado |
+|---|---|---|---|---|---|
+| — | Reunión de arranque: roles, calendario y canal (0.1) | 0 | *pendiente de enlace* | Mirna | Tarea 0.1 marcada Hecha en la hoja |
+| — | Sesión de lectura y planeación (Fase 1) | 1 | *pendiente* | Mirna | |
+| — | Sesión de modelo dimensional (Fase 2) | 2 | *pendiente* | Mirna | |
+
+## 2. Evidencia por entregable
+
+| Entregable | Evidencia en el repo | Fase | Estado |
+|---|---|---|---|
+| Integridad de datos | `scripts/verificar_hashes.ps1`, `evidence/resultados_pruebas/0.7-verificacion-hashes.md` | 0–1 | Completa |
+| Entorno Fabric | `evidence/resultados_pruebas/0.5-prueba-de-humo.md` | 0 | Completa |
+| Lectura y reglas | `docs/contexto/hallazgos.md`, `docs/contexto/perfilado.md` | 1–2 | Completa |
+| Requisitos | `docs/plan/matriz-requisitos.md` | 1 | Completa |
+| Propuesta comercial | `docs/comercial/alcance-y-exclusiones.md` (borrador; falta propuesta y cotización, tarea 1.4) | 1 | Parcial |
+| Modelo dimensional | `docs/arquitectura/`, `fabric/sql/ddl/`, `fabric/sql/control/` | 2 | Completa (falta ejecución en el Lakehouse con captura) |
+| Capas y esquemas | `docs/arquitectura/capas-y-nomenclatura.md`, `fabric/sql/bronze/` | 3 | En curso |
+| Cargas, calidad, tablero, observaciones, consulta IA y agente | — | 3–8 | Sin iniciar |
+
+## 3. Cierre por fase
+
+| Fase | Consolidada (x.E) | Fecha | Pendientes para cerrar |
+|---|---|---|---|
+| 1 | Sí, ver [bitácora](bitacora-ia.md) | 2026-12-01 | Enlace de la grabación; completar prompts reconstruidos |
+| 2 | Sí, ver [bitácora](bitacora-ia.md) | 2026-12-01 | Completar prompts reconstruidos (2.2 a 2.7); captura de la ejecución de DDL |
+| 3 | No | — | Abrir al cerrar la Fase 3 (3.E) |
+
+## 4. Tiempos reales (el reto pide registrarlos)
+
+| Medición | Valor | Fuente |
+|---|---|---|
+| Verificación de 17 archivos contra el manifiesto | *registrar* | `scripts/verificar_hashes.ps1` |
+| Carga inicial (4.9 M líneas) | *registrar en la Fase 3* | `etl_ejecucion` |
+| Carga incremental (100 k líneas) | *registrar en la Fase 3* | `etl_ejecucion` |
