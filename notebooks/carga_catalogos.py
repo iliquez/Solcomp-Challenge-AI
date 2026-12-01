@@ -26,7 +26,7 @@ _usuario = (USUARIO or "").strip() or "trusted-service-user"
 
 
 def nombre_staging(origen, fuente):
-    return f"stg_{origen}_" + "".join(p.capitalize() for p in fuente.split("_"))
+    return f"stg_{origen}_{fuente}".lower()      # Spark guarda los nombres de tabla en minusculas: se usa snake_case
 
 
 def sha256(ruta):

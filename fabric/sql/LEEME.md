@@ -8,7 +8,7 @@ Scripts idempotentes de las tareas 2.5 (tablas de control, capa **silver**) y 2.
 
 | Carpeta | Archivo | Qué hace |
 |---|---|---|
-| `bronze/` | `00_esquema_bronze.sql` | Crea el esquema `bronze` (staging); sus tablas `stg_<origen>_<Fuente>` las crea la carga. Ver [`capas-y-nomenclatura.md`](../../docs/arquitectura/capas-y-nomenclatura.md) |
+| `bronze/` | `00_esquema_bronze.sql` | Crea el esquema `bronze` (staging); sus tablas `stg_<origen>_<fuente>` las crea la carga. Ver [`capas-y-nomenclatura.md`](../../docs/arquitectura/capas-y-nomenclatura.md) |
 | `control/` | `00_esquema_silver.sql` | Crea el esquema `silver` |
 | | `01_etl_lote.sql`, `02_etl_ejecucion.sql`, `03_dq_rechazos.sql` | Crean las tablas de control en `silver` (Spark SQL) |
 | `ddl/` | `00_esquema_gold.sql` | Crea el esquema `gold` |
