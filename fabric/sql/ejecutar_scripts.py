@@ -1,7 +1,7 @@
-# Ejecuta, en orden, los scripts de fabric/sql/control (2.5, capa silver) y fabric/sql/ddl (2.7, capa gold) desde un
-# notebook de Fabric.
+# Ejecuta, en orden, los scripts de fabric/sql/bronze (3.1, esquema bronze), fabric/sql/control (2.5, capa silver) y
+# fabric/sql/ddl (2.7, capa gold) desde un notebook de Fabric.
 #
-# Uso: copiar las carpetas control/ y ddl/ a Files/scripts/ del Lakehouse lh_gastos (por ejemplo con el explorador
+# Uso: copiar las carpetas bronze/, control/ y ddl/ a Files/scripts/ del Lakehouse lh_gastos (por ejemplo con el explorador
 # de OneLake) y ejecutar este archivo en un notebook PySpark con lh_gastos como Lakehouse predeterminado.
 # Los archivos .sql se ejecutan con spark.sql (un comando por archivo) y los .py se ejecutan tal cual.
 # Es idempotente: se puede volver a ejecutar sin cambiar nada.
@@ -12,9 +12,9 @@ USUARIO = ""    # usuario que queda en UsuarioCreacion; si esta vacio se usa tru
 import os
 import re
 
-BASE = "/lakehouse/default/Files/scripts"      # carpeta con control/ y ddl/
-CARPETAS = ["control", "ddl"]                  # orden: primero control (silver), luego el modelo (gold)
-REEMPLAZOS = {}                                # solo para pruebas, por ejemplo {"gold": "zz_gold", "silver": "zz_silver"}
+BASE = "/lakehouse/default/Files/scripts"      # carpeta con bronze/, control/ y ddl/
+CARPETAS = ["bronze", "control", "ddl"]        # orden: bronze, control (silver) y el modelo (gold)
+REEMPLAZOS = {}                                # solo para pruebas, por ejemplo {"gold": "zz_gold", "silver": "zz_silver", "bronze": "zz_bronze"}
 
 _usuario = (USUARIO or "").strip() or "trusted-service-user"
 

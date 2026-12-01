@@ -8,6 +8,7 @@ Scripts idempotentes de las tareas 2.5 (tablas de control, capa **silver**) y 2.
 
 | Carpeta | Archivo | Qué hace |
 |---|---|---|
+| `bronze/` | `00_esquema_bronze.sql` | Crea el esquema `bronze` (staging); sus tablas `stg_<origen>_<Fuente>` las crea la carga. Ver [`capas-y-nomenclatura.md`](../../docs/arquitectura/capas-y-nomenclatura.md) |
 | `control/` | `00_esquema_silver.sql` | Crea el esquema `silver` |
 | | `01_etl_lote.sql`, `02_etl_ejecucion.sql`, `03_dq_rechazos.sql` | Crean las tablas de control en `silver` (Spark SQL) |
 | `ddl/` | `00_esquema_gold.sql` | Crea el esquema `gold` |
@@ -16,7 +17,7 @@ Scripts idempotentes de las tareas 2.5 (tablas de control, capa **silver**) y 2.
 | | `04_miembros_desconocido_y_listas_cortas.py` | Inserta el miembro -1 de cada dimensión y los valores Vigente, Anulado y Gasto |
 | | `05_dim_fecha.sql` | Genera `dim_fecha` (2024-01-01 a 2026-12-31) |
 
-**Cómo ejecutarlos:** copiar `control/` y `ddl/` a `Files/scripts/` del Lakehouse y ejecutar [`ejecutar_scripts.py`](ejecutar_scripts.py) en un notebook PySpark con `lh_gastos` como Lakehouse predeterminado. Los `.sql` llevan un solo comando cada uno; también se pueden pegar uno a uno en celdas `%%sql` (en `05_dim_fecha.sql`, reemplazar antes `{{usuario}}`).
+**Cómo ejecutarlos:** copiar `bronze/`, `control/` y `ddl/` a `Files/scripts/` del Lakehouse y ejecutar [`ejecutar_scripts.py`](ejecutar_scripts.py) en un notebook PySpark con `lh_gastos` como Lakehouse predeterminado. Los `.sql` llevan un solo comando cada uno; también se pueden pegar uno a uno en celdas `%%sql` (en `05_dim_fecha.sql`, reemplazar antes `{{usuario}}`).
 
 **Parámetro `USUARIO`:** es la primera variable de `ejecutar_scripts.py` (marcar la celda como "parameter cell"). Define el valor de `UsuarioCreacion`; si queda vacío se usa `trusted-service-user`. Las cargas deben usar el mismo parámetro para `UsuarioCarga`.
 
