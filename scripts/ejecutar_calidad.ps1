@@ -8,16 +8,18 @@ no hace falta sqlcmd ni pyodbc). El token se pide al vuelo con `az account get-a
 Uso (desde la raiz del repo, en Windows PowerShell, no en pwsh):
   powershell -NoProfile -File .\scripts\ejecutar_calidad.ps1
   powershell -NoProfile -File .\scripts\ejecutar_calidad.ps1 -Archivo 04_huerfanos_y_unicidad.sql
+  powershell -NoProfile -File .\scripts\ejecutar_calidad.ps1 -Carpeta metricas   # tarea 3.6: metricas de referencia
 El servidor es el "SQL connection string" del endpoint SQL de lh_gastos (Fabric > lh_gastos > Configuracion).
 #>
 param(
     [string]$Servidor = "en5zcnxv6hme7e6qx6gjpovnmy-3i62wl3kcmaupexrzgbvlk5tky.datawarehouse.fabric.microsoft.com",
     [string]$Base = "lh_gastos",
-    [string]$Archivo = "",                      # un solo .sql de fabric/sql/calidad; vacio = todos
+    [string]$Carpeta = "calidad",               # subcarpeta de fabric/sql: calidad (3.5) o metricas (3.6)
+    [string]$Archivo = "",                      # un solo .sql de esa carpeta; vacio = todos
     [int]$Timeout = 600
 )
 $ErrorActionPreference = "Stop"
-$carpeta = Join-Path $PSScriptRoot "..\fabric\sql\calidad"
+$carpeta = Join-Path $PSScriptRoot "..\fabric\sql\$Carpeta"
 $scripts = if ($Archivo) { Get-Item (Join-Path $carpeta $Archivo) } else { Get-ChildItem $carpeta -Filter "*.sql" | Sort-Object Name }
 
 $token = (az account get-access-token --resource https://database.windows.net/ --query accessToken -o tsv)
