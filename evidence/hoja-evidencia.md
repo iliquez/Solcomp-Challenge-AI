@@ -24,6 +24,7 @@ Los enlaces a grabaciones de Teams no están en el repo: cada responsable los pe
 | Capas y esquemas | `docs/arquitectura/capas-y-nomenclatura.md`, `fabric/sql/bronze/` | 3 | Completa |
 | Carga inicial y reglas de cálculo | `notebooks/carga_inicial.py`, `notebooks/reglas_calculo.py`, `tests/test_reglas_calculo.py` | 3 | Completa (falta la medición de tiempo de la carga) |
 | Controles de calidad (carga inicial) | `fabric/sql/calidad/`, `evidence/resultados_pruebas/3.5-controles-de-calidad.md` | 3 | Completa para `01_inicial`; el incremental sale PENDIENTE |
+| Prompts de Gerson por tarea | `evidence/prompts-gerson.md` (prompts textuales de las Fases 0 a 3, 2026-11-19 a 2026-12-04) | 0–3 | Completa |
 | Carga incremental, pruebas controladas, tablero, observaciones, consulta IA y agente | — | 3–8 | Sin iniciar |
 
 ## 3. Cierre por fase
@@ -31,8 +32,8 @@ Los enlaces a grabaciones de Teams no están en el repo: cada responsable los pe
 | Fase | Consolidada (x.E) | Fecha | Pendientes para cerrar |
 |---|---|---|---|
 | 1 | Sí, ver [bitácora](bitacora-ia.md) | 2026-12-01 | Enlace de la grabación; completar prompts reconstruidos |
-| 2 | Sí, ver [bitácora](bitacora-ia.md) | 2026-12-01 | Completar prompts reconstruidos (2.2 a 2.7); captura de la ejecución de DDL |
-| 3 | Parcial (filas 3.1 a 3.5 desde los commits, 2026-12-04) | 2026-12-04 | Prompts reales con los transcripts; medición de la carga inicial; cerrar 3.E cuando termine la fase |
+| 2 | Sí, ver [bitácora](bitacora-ia.md) | 2026-12-01 | Prompts de Gerson completos (2.1 a 2.7, ver [prompts-gerson.md](prompts-gerson.md)); falta la captura de la ejecución de DDL |
+| 3 | Parcial (filas 3.1 a 3.5 desde los commits, 2026-12-04) | 2026-12-04 | Prompts de Gerson completos (3.1 a 3.3); faltan los prompts reales de Ismael (3.2, 3.4) y Antonio (3.5); medición de la carga inicial; cerrar 3.E cuando termine la fase |
 
 ## 4. Tiempos reales (el reto pide registrarlos)
 
