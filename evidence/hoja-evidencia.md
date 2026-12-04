@@ -1,15 +1,17 @@
 # Hoja de evidencia
 
 Tareas 0.8, 1.E y 2.E. Complementa la [bitácora de IA](bitacora-ia.md).
-Los enlaces a grabaciones de Teams no están en el repo: cada responsable los pega en la columna correspondiente. No inventar enlaces.
+**Carpeta con todas las grabaciones (SharePoint, AI Impact Lab - Claude AI):** [abrir carpeta](https://solcomp.sharepoint.com/:f:/s/AIImpactLab-ClaudeAI/IgDGws8s_35fTKMibFnCXC8KAQ3naxyqX22sfG07gV01Ed4?e=eCnCy3)
+
+Las grabaciones viven en esa carpeta. Falta anotar abajo la fecha y el nombre exacto del archivo de cada reunión. No inventar datos.
 
 ## 1. Registro de reuniones y grabaciones (Teams)
 
 | Fecha | Reunión | Fase | Enlace a la grabación | Responsable del registro | Estado |
 |---|---|---|---|---|---|
-| — | Reunión de arranque: roles, calendario y canal (0.1) | 0 | *pendiente de enlace* | Mirna | Tarea 0.1 marcada Hecha en la hoja |
-| — | Sesión de lectura y planeación (Fase 1) | 1 | *pendiente* | Mirna | |
-| — | Sesión de modelo dimensional (Fase 2) | 2 | *pendiente* | Mirna | |
+| — | Reunión de arranque: roles, calendario y canal (0.1) | 0 | En la carpeta de grabaciones (anotar nombre del archivo) | Mirna | Tarea 0.1 marcada Hecha en la hoja |
+| — | Sesión de lectura y planeación (Fase 1) | 1 | En la carpeta de grabaciones (anotar nombre del archivo) | Mirna | |
+| — | Sesión de modelo dimensional (Fase 2) | 2 | En la carpeta de grabaciones (anotar nombre del archivo) | Mirna | |
 
 ## 2. Evidencia por entregable
 
@@ -24,6 +26,7 @@ Los enlaces a grabaciones de Teams no están en el repo: cada responsable los pe
 | Capas y esquemas | `docs/arquitectura/capas-y-nomenclatura.md`, `fabric/sql/bronze/` | 3 | Completa |
 | Carga inicial y reglas de cálculo | `notebooks/carga_inicial.py`, `notebooks/reglas_calculo.py`, `tests/test_reglas_calculo.py` | 3 | Completa (falta la medición de tiempo de la carga) |
 | Controles de calidad (carga inicial) | `fabric/sql/calidad/`, `evidence/resultados_pruebas/3.5-controles-de-calidad.md` | 3 | Completa para `01_inicial`; el incremental sale PENDIENTE |
+| Métricas de referencia (línea base de `01_inicial`) | `fabric/sql/metricas/`, `evidence/resultados_pruebas/3.6-metricas-de-referencia.md` | 3 | Completa |
 | Carga incremental, pruebas controladas, tablero, observaciones, consulta IA y agente | — | 3–8 | Sin iniciar |
 
 ## 3. Cierre por fase
@@ -39,6 +42,7 @@ Los enlaces a grabaciones de Teams no están en el repo: cada responsable los pe
 | Medición | Valor | Fuente |
 |---|---|---|
 | Verificación de 17 archivos contra el manifiesto | *registrar* | `scripts/verificar_hashes.ps1` |
+| Métricas de referencia 3.6 (consulta completa) | 11.2 s | `evidence/resultados_pruebas/3.6-metricas-de-referencia.md` |
 | Controles de calidad 3.5 sobre 4.9 M de líneas | 21.8 s en total (0.5, 3.6, 3.0 y 5.4 s por consulta) | `evidence/resultados_pruebas/3.5-controles-de-calidad.md` |
 | Carga inicial (4.9 M líneas) | *registrar en la Fase 3* | `etl_ejecucion` |
 | Carga incremental (100 k líneas) | *registrar en la Fase 3* | `etl_ejecucion` |
