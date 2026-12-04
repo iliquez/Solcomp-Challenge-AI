@@ -17,6 +17,8 @@ Scripts idempotentes de las tareas 2.5 (tablas de control, capa **silver**) y 2.
 | | `04_miembros_desconocido_y_listas_cortas.py` | Inserta el miembro -1 de cada dimensión y los valores Vigente, Anulado y Gasto |
 | | `05_dim_fecha.sql` | Genera `dim_fecha` (2024-01-01 a 2026-12-31) |
 
+Los controles de calidad de la tarea 3.5 (T-SQL, solo lectura) están en [`calidad/`](calidad/LEEME.md) y no forman parte de este orden: se ejecutan después de cada carga con `scripts/ejecutar_calidad.ps1`.
+
 **Cómo ejecutarlos:** copiar `bronze/`, `control/` y `ddl/` a `Files/scripts/` del Lakehouse y ejecutar [`ejecutar_scripts.py`](ejecutar_scripts.py) en un notebook PySpark con `lh_gastos` como Lakehouse predeterminado. Los `.sql` llevan un solo comando cada uno; también se pueden pegar uno a uno en celdas `%%sql` (en `05_dim_fecha.sql`, reemplazar antes `{{usuario}}`).
 
 **Parámetro `USUARIO`:** es la primera variable de `ejecutar_scripts.py` (marcar la celda como "parameter cell"). Define el valor de `UsuarioCreacion`; si queda vacío se usa `trusted-service-user`. Las cargas deben usar el mismo parámetro para `UsuarioCarga`.
