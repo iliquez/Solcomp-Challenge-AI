@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="675" viewBox="0 0 1100 675" role="img">
+<title>Modelo estrella de control de gastos y presupuesto</title>
+<desc>Dos tablas de hechos apiladas a la izquierda y siete dimensiones en una fila superior. Las conexiones salen por el lado derecho de los hechos y suben a las dimensiones. Caja 1 junto a la dimension, caja asterisco junto al hecho y flecha al centro con el sentido del filtro.</desc>
+<style>text{font-family:"Segoe UI",Arial,sans-serif}.ts{font-size:12px;fill:#444441}.th{font-size:12px;font-weight:500}.box{fill:#FFFFFF;stroke:#888780}.c-teal rect{fill:#E1F5EE;stroke:#0F6E56}.c-teal text{fill:#085041}.c-purple rect{fill:#EEEDFE;stroke:#534AB7}.c-purple text{fill:#3C3489}.ln{stroke:#5F5E5A;stroke-width:1;fill:none}</style>
+<rect width="1100" height="675" fill="#FFFFFF"/>
+<g class="ln">
+<path d="M270 134V230H180"/>
+<path d="M380 134V250H180"/>
+<path d="M515 134V270H180"/>
+<path d="M626 134V290H180"/>
+<path d="M758 134V310H180"/>
+<path d="M908 134V330H180"/>
+<path d="M1016 134V350H180"/>
+<path d="M306 134V580H180"/>
+<path d="M420 134V560H180"/>
+<path d="M1056 134V540H180"/>
+</g>
+<g>
+<rect class="box" x="240" y="50" width="92" height="84" rx="4" stroke-width="0.5"/>
+<g class="c-teal"><rect x="240" y="50" width="92" height="28" rx="4" stroke-width="0.5"/><text class="th" x="286" y="64" text-anchor="middle" dominant-baseline="central">dim_sucursal</text></g>
+<text class="ts" x="246" y="88" dominant-baseline="central">SucursalSk</text>
+<text class="ts" x="246" y="104" dominant-baseline="central">SucursalId</text>
+<text class="ts" x="246" y="120" dominant-baseline="central">Region</text>
+</g>
+<g>
+<rect class="box" x="350" y="50" width="100" height="84" rx="4" stroke-width="0.5"/>
+<g class="c-teal"><rect x="350" y="50" width="100" height="28" rx="4" stroke-width="0.5"/><text class="th" x="400" y="64" text-anchor="middle" dominant-baseline="central">dim_articulo</text></g>
+<text class="ts" x="356" y="88" dominant-baseline="central">ArticuloSk</text>
+<text class="ts" x="356" y="104" dominant-baseline="central">ArticuloId</text>
+<text class="ts" x="356" y="120" dominant-baseline="central">FamiliaNombre</text>
+</g>
+<g>
+<rect class="box" x="468" y="50" width="94" height="84" rx="4" stroke-width="0.5"/>
+<g class="c-teal"><rect x="468" y="50" width="94" height="28" rx="4" stroke-width="0.5"/><text class="th" x="515" y="64" text-anchor="middle" dominant-baseline="central">dim_operador</text></g>
+<text class="ts" x="474" y="88" dominant-baseline="central">OperadorSk</text>
+<text class="ts" x="474" y="104" dominant-baseline="central">OperadorId</text>
+</g>
+<g>
+<rect class="box" x="580" y="50" width="92" height="84" rx="4" stroke-width="0.5"/>
+<g class="c-teal"><rect x="580" y="50" width="92" height="28" rx="4" stroke-width="0.5"/><text class="th" x="626" y="64" text-anchor="middle" dominant-baseline="central">dim_tercero</text></g>
+<text class="ts" x="586" y="88" dominant-baseline="central">TerceroSk</text>
+<text class="ts" x="586" y="104" dominant-baseline="central">TerceroId</text>
+<text class="ts" x="586" y="120" dominant-baseline="central">Segmento</text>
+</g>
+<g>
+<rect class="box" x="690" y="50" width="136" height="84" rx="4" stroke-width="0.5"/>
+<g class="c-teal"><rect x="690" y="50" width="136" height="28" rx="4" stroke-width="0.5"/><text class="th" x="758" y="64" text-anchor="middle" dominant-baseline="central">dim_estado_documento</text></g>
+<text class="ts" x="696" y="88" dominant-baseline="central">EstadoDocumentoSk</text>
+<text class="ts" x="696" y="104" dominant-baseline="central">EstadoCodigo</text>
+</g>
+<g>
+<rect class="box" x="844" y="50" width="128" height="84" rx="4" stroke-width="0.5"/>
+<g class="c-teal"><rect x="844" y="50" width="128" height="28" rx="4" stroke-width="0.5"/><text class="th" x="908" y="64" text-anchor="middle" dominant-baseline="central">dim_tipo_documento</text></g>
+<text class="ts" x="850" y="88" dominant-baseline="central">TipoDocumentoSk</text>
+<text class="ts" x="850" y="104" dominant-baseline="central">TipoCodigo</text>
+</g>
+<g>
+<rect class="box" x="990" y="50" width="92" height="84" rx="4" stroke-width="0.5"/>
+<g class="c-teal"><rect x="990" y="50" width="92" height="28" rx="4" stroke-width="0.5"/><text class="th" x="1036" y="64" text-anchor="middle" dominant-baseline="central">dim_fecha</text></g>
+<text class="ts" x="996" y="88" dominant-baseline="central">Fecha</text>
+<text class="ts" x="996" y="104" dominant-baseline="central">AnioMes</text>
+</g>
+<g>
+<rect class="box" x="10" y="190" width="170" height="276" rx="4" stroke-width="0.5"/>
+<g class="c-purple"><rect x="10" y="190" width="170" height="28" rx="4" stroke-width="0.5"/><text class="th" x="95" y="204" text-anchor="middle" dominant-baseline="central">fact_gastos</text></g>
+<text class="ts" x="20" y="230" dominant-baseline="central">SucursalSk</text>
+<text class="ts" x="20" y="250" dominant-baseline="central">ArticuloSk</text>
+<text class="ts" x="20" y="270" dominant-baseline="central">OperadorSk</text>
+<text class="ts" x="20" y="290" dominant-baseline="central">TerceroSk</text>
+<text class="ts" x="20" y="310" dominant-baseline="central">EstadoDocumentoSk</text>
+<text class="ts" x="20" y="330" dominant-baseline="central">TipoDocumentoSk</text>
+<text class="ts" x="20" y="350" dominant-baseline="central">FechaDocumento</text>
+<text class="ts" x="20" y="370" dominant-baseline="central">LineaId</text>
+<text class="ts" x="20" y="390" dominant-baseline="central">DocumentoId</text>
+<text class="ts" x="20" y="410" dominant-baseline="central">BaseNeta</text>
+<text class="ts" x="20" y="430" dominant-baseline="central">Impuesto</text>
+<text class="ts" x="20" y="450" dominant-baseline="central">TotalLinea</text>
+</g>
+<g>
+<rect class="box" x="10" y="500" width="170" height="116" rx="4" stroke-width="0.5"/>
+<g class="c-purple"><rect x="10" y="500" width="170" height="28" rx="4" stroke-width="0.5"/><text class="th" x="95" y="514" text-anchor="middle" dominant-baseline="central">fact_gastos_presupuesto</text></g>
+<text class="ts" x="20" y="540" dominant-baseline="central">FechaPresupuesto</text>
+<text class="ts" x="20" y="560" dominant-baseline="central">ArticuloSk</text>
+<text class="ts" x="20" y="580" dominant-baseline="central">SucursalSk</text>
+<text class="ts" x="20" y="600" dominant-baseline="central">ImportePresupuesto</text>
+</g>
+<rect class="box" x="262" y="138" width="16" height="16" rx="2" stroke-width="0.5"/><text class="ts" x="270" y="146" text-anchor="middle" dominant-baseline="central">1</text>
+<rect class="box" x="298" y="138" width="16" height="16" rx="2" stroke-width="0.5"/><text class="ts" x="306" y="146" text-anchor="middle" dominant-baseline="central">1</text>
+<rect class="box" x="372" y="138" width="16" height="16" rx="2" stroke-width="0.5"/><text class="ts" x="380" y="146" text-anchor="middle" dominant-baseline="central">1</text>
+<rect class="box" x="412" y="138" width="16" height="16" rx="2" stroke-width="0.5"/><text class="ts" x="420" y="146" text-anchor="middle" dominant-baseline="central">1</text>
+<rect class="box" x="507" y="138" width="16" height="16" rx="2" stroke-width="0.5"/><text class="ts" x="515" y="146" text-anchor="middle" dominant-baseline="central">1</text>
+<rect class="box" x="618" y="138" width="16" height="16" rx="2" stroke-width="0.5"/><text class="ts" x="626" y="146" text-anchor="middle" dominant-baseline="central">1</text>
+<rect class="box" x="750" y="138" width="16" height="16" rx="2" stroke-width="0.5"/><text class="ts" x="758" y="146" text-anchor="middle" dominant-baseline="central">1</text>
+<rect class="box" x="900" y="138" width="16" height="16" rx="2" stroke-width="0.5"/><text class="ts" x="908" y="146" text-anchor="middle" dominant-baseline="central">1</text>
+<rect class="box" x="1008" y="138" width="16" height="16" rx="2" stroke-width="0.5"/><text class="ts" x="1016" y="146" text-anchor="middle" dominant-baseline="central">1</text>
+<rect class="box" x="1048" y="138" width="16" height="16" rx="2" stroke-width="0.5"/><text class="ts" x="1056" y="146" text-anchor="middle" dominant-baseline="central">1</text>
+<rect class="box" x="182" y="222" width="16" height="16" rx="2" stroke-width="0.5"/><text class="ts" x="190" y="231" text-anchor="middle" dominant-baseline="central">*</text>
+<rect class="box" x="182" y="242" width="16" height="16" rx="2" stroke-width="0.5"/><text class="ts" x="190" y="251" text-anchor="middle" dominant-baseline="central">*</text>
+<rect class="box" x="182" y="262" width="16" height="16" rx="2" stroke-width="0.5"/><text class="ts" x="190" y="271" text-anchor="middle" dominant-baseline="central">*</text>
+<rect class="box" x="182" y="282" width="16" height="16" rx="2" stroke-width="0.5"/><text class="ts" x="190" y="291" text-anchor="middle" dominant-baseline="central">*</text>
+<rect class="box" x="182" y="302" width="16" height="16" rx="2" stroke-width="0.5"/><text class="ts" x="190" y="311" text-anchor="middle" dominant-baseline="central">*</text>
+<rect class="box" x="182" y="322" width="16" height="16" rx="2" stroke-width="0.5"/><text class="ts" x="190" y="331" text-anchor="middle" dominant-baseline="central">*</text>
+<rect class="box" x="182" y="342" width="16" height="16" rx="2" stroke-width="0.5"/><text class="ts" x="190" y="351" text-anchor="middle" dominant-baseline="central">*</text>
+<rect class="box" x="182" y="572" width="16" height="16" rx="2" stroke-width="0.5"/><text class="ts" x="190" y="581" text-anchor="middle" dominant-baseline="central">*</text>
+<rect class="box" x="182" y="552" width="16" height="16" rx="2" stroke-width="0.5"/><text class="ts" x="190" y="561" text-anchor="middle" dominant-baseline="central">*</text>
+<rect class="box" x="182" y="532" width="16" height="16" rx="2" stroke-width="0.5"/><text class="ts" x="190" y="541" text-anchor="middle" dominant-baseline="central">*</text>
+<rect class="box" x="217" y="222" width="16" height="16" rx="2" stroke-width="0.5"/><path d="M228 226V234L221 230Z" fill="#5F5E5A"/>
+<rect class="box" x="272" y="242" width="16" height="16" rx="2" stroke-width="0.5"/><path d="M283 246V254L276 250Z" fill="#5F5E5A"/>
+<rect class="box" x="339" y="262" width="16" height="16" rx="2" stroke-width="0.5"/><path d="M350 266V274L343 270Z" fill="#5F5E5A"/>
+<rect class="box" x="395" y="282" width="16" height="16" rx="2" stroke-width="0.5"/><path d="M406 286V294L399 290Z" fill="#5F5E5A"/>
+<rect class="box" x="461" y="302" width="16" height="16" rx="2" stroke-width="0.5"/><path d="M472 306V314L465 310Z" fill="#5F5E5A"/>
+<rect class="box" x="536" y="322" width="16" height="16" rx="2" stroke-width="0.5"/><path d="M547 326V334L540 330Z" fill="#5F5E5A"/>
+<rect class="box" x="590" y="342" width="16" height="16" rx="2" stroke-width="0.5"/><path d="M601 346V354L594 350Z" fill="#5F5E5A"/>
+<rect class="box" x="235" y="572" width="16" height="16" rx="2" stroke-width="0.5"/><path d="M246 576V584L239 580Z" fill="#5F5E5A"/>
+<rect class="box" x="342" y="552" width="16" height="16" rx="2" stroke-width="0.5"/><path d="M353 556V564L346 560Z" fill="#5F5E5A"/>
+<rect class="box" x="610" y="532" width="16" height="16" rx="2" stroke-width="0.5"/><path d="M621 536V544L614 540Z" fill="#5F5E5A"/>
+<g class="c-teal"><rect x="10" y="643" width="14" height="14" rx="3" stroke-width="0.5"/></g>
+<text class="ts" x="32" y="650" dominant-baseline="central">Dimensión</text>
+<g class="c-purple"><rect x="130" y="643" width="14" height="14" rx="3" stroke-width="0.5"/></g>
+<text class="ts" x="152" y="650" dominant-baseline="central">Tabla de hechos</text>
+<text class="ts" x="280" y="650" dominant-baseline="central">1 = lado uno · * = lado muchos · triángulo = sentido del filtro</text>
+</svg>
