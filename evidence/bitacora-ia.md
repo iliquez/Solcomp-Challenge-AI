@@ -33,7 +33,7 @@ Herramientas: **CC** = Claude Code (desktop o terminal) · **Web** = claude.ai (
 | 2.1 Perfilado | Gerson | CC | Perfilar los 5 M de líneas (reglas, nulos, rangos) | Informe y notebook | `docs/contexto/perfilado.md`, `notebooks/perfilado.ipynb` (ae10630) |
 | Prompts de la fase | Ismael | CC | Definir decisiones D1 a D6 y un prompt por tarea con contexto común | Guía de prompts | `docs/plan/prompts-fase-2.md` (edbcc65) |
 | 2.2 a 2.4, 2.6b | Gerson *(reconstruido)* | CC | Seguir los prompts de `prompts-fase-2.md` | Grano, dimensiones, hechos y justificación | `docs/arquitectura/` (f197ffe) |
-| 2.6a Diagrama | Antonio *(reconstruido)* | CC | Diagrama estrella | Diagrama | `docs/arquitectura/modelo-estrella.md` (f197ffe) |
+| 2.6a Diagrama | Antonio | CC | Rehacer el diagrama estrella como bosquejo visual al estilo de la vista de modelo de Power BI (sin crear el modelo en Fabric). Dimensiones en una fila arriba y hechos apilados a la izquierda. Conexiones con cajas `1` y `*` y flecha del filtro, por el lado derecho. Nombres de tabla en una línea. Guardar como SVG y reemplazar el Mermaid | `modelo-estrella.svg` y `modelo-estrella.md` actualizados | `docs/arquitectura/modelo-estrella.svg` (aa5c10f) |
 | 2.5 y 2.7 Control y DDL | Ismael, Gerson *(reconstruido)* | CC | Tablas de control y DDL en Lakehouse | Scripts SQL/PySpark | `fabric/sql/` (f197ffe) |
 
 ## Aprendizajes
