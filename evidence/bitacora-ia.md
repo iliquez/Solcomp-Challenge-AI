@@ -36,6 +36,19 @@ Herramientas: **CC** = Claude Code (desktop o terminal) · **Web** = claude.ai (
 | 2.6a Diagrama | Antonio | CC | Rehacer el diagrama estrella como bosquejo visual al estilo de la vista de modelo de Power BI (sin crear el modelo en Fabric). Dimensiones en una fila arriba y hechos apilados a la izquierda. Conexiones con cajas `1` y `*` y flecha del filtro, por el lado derecho. Nombres de tabla en una línea. Guardar como SVG y reemplazar el Mermaid | `modelo-estrella.svg` y `modelo-estrella.md` actualizados | `docs/arquitectura/modelo-estrella.svg` (aa5c10f) |
 | 2.5 y 2.7 Control y DDL | Ismael, Gerson *(reconstruido)* | CC | Tablas de control y DDL en Lakehouse | Scripts SQL/PySpark | `fabric/sql/` (f197ffe) |
 
+## Fase 3 — Cargas y calidad
+
+Filas armadas desde los commits (a 2026-12-04). Los prompts reales se completan con los transcripts de cada sesión.
+
+| Tarea | Quién | Herramienta | Prompt / instrucción (resumen) | Resultado | Evidencia |
+|---|---|---|---|---|---|
+| 3.1 Capas | Gerson *(reconstruido)* | CC | Crear esquemas bronze, silver y gold en `lh_gastos`; nomenclatura de capas | Esquemas y guía de nomenclatura; luego tablas de bronce en snake_case minúsculas | `fabric/sql/bronze/`, `docs/arquitectura/capas-y-nomenclatura.md` (d9a8c93, 4b7205d) |
+| 3.2 Carga de catálogos | Ismael *(reconstruido)* | CC | Cargar los 5 catálogos a las dimensiones | Notebook de carga | `notebooks/carga_catalogos.py` (edbcc65) |
+| 3.4 Reglas de cálculo | Ismael *(reconstruido)* | CC | Función HALF_UP de `base_neta`, `impuesto` y `total_linea`, sin excepción de inventario; prueba contra los dos lotes | Función Spark, referencia en Python y prueba | `notebooks/reglas_calculo.py`, `tests/test_reglas_calculo.py` (edbcc65). Revisión de apoyo de Marcela (2026-12-01): aprobada sin cambios |
+| 3.3 Carga inicial | Gerson *(reconstruido)* | CC | CSV a bronce y a `fact_gastos` / `fact_gastos_presupuesto` con MERGE, reglas de 3.4, llaves sustitutas y registro en tablas de control | Notebook de carga inicial | `notebooks/carga_inicial.py` (16e3e39) |
+| 3.5 Controles de calidad | Antonio *(reconstruido)* | CC | Cuatro consultas T-SQL de solo lectura (conteo y hash, 4 líneas por documento, suma de totales, huérfanos y unicidad) y ejecutor; forzar cada control para comprobar que detecta fallas | 0 diferencias en los 4 controles; corrida completa en 21.8 s sobre 4.9 M de líneas | `fabric/sql/calidad/`, `scripts/ejecutar_calidad.ps1`, `evidence/resultados_pruebas/3.5-controles-de-calidad.md` (3f159e4) |
+| 0.8, 1.E, 2.E Bitácoras | Marcela | CC | Crear la bitácora de IA y la hoja de evidencia con los commits de las Fases 0 a 2; actualizar con la Fase 3 | Este documento y `hoja-evidencia.md` | c4596ac y commit posterior |
+
 ## Aprendizajes
 
 - Con el contexto común pegado al inicio de cada prompt, cada tarea lee del repo la salida de la anterior y el equipo no depende de copiar y pegar entre chats.

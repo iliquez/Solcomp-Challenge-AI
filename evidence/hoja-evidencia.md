@@ -21,8 +21,10 @@ Los enlaces a grabaciones de Teams no están en el repo: cada responsable los pe
 | Requisitos | `docs/plan/matriz-requisitos.md` | 1 | Completa |
 | Propuesta comercial | `docs/comercial/alcance-y-exclusiones.md` (borrador; falta propuesta y cotización, tarea 1.4) | 1 | Parcial |
 | Modelo dimensional | `docs/arquitectura/`, `fabric/sql/ddl/`, `fabric/sql/control/` | 2 | Completa (falta ejecución en el Lakehouse con captura) |
-| Capas y esquemas | `docs/arquitectura/capas-y-nomenclatura.md`, `fabric/sql/bronze/` | 3 | En curso |
-| Cargas, calidad, tablero, observaciones, consulta IA y agente | — | 3–8 | Sin iniciar |
+| Capas y esquemas | `docs/arquitectura/capas-y-nomenclatura.md`, `fabric/sql/bronze/` | 3 | Completa |
+| Carga inicial y reglas de cálculo | `notebooks/carga_inicial.py`, `notebooks/reglas_calculo.py`, `tests/test_reglas_calculo.py` | 3 | Completa (falta la medición de tiempo de la carga) |
+| Controles de calidad (carga inicial) | `fabric/sql/calidad/`, `evidence/resultados_pruebas/3.5-controles-de-calidad.md` | 3 | Completa para `01_inicial`; el incremental sale PENDIENTE |
+| Carga incremental, pruebas controladas, tablero, observaciones, consulta IA y agente | — | 3–8 | Sin iniciar |
 
 ## 3. Cierre por fase
 
@@ -30,12 +32,13 @@ Los enlaces a grabaciones de Teams no están en el repo: cada responsable los pe
 |---|---|---|---|
 | 1 | Sí, ver [bitácora](bitacora-ia.md) | 2026-12-01 | Enlace de la grabación; completar prompts reconstruidos |
 | 2 | Sí, ver [bitácora](bitacora-ia.md) | 2026-12-01 | Completar prompts reconstruidos (2.2 a 2.7); captura de la ejecución de DDL |
-| 3 | No | — | Abrir al cerrar la Fase 3 (3.E) |
+| 3 | Parcial (filas 3.1 a 3.5 desde los commits, 2026-12-04) | 2026-12-04 | Prompts reales con los transcripts; medición de la carga inicial; cerrar 3.E cuando termine la fase |
 
 ## 4. Tiempos reales (el reto pide registrarlos)
 
 | Medición | Valor | Fuente |
 |---|---|---|
 | Verificación de 17 archivos contra el manifiesto | *registrar* | `scripts/verificar_hashes.ps1` |
+| Controles de calidad 3.5 sobre 4.9 M de líneas | 21.8 s en total (0.5, 3.6, 3.0 y 5.4 s por consulta) | `evidence/resultados_pruebas/3.5-controles-de-calidad.md` |
 | Carga inicial (4.9 M líneas) | *registrar en la Fase 3* | `etl_ejecucion` |
 | Carga incremental (100 k líneas) | *registrar en la Fase 3* | `etl_ejecucion` |
