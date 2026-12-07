@@ -123,8 +123,12 @@ def cargar_bronce(fuente, lote_id):
     stg = (spark.read.option("header", True).csv(f"{RAIZ_SPARK}/{archivo}")             # sin inferSchema: todo texto
            .withColumn("LoteId", F.lit(lote_id)).withColumn("FechaCarga", F.current_timestamp())
            .withColumn("UsuarioCarga", F.lit(_usuario)))
-    escritura = stg.write.format("delta").option("overwriteSchema", True)
-    escritura.mode("overwrite" if TIPO_LOTE == "Inicial" else "append").saveAsTable(f"bronze.{nombre_staging('file', fuente)}")
+    escritura = stg.write.format("delta")
+    if TIPO_LOTE == "Inicial":                    # el inicial sobrescribe (repetirlo no duplica); un incremental agrega
+        escritura = escritura.option("overwriteSchema", True).mode("overwrite")
+    else:
+        escritura = escritura.mode("append")
+    escritura.saveAsTable(f"bronze.{nombre_staging('file', fuente)}")
     return spark.table(f"bronze.{nombre_staging('file', fuente)}").filter(F.col("LoteId") == lote_id)
 
 
@@ -334,6 +338,19 @@ except Exception as e:
         if estado == "EnCurso":
             cerrar_lote(lote_id, "Fallido", 0, 0, 0)
     raise
+
+# ---- Verificacion del lote incremental -------------------------------------------------------------------------------
+# Esperado tras 01_inicial + 02_incremental: bronce y gold acumulan los dos lotes; presupuesto no cambia (el incremental no lo trae).
+if LOTE == "02_incremental" and pendientes:
+    verif = {"documentos_del_lote": bronce["documentos"].count(), "detalle_del_lote": bronce["detalle_documentos"].count(),
+             "bronce_documentos": spark.table("bronze.stg_file_documentos").count(),
+             "bronce_detalle": spark.table("bronze.stg_file_detalle_documentos").count(),
+             "fact_gastos": spark.table("gold.fact_gastos").count(),
+             "fact_gastos_presupuesto": spark.table("gold.fact_gastos_presupuesto").count()}
+    assert verif["documentos_del_lote"] == 25_000 and verif["detalle_del_lote"] == 100_000, verif
+    assert verif["bronce_documentos"] == 1_250_000 and verif["bronce_detalle"] == 5_000_000, verif
+    assert verif["fact_gastos"] == 5_000_000 and verif["fact_gastos_presupuesto"] == 50_400, verif
+    print("Incremental verificado:", verif)
 
 # ---- Verificacion (solo lote inicial) -------------------------------------------------------------------------------
 if LOTE in ESPERADOS and pendientes:

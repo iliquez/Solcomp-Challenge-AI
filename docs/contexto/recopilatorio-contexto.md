@@ -34,7 +34,7 @@ Javier Escobar queda fuera de la distribución de tareas (decisión del equipo).
 | 1 | Definición y comercial | 2.25 / 2.75 | Falta la presentación comercial en borrador (1.5). La propuesta y cotización (1.4) figura Hecha en la hoja, pero en el repo solo está el borrador de [alcance y exclusiones](../comercial/alcance-y-exclusiones.md) |
 | 2 | Perfilado y modelo dimensional | 2.75 / 2.75 | Completa: perfilado, grano, dimensiones, hechos, DDL y control |
 | 3 | Carga inicial y calidad | 3.00 / 3.25 | Cargas, reglas de cálculo, controles y métricas hechos; la consolidación de la evidencia (3.E) está en curso |
-| 4 | Carga incremental y pruebas 2 y 3 | 0 / 1.75 | **4.1 ejecutada el 2026-12-07** (aún sin marcar en la hoja ni subida su evidencia); faltan 4.2, 4.3 y 4.4 |
+| 4 | Carga incremental y pruebas 2 y 3 | 0 / 1.75 | **4.1 ejecutada el 2026-12-07** ([evidencia](../../evidence/resultados_pruebas/4.1-carga-incremental.md); aún sin marcar en la hoja); faltan 4.2, 4.3 y 4.4 |
 | 5 a 8 | Tablero, observaciones, consulta con IA, agente y cierre | 0 / 15.25 | Sin iniciar |
 
 ## 4. Arquitectura y entorno
@@ -160,7 +160,7 @@ Cada fila indica el responsable y entre paréntesis las horas y el apoyo. Es el 
 - **Interfaz de observaciones:** la tecnología sigue por decidir (6.1).
 - **Control de `total_documento` (3.5):** la hoja y la matriz lo mencionan, pero el campo no se carga a oro; hoy el control lo lee de bronce.
 - **Propuesta comercial:** la hoja marca la 1.4 (propuesta y cotización) como Hecha, pero en el repo solo hay el borrador de alcance y exclusiones; falta además la presentación de 5 diapositivas (1.5).
-- **Evidencia:** faltan los prompts reales de Ismael (3.2 y 3.4), la captura de la ejecución del DDL, el enlace por reunión de las grabaciones y la medición de la verificación de hashes; la evidencia de la 4.1 está sin subir.
+- **Evidencia:** faltan los prompts reales de Ismael (3.2 y 3.4), la captura de la ejecución del DDL, el enlace por reunión de las grabaciones y la medición de la verificación de hashes. La hoja de evidencia todavía no incluye los tiempos de la carga incremental (están en la evidencia de la 4.1).
 - **Documentos desactualizados:** `CLAUDE.md`, `docs/plan/prompts-fase-2.md` (usa los nombres anteriores del modelo), la matriz de requisitos y el Plan Maestro (el de "TiendaDemo", que no corresponde a este caso).
 - **Los hechos tienen unos 400 archivos pequeños:** conviene compactarlos antes de repetir el incremental.
 
