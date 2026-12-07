@@ -25,10 +25,10 @@ Las grabaciones viven en esa carpeta. Falta anotar abajo la fecha y el nombre ex
 | Modelo dimensional | `docs/arquitectura/`, `fabric/sql/ddl/`, `fabric/sql/control/` | 2 | Completa (falta ejecución en el Lakehouse con captura) |
 | Capas y esquemas | `docs/arquitectura/capas-y-nomenclatura.md`, `fabric/sql/bronze/` | 3 | Completa |
 | Carga inicial y reglas de cálculo | `notebooks/carga_inicial.py`, `notebooks/reglas_calculo.py`, `tests/test_reglas_calculo.py` | 3 | Completa (tiempos en la sección 4) |
-| Controles de calidad (carga inicial) | `fabric/sql/calidad/`, `evidence/resultados_pruebas/3.5-controles-de-calidad.md` | 3 | Completa para `01_inicial`; el incremental sale PENDIENTE |
+| Controles de calidad (carga inicial) | `fabric/sql/calidad/`, `evidence/resultados_pruebas/3.5-controles-de-calidad.md` | 3 | Completa para `01_inicial`; tras el incremental (4.1) salen sin fallas |
 | Métricas de referencia (línea base de `01_inicial`) | `fabric/sql/metricas/`, `evidence/resultados_pruebas/3.6-metricas-de-referencia.md` | 3 | Completa |
 | Prompts de Gerson por tarea | `evidence/prompts-gerson.md` (prompts textuales de las Fases 0 a 3, 2026-11-19 a 2026-12-04) | 0–3 | Completa |
-| Carga incremental, pruebas controladas, tablero, observaciones, consulta IA y agente | — | 3–8 | Sin iniciar |
+| Pruebas controladas, tablero, observaciones, consulta IA y agente | — | 3–8 | Sin iniciar |
 
 ## 3. Cierre por fase
 
@@ -36,7 +36,7 @@ Las grabaciones viven en esa carpeta. Falta anotar abajo la fecha y el nombre ex
 |---|---|---|---|
 | 1 | Sí, ver [bitácora](bitacora-ia.md) | 2026-12-01 | Enlace de la grabación; completar prompts reconstruidos |
 | 2 | Sí, ver [bitácora](bitacora-ia.md) | 2026-12-01 | Prompts de Gerson completos (2.1 a 2.7, ver [prompts-gerson.md](prompts-gerson.md)); falta la captura de la ejecución de DDL |
-| 3 | Parcial (filas 3.1 a 3.5 desde los commits, 2026-12-04) | 2026-12-04 | Prompts de Gerson completos (3.1 a 3.3); faltan los prompts reales de Ismael (3.2, 3.4) y Antonio (3.5); medir la carga incremental; cerrar 3.E cuando termine la fase |
+| 3 | Parcial (filas 3.1 a 3.5 desde los commits, 2026-12-04) | 2026-12-04 | Prompts de Gerson completos (3.1 a 3.3); faltan los prompts reales de Ismael (3.2, 3.4) y Antonio (3.5); cerrar 3.E cuando termine la fase |
 
 ## 4. Tiempos reales (el reto pide registrarlos)
 
@@ -51,6 +51,9 @@ Las grabaciones viven en esa carpeta. Falta anotar abajo la fecha y el nombre ex
 | Carga inicial: total | 120.0 s de procesamiento (suma de los 5 procesos); 151 s del primer inicio al último fin; 3 min 19 s del notebook completo, con el arranque de Spark | `silver.etl_ejecucion` y la corrida del notebook `nb_carga_inicial` |
 | Repetir la carga inicial (omite los 3 archivos por su SHA-256) | 34 s del notebook, 0 filas nuevas | Segunda corrida del notebook (2026-12-03) |
 | Carga de catálogos (5 archivos, 2,262 filas) | 47.6 s (de 8.7 a 10.9 s por archivo) | `silver.etl_ejecucion`, proceso `CargaCatalogos` (2026-12-01) |
-| Carga incremental (100 k líneas) | *registrar en la Fase 3* | `etl_ejecucion` |
+| Carga incremental (4.1): bronce de `documentos` y `detalle_documentos` | 7.5 s (25,000 filas) y 6.7 s (100,000 filas) | `silver.etl_ejecucion`, proceso `CargaBronce` (2026-12-07) |
+| Carga incremental (4.1): `MERGE` a `fact_gastos` por `LineaId` | 42.9 s (100,000 filas, ≈2,300 filas/s frente a ≈75,000 filas/s de la carga inicial) | `silver.etl_ejecucion`, proceso `CargaGastos` |
+| Carga incremental (4.1): total | 57.1 s de procesamiento; 68 s del primer inicio al último fin; 2 min 0 s del notebook completo | `silver.etl_ejecucion` y `evidence/resultados_pruebas/4.1-carga-incremental.md` |
+| Controles de calidad 3.5 tras el incremental | 1.5, 4.5, 3.7 y 4.7 s por consulta, sin fallas | `evidence/resultados_pruebas/4.1-carga-incremental.md` |
 
 Entorno de las mediciones de carga: capacidad de prueba de Fabric (FTL64), Starter Pool y Fabric Runtime 2.0. Los tiempos de procesamiento salen de `silver.etl_ejecucion` (columna `DuracionSegundos`); el total del notebook incluye el arranque de la sesión de Spark, el cálculo del SHA-256 de los archivos y las verificaciones finales de conteo.

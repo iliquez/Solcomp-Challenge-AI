@@ -160,7 +160,7 @@ Cada fila indica el responsable y entre paréntesis las horas y el apoyo. Es el 
 - **Interfaz de observaciones:** la tecnología sigue por decidir (6.1).
 - **Control de `total_documento` (3.5):** la hoja y la matriz lo mencionan, pero el campo no se carga a oro; hoy el control lo lee de bronce.
 - **Propuesta comercial:** la hoja marca la 1.4 (propuesta y cotización) como Hecha, pero en el repo solo hay el borrador de alcance y exclusiones; falta además la presentación de 5 diapositivas (1.5).
-- **Evidencia:** faltan los prompts reales de Ismael (3.2 y 3.4), la captura de la ejecución del DDL, el enlace por reunión de las grabaciones y la medición de la verificación de hashes. La hoja de evidencia todavía no incluye los tiempos de la carga incremental (están en la evidencia de la 4.1).
+- **Evidencia:** faltan los prompts reales de Ismael (3.2 y 3.4), la captura de la ejecución del DDL, el enlace por reunión de las grabaciones y la medición de la verificación de hashes. Los tiempos de la carga incremental ya están en la hoja de evidencia (sección 4).
 - **Documentos desactualizados:** `CLAUDE.md`, `docs/plan/prompts-fase-2.md` (usa los nombres anteriores del modelo), la matriz de requisitos y el Plan Maestro (el de "TiendaDemo", que no corresponde a este caso).
 - **Los hechos tienen unos 400 archivos pequeños:** conviene compactarlos antes de repetir el incremental.
 
