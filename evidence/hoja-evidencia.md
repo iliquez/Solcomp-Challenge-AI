@@ -57,5 +57,7 @@ Las grabaciones viven en esa carpeta. Falta anotar abajo la fecha y el nombre ex
 | Controles de calidad 3.5 tras el incremental | 1.5, 4.5, 3.7 y 4.7 s por consulta, sin fallas | `evidence/resultados_pruebas/4.1-carga-incremental.md` |
 | `OPTIMIZE` de `fact_gastos` (antes de la 4.3) | 22.7 s; de 400 a 24 archivos; consulta de control de 9.57 s a 1.76 s | `evidence/resultados_pruebas/4.3-optimize-previo.md` |
 | `OPTIMIZE` de `fact_gastos_presupuesto` | 5.0 s; de 200 a 1 archivo; consulta de control de 2.34 s a 0.63 s | `evidence/resultados_pruebas/4.3-optimize-previo.md` |
+| Repetir el incremental (4.3, omite los 2 archivos por su SHA-256) | 43 s del notebook, 0 filas nuevas y 0 diferencias en conteos, totales y huella | `evidence/resultados_pruebas/4.3-repetir-incremental.md` |
+| Métricas 3.6 y controles 3.5 tras compactar y repetir | 4.0 s las métricas (11.9 s antes); controles de 0.3 a 3.5 s (antes de 1.9 a 5.0 s) | `evidence/resultados_pruebas/4.3-repetir-incremental.md` |
 
 Entorno de las mediciones de carga: capacidad de prueba de Fabric (FTL64), Starter Pool y Fabric Runtime 2.0. Los tiempos de procesamiento salen de `silver.etl_ejecucion` (columna `DuracionSegundos`); el total del notebook incluye el arranque de la sesión de Spark, el cálculo del SHA-256 de los archivos y las verificaciones finales de conteo.

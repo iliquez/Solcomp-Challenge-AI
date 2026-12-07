@@ -34,7 +34,7 @@ Javier Escobar queda fuera de la distribución de tareas (decisión del equipo).
 | 1 | Definición y comercial | 2.25 / 2.75 | Falta la presentación comercial en borrador (1.5). La propuesta y cotización (1.4) figura Hecha en la hoja, pero en el repo solo está el borrador de [alcance y exclusiones](../comercial/alcance-y-exclusiones.md) |
 | 2 | Perfilado y modelo dimensional | 2.75 / 2.75 | Completa: perfilado, grano, dimensiones, hechos, DDL y control |
 | 3 | Carga inicial y calidad | 3.00 / 3.25 | Cargas, reglas de cálculo, controles y métricas hechos; la consolidación de la evidencia (3.E) está en curso |
-| 4 | Carga incremental y pruebas 2 y 3 | 0 / 1.75 | **4.1 ejecutada el 2026-12-07** ([evidencia](../../evidence/resultados_pruebas/4.1-carga-incremental.md); aún sin marcar en la hoja); faltan 4.2, 4.3 y 4.4 |
+| 4 | Carga incremental y pruebas 2 y 3 | 0 / 1.75 | **4.1 ejecutada el 2026-12-07** ([evidencia](../../evidence/resultados_pruebas/4.1-carga-incremental.md); aún sin marcar en la hoja); 4.3 ejecutada el 2026-12-07 ([evidencia](../../evidence/resultados_pruebas/4.3-repetir-incremental.md)); faltan 4.2 (hecha por Antonio, pendiente de marcar) y 4.4 |
 | 5 a 8 | Tablero, observaciones, consulta con IA, agente y cierre | 0 / 15.25 | Sin iniciar |
 
 ## 4. Arquitectura y entorno
@@ -145,7 +145,7 @@ Cada fila indica el responsable y entre paréntesis las horas y el apoyo. Es el 
 
 | Fase | Tareas |
 |---|---|
-| 4 Incremental | 4.1 Cargar `02_incremental` (Gerson, 0.5 h, con Antonio) **ejecutada**; 4.2 Explicar las variaciones (Antonio, 0.5 h); 4.3 Repetir el incremental y comprobar que nada cambia (Gerson, 0.25 h); 4.4 Criterio de noviembre parcial (Marcela, 0.25 h) |
+| 4 Incremental | 4.1 Cargar `02_incremental` (Gerson, 0.5 h, con Antonio) **ejecutada**; 4.2 Explicar las variaciones (Antonio, 0.5 h); 4.3 Repetir el incremental y comprobar que nada cambia (Gerson, 0.25 h, **ejecutada**); 4.4 Criterio de noviembre parcial (Marcela, 0.25 h) |
 | 5 Tablero | 5.1 Modelo semántico (Antonio, 0.75 h); 5.2 Medidas DAX (Marcela, 0.75 h); 5.3 Página 1 (Antonio, 0.75 h); 5.4 Página 2 (Antonio, 0.5 h); 5.5 Verificar los indicadores contra la línea base (Marcela, 0.5 h); 5.6 Interacción y publicación (Antonio, 0.5 h) |
 | 6 Observaciones | 6.1 Decidir tecnología y diseñar la tabla (Ismael, 0.5 h); 6.2 Crear tabla y función (Ismael, 1.0 h); 6.3 Mostrar la observación en el tablero (Antonio, 0.5 h); 6.4 Probar la interfaz (Mirna, 0.5 h) |
 | 7 Consulta con IA | 7.1 Confirmar la capacidad para Copilot y Data agent (Gerson, 0.25 h); 7.2 Definir las 5 consultas (Marcela, 0.5 h); 7.3 Construir la experiencia (Ismael, 1.25 h); 7.4 Verificar contra el SQL (Gerson, 0.5 h) |
