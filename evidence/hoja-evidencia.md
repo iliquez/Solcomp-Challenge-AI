@@ -55,5 +55,7 @@ Las grabaciones viven en esa carpeta. Falta anotar abajo la fecha y el nombre ex
 | Carga incremental (4.1): `MERGE` a `fact_gastos` por `LineaId` | 42.9 s (100,000 filas, ≈2,300 filas/s frente a ≈75,000 filas/s de la carga inicial) | `silver.etl_ejecucion`, proceso `CargaGastos` |
 | Carga incremental (4.1): total | 57.1 s de procesamiento; 68 s del primer inicio al último fin; 2 min 0 s del notebook completo | `silver.etl_ejecucion` y `evidence/resultados_pruebas/4.1-carga-incremental.md` |
 | Controles de calidad 3.5 tras el incremental | 1.5, 4.5, 3.7 y 4.7 s por consulta, sin fallas | `evidence/resultados_pruebas/4.1-carga-incremental.md` |
+| `OPTIMIZE` de `fact_gastos` (antes de la 4.3) | 22.7 s; de 400 a 24 archivos; consulta de control de 9.57 s a 1.76 s | `evidence/resultados_pruebas/4.3-optimize-previo.md` |
+| `OPTIMIZE` de `fact_gastos_presupuesto` | 5.0 s; de 200 a 1 archivo; consulta de control de 2.34 s a 0.63 s | `evidence/resultados_pruebas/4.3-optimize-previo.md` |
 
 Entorno de las mediciones de carga: capacidad de prueba de Fabric (FTL64), Starter Pool y Fabric Runtime 2.0. Los tiempos de procesamiento salen de `silver.etl_ejecucion` (columna `DuracionSegundos`); el total del notebook incluye el arranque de la sesión de Spark, el cálculo del SHA-256 de los archivos y las verificaciones finales de conteo.
