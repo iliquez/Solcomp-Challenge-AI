@@ -1,0 +1,40 @@
+relationship 'Gastos_Fecha del documento_Fecha_Fecha'
+	fromColumn: Gastos.'Fecha del documento'
+	toColumn: Fecha.Fecha
+
+relationship Gastos_SucursalSk_Sucursal_SucursalSk
+	fromColumn: Gastos.SucursalSk
+	toColumn: Sucursal.SucursalSk
+
+relationship Gastos_ArticuloSk_Artículo_ArticuloSk
+	fromColumn: Gastos.ArticuloSk
+	toColumn: Artículo.ArticuloSk
+
+relationship Gastos_OperadorSk_Operador_OperadorSk
+	fromColumn: Gastos.OperadorSk
+	toColumn: Operador.OperadorSk
+
+relationship Gastos_TerceroSk_Proveedor_TerceroSk
+	fromColumn: Gastos.TerceroSk
+	toColumn: Proveedor.TerceroSk
+
+relationship 'Gastos_EstadoDocumentoSk_Estado del documento_EstadoDocumentoSk'
+	fromColumn: Gastos.EstadoDocumentoSk
+	toColumn: 'Estado del documento'.EstadoDocumentoSk
+
+relationship 'Gastos_TipoDocumentoSk_Tipo de documento_TipoDocumentoSk'
+	fromColumn: Gastos.TipoDocumentoSk
+	toColumn: 'Tipo de documento'.TipoDocumentoSk
+
+relationship 'Presupuesto_Fecha del presupuesto_Fecha_Fecha'
+	fromColumn: Presupuesto.'Fecha del presupuesto'
+	toColumn: Fecha.Fecha
+
+relationship Presupuesto_SucursalSk_Sucursal_SucursalSk
+	fromColumn: Presupuesto.SucursalSk
+	toColumn: Sucursal.SucursalSk
+
+relationship Presupuesto_ArticuloSk_Artículo_ArticuloSk
+	fromColumn: Presupuesto.ArticuloSk
+	toColumn: Artículo.ArticuloSk
+

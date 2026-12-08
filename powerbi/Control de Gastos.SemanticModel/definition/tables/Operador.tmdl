@@ -1,0 +1,48 @@
+/// Operadores que registran los documentos (120 más el miembro Desconocido).
+table Operador
+	lineageTag: 9d316353-97f4-465f-868a-00bcb694aac1
+
+	column OperadorSk
+		dataType: int64
+		isHidden
+		isKey
+		formatString: 0
+		lineageTag: 8a23be4b-a1d3-467a-9568-7b914ca97a6f
+		summarizeBy: none
+		sourceColumn: OperadorSk
+
+	column OperadorId
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: bb864526-27c9-4431-954c-41260348da88
+		summarizeBy: none
+		sourceColumn: OperadorId
+
+	column Operador
+		dataType: string
+		lineageTag: 81a8082e-3cc3-4832-a1ab-d1022c7f6219
+		summarizeBy: none
+		sourceColumn: Nombre
+
+	column Cargo
+		dataType: string
+		lineageTag: 1db5cad2-98b4-442f-9cb8-09bc35068148
+		summarizeBy: none
+		sourceColumn: Cargo
+
+	column SucursalIdOrigen
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: d29e9e24-bb78-4e5b-83c7-1539810c76c4
+		summarizeBy: none
+		sourceColumn: SucursalIdOrigen
+
+	partition Operador = entity
+		mode: directLake
+		source
+			entityName: dim_operador
+			schemaName: gold
+			expressionSource: 'DirectLake - Control de Gastos'
+

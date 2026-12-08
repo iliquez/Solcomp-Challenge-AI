@@ -1,0 +1,27 @@
+/// Modelo estrella sobre la capa gold de lh_gastos: gasto por línea de documento y presupuesto mensual por sucursal y artículo. Moneda GTQ. Solo los documentos vigentes cuentan en las métricas de negocio.
+model 'Control de Gastos'
+	defaultMode: directLake
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	discourageImplicitMeasures
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_ProTooling = ["MCP-PBIModeling","DirectLakeOnOneLakeInWeb","WebModelingEdit","TMDLView_Desktop"]
+
+annotation __PBI_ServiceStoredInTmdl = reserved
+
+annotation __LastRPTime = 134412385733444196
+
+ref table Fecha
+ref table Sucursal
+ref table Artículo
+ref table Operador
+ref table Proveedor
+ref table 'Estado del documento'
+ref table 'Tipo de documento'
+ref table Gastos
+ref table Presupuesto
+

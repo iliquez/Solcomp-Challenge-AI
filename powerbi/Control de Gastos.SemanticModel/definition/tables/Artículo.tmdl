@@ -1,0 +1,69 @@
+/// Artículos o conceptos de gasto (120 más el miembro Desconocido) con su familia.
+table Artículo
+	lineageTag: dd4b54df-c2a9-4d98-8533-52984f398f5f
+
+	column ArticuloSk
+		dataType: int64
+		isHidden
+		isKey
+		formatString: 0
+		lineageTag: 1bfc1e92-d11d-4ad9-ac58-a312d0c521d2
+		summarizeBy: none
+		sourceColumn: ArticuloSk
+
+	column ArticuloId
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 59e5a3d3-9946-4b8c-a0ee-2f38f4c373c5
+		summarizeBy: none
+		sourceColumn: ArticuloId
+
+	column Codigo
+		dataType: string
+		isHidden
+		lineageTag: bfac8413-c44d-4743-983e-c3b0c3aa6f26
+		summarizeBy: none
+		sourceColumn: Codigo
+
+	column Artículo
+		dataType: string
+		lineageTag: 0013087a-d0f2-483c-add9-b06daeb39d7f
+		summarizeBy: none
+		sourceColumn: Descripcion
+
+	column Unidad
+		dataType: string
+		lineageTag: c0d5550e-4f14-45d7-987a-03cf7c4b4577
+		summarizeBy: none
+		sourceColumn: Unidad
+
+	/// Costo unitario de referencia del artículo en GTQ. Se usa solo en los documentos de inventario.
+	column 'Costo de referencia'
+		dataType: decimal
+		formatString: #,##0.00
+		lineageTag: 7fd646ef-8c16-4b07-9e21-fa2ace7cd206
+		summarizeBy: none
+		sourceColumn: CostoReferencia
+
+	column FamiliaId
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 09ac32c1-cb14-4959-8acf-449ff5165db5
+		summarizeBy: none
+		sourceColumn: FamiliaId
+
+	column Familia
+		dataType: string
+		lineageTag: 48ff78be-9d8f-48f3-a6cd-5a37178f863c
+		summarizeBy: none
+		sourceColumn: FamiliaNombre
+
+	partition Artículo = entity
+		mode: directLake
+		source
+			entityName: dim_articulo
+			schemaName: gold
+			expressionSource: 'DirectLake - Control de Gastos'
+

@@ -1,0 +1,6 @@
+database 'Control de Gastos'
+	id: 857014fa-c69c-4935-8915-9b1738d7fd4b
+	compatibilityLevel: 1702
+	compatibilityMode: powerBI
+	language: 1033
+

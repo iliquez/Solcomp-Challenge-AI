@@ -1,0 +1,44 @@
+/// Presupuesto mensual por sucursal y artículo en GTQ, con fecha en el primer día del mes. 50,400 filas de 35 meses, enero 2024 a noviembre 2026. Se compara contra la base neta de los documentos vigentes. Noviembre 2026 es mes completo frente a solo 5 días de gasto: ver docs/arquitectura/criterio-noviembre.md.
+table Presupuesto
+	lineageTag: fb20bad3-ab7f-4bee-b0ca-8fd60acb6c6f
+
+	column SucursalSk
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 931a3cd6-9af0-4a3b-ae99-68dc4af560aa
+		summarizeBy: none
+		sourceColumn: SucursalSk
+
+	column ArticuloSk
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: da3d4590-00e5-47c7-b65e-ae988efa9362
+		summarizeBy: none
+		sourceColumn: ArticuloSk
+
+	column 'Fecha del presupuesto'
+		dataType: dateTime
+		isHidden
+		formatString: dd/mm/yyyy
+		lineageTag: 4552df6a-d8aa-4436-908c-b2772240121f
+		summarizeBy: none
+		sourceColumn: FechaPresupuesto
+
+	/// Presupuesto del mes para la sucursal y el artículo, en GTQ.
+	column 'Importe del presupuesto'
+		dataType: decimal
+		isHidden
+		formatString: #,##0.00
+		lineageTag: 03711b0d-9333-4cb9-9944-9672020a2741
+		summarizeBy: none
+		sourceColumn: ImportePresupuesto
+
+	partition Presupuesto = entity
+		mode: directLake
+		source
+			entityName: fact_gastos_presupuesto
+			schemaName: gold
+			expressionSource: 'DirectLake - Control de Gastos'
+

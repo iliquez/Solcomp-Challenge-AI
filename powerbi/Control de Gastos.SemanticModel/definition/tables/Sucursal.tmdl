@@ -1,0 +1,61 @@
+/// Sucursales (12 más el miembro Desconocido). Una fila por sucursal con su departamento y región.
+table Sucursal
+	lineageTag: 0f5a5da9-258e-4ed5-a940-580173cf30f8
+
+	column SucursalSk
+		dataType: int64
+		isHidden
+		isKey
+		formatString: 0
+		lineageTag: 70120a5f-fcfa-4ade-9822-e6bbdbbb39d9
+		summarizeBy: none
+		sourceColumn: SucursalSk
+
+	column SucursalId
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 4a2a278f-340f-4fb5-839c-a265b435d10c
+		summarizeBy: none
+		sourceColumn: SucursalId
+
+	column Sucursal
+		dataType: string
+		lineageTag: 8e077781-8aee-4dee-bda0-81c5d875eaad
+		summarizeBy: none
+		sourceColumn: Nombre
+
+	column Departamento
+		dataType: string
+		lineageTag: 8f2c7d9b-3c27-40f3-a288-666685d5a207
+		dataCategory: StateOrProvince
+		summarizeBy: none
+		sourceColumn: Departamento
+
+	column Región
+		dataType: string
+		lineageTag: 16a1a838-20f6-4ea3-b52a-7756ea63ade2
+		summarizeBy: none
+		sourceColumn: Region
+
+	column País
+		dataType: string
+		lineageTag: f12a74fb-822d-4946-b7a2-dd15a50c83a5
+		dataCategory: Country
+		summarizeBy: none
+		sourceColumn: Pais
+
+	/// Moneda única del conjunto de datos: GTQ.
+	column Moneda
+		dataType: string
+		lineageTag: 9778daaa-0278-4425-bded-19f5f15ba707
+		summarizeBy: none
+		sourceColumn: Moneda
+
+	partition Sucursal = entity
+		mode: directLake
+		source
+			entityName: dim_sucursal
+			schemaName: gold
+			expressionSource: 'DirectLake - Control de Gastos'
+

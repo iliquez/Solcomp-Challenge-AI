@@ -1,0 +1,33 @@
+/// Tipo de documento. Todos los documentos observados son de tipo Gasto.
+table 'Tipo de documento'
+	lineageTag: 1a2c5ffe-fd8f-4da7-b8cb-8fd1fe54cdb6
+
+	column TipoDocumentoSk
+		dataType: int64
+		isHidden
+		isKey
+		formatString: 0
+		lineageTag: f3966b6b-dfab-4e23-b733-3d94929ef754
+		summarizeBy: none
+		sourceColumn: TipoDocumentoSk
+
+	column TipoCodigo
+		dataType: string
+		isHidden
+		lineageTag: 33228ad5-ca78-4bc3-85cd-62b8c93b5557
+		summarizeBy: none
+		sourceColumn: TipoCodigo
+
+	column Tipo
+		dataType: string
+		lineageTag: 86812f92-267e-4da1-ad0a-df3d13602b0e
+		summarizeBy: none
+		sourceColumn: Nombre
+
+	partition 'Tipo de documento' = entity
+		mode: directLake
+		source
+			entityName: dim_tipo_documento
+			schemaName: gold
+			expressionSource: 'DirectLake - Control de Gastos'
+

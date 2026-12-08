@@ -1,0 +1,7 @@
+expression 'DirectLake - Control de Gastos' =
+		let
+		    Source = AzureStorage.DataLake("https://onelake.dfs.fabric.microsoft.com/2fab3dda-136a-4701-92f1-c98355abb356/2813d425-4d72-4fc7-889e-168aef58cbbf", [HierarchicalNavigation=true])
+		in
+		    Source
+	lineageTag: 657f49a0-2ab8-4ea9-9915-988569dc95b0
+

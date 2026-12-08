@@ -1,0 +1,55 @@
+/// Terceros que facturan el gasto (2,000 más el miembro Desconocido); en el origen se llaman terceros. Incluye su segmento y municipio.
+table Proveedor
+	lineageTag: 9d5bdc72-5a74-4869-bf0a-72e4a171302d
+
+	column TerceroSk
+		dataType: int64
+		isHidden
+		isKey
+		formatString: 0
+		lineageTag: fce536d0-1f48-4137-9b76-37ec3c2c5029
+		summarizeBy: none
+		sourceColumn: TerceroSk
+
+	column TerceroId
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 993828f6-93f2-4d1b-b8f9-95689fe2dd5f
+		summarizeBy: none
+		sourceColumn: TerceroId
+
+	column Proveedor
+		dataType: string
+		lineageTag: df128011-e07b-4fb0-a520-bce133be1aac
+		summarizeBy: none
+		sourceColumn: Nombre
+
+	column Segmento
+		dataType: string
+		lineageTag: 22bd07fd-313b-4654-9ea4-cff7e82d1b58
+		summarizeBy: none
+		sourceColumn: Segmento
+
+	column Municipio
+		dataType: string
+		lineageTag: 4622f402-4f91-4aa5-b51c-417cb05ad154
+		dataCategory: City
+		summarizeBy: none
+		sourceColumn: Municipio
+
+	/// Plazo de pago acordado con el proveedor, en días.
+	column 'Plazo en días'
+		dataType: int64
+		formatString: 0
+		lineageTag: be6b357b-8c39-4a1b-a8ad-00a66b912646
+		summarizeBy: none
+		sourceColumn: PlazoDias
+
+	partition Proveedor = entity
+		mode: directLake
+		source
+			entityName: dim_tercero
+			schemaName: gold
+			expressionSource: 'DirectLake - Control de Gastos'
+

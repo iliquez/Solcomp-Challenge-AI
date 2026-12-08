@@ -1,0 +1,84 @@
+/// Calendario diario de 2024-01-01 a 2026-12-31, una fila por día. Se relaciona con la fecha del documento de gasto y con la fecha del presupuesto mensual (primer día del mes).
+table Fecha
+	lineageTag: 0662e529-de80-48ba-99fa-0ab6f4117335
+	dataCategory: Time
+
+	column Fecha
+		dataType: dateTime
+		isUnique
+		isKey
+		formatString: dd/mm/yyyy
+		lineageTag: c4034520-37b4-4e00-b3a8-c3ed30f3453c
+		summarizeBy: none
+		sourceColumn: Fecha
+
+	column Año
+		dataType: int64
+		formatString: 0
+		lineageTag: e89d6dc7-3b6e-4803-b175-812131962a73
+		summarizeBy: none
+		sourceColumn: Anio
+
+	column Trimestre
+		dataType: int64
+		formatString: 0
+		lineageTag: d40352e7-1ef3-4eba-ac53-4fd85a2c9e56
+		summarizeBy: none
+		sourceColumn: Trimestre
+
+	column 'Número de mes'
+		dataType: int64
+		formatString: 0
+		lineageTag: 388c7d75-5de2-4e93-a038-996ec09b4583
+		summarizeBy: none
+		sourceColumn: Mes
+
+	column Mes
+		dataType: string
+		lineageTag: b0b61651-7323-4a3c-aaf1-205b24c2d082
+		summarizeBy: none
+		sourceColumn: NombreMes
+		sortByColumn: 'Número de mes'
+
+	column 'Mes corto'
+		dataType: string
+		lineageTag: 7b070268-02af-4bea-9c57-fba80b152ec3
+		summarizeBy: none
+		sourceColumn: NombreMesCorto
+		sortByColumn: 'Número de mes'
+
+	/// Periodo en formato aaaa-mm; ordena cronológicamente como texto.
+	column Año-Mes
+		dataType: string
+		lineageTag: 2914bc17-a7b4-4961-9f8b-5caa6db64393
+		summarizeBy: none
+		sourceColumn: AnioMes
+
+	column 'Semana del año'
+		dataType: int64
+		formatString: 0
+		lineageTag: 591736f7-d8d5-4dde-a546-15182eea3f46
+		summarizeBy: none
+		sourceColumn: SemanaAnio
+
+	column 'Número de día de la semana'
+		dataType: int64
+		formatString: 0
+		lineageTag: 02445f9a-0dd1-4322-af16-f227785a05ea
+		summarizeBy: none
+		sourceColumn: DiaSemana
+
+	column 'Día de la semana'
+		dataType: string
+		lineageTag: 4d274aaf-5a46-45c7-ade5-d8c7c25b36f5
+		summarizeBy: none
+		sourceColumn: NombreDiaSemana
+		sortByColumn: 'Número de día de la semana'
+
+	partition Fecha = entity
+		mode: directLake
+		source
+			entityName: dim_fecha
+			schemaName: gold
+			expressionSource: 'DirectLake - Control de Gastos'
+

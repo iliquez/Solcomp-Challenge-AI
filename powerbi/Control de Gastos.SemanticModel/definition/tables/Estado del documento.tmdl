@@ -1,0 +1,41 @@
+/// Estado del documento: Vigente o Anulado (más Desconocido). Las métricas de negocio cuentan solo los vigentes, que son los que tienen Cuenta en métricas verdadero.
+table 'Estado del documento'
+	lineageTag: 057050b1-73c1-4722-9693-f3fe04ef7d6d
+
+	column EstadoDocumentoSk
+		dataType: int64
+		isHidden
+		isKey
+		formatString: 0
+		lineageTag: 20da2e4e-107c-4194-876a-4cf48e147a5a
+		summarizeBy: none
+		sourceColumn: EstadoDocumentoSk
+
+	column EstadoCodigo
+		dataType: string
+		isHidden
+		lineageTag: 178c1f51-77c7-4744-a428-06666b9824a3
+		summarizeBy: none
+		sourceColumn: EstadoCodigo
+
+	column Estado
+		dataType: string
+		lineageTag: 08119945-b690-4f07-a606-5c21d14e7c0e
+		summarizeBy: none
+		sourceColumn: Nombre
+
+	/// Verdadero para los estados que cuentan en las métricas de negocio (Vigente).
+	column 'Cuenta en métricas'
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 36798457-7130-46bc-903f-8a672258f730
+		summarizeBy: none
+		sourceColumn: CuentaEnMetricas
+
+	partition 'Estado del documento' = entity
+		mode: directLake
+		source
+			entityName: dim_estado_documento
+			schemaName: gold
+			expressionSource: 'DirectLake - Control de Gastos'
+

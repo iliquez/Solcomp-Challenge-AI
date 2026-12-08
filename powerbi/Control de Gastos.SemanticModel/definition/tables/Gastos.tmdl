@@ -1,0 +1,135 @@
+/// Una fila por línea de documento de gasto (grano: línea). 5,000,000 de líneas de 1,250,000 documentos (2024-01-01 a 2026-11-05). Importes en GTQ. El total del documento no se carga: se calcula sumando el total de línea. Incluye documentos vigentes y anulados; filtrar por Estado del documento para las métricas de negocio.
+table Gastos
+	lineageTag: 9a13d044-49ae-4f7c-8afc-a949dc94f4de
+
+	column SucursalSk
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: e21007bd-bf80-41b5-a882-1e7a807d410c
+		summarizeBy: none
+		sourceColumn: SucursalSk
+
+	column ArticuloSk
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 8b847c1b-0945-4397-b23a-0a72f30fd732
+		summarizeBy: none
+		sourceColumn: ArticuloSk
+
+	column OperadorSk
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: cc450741-f70f-4041-b946-c9ec23c89964
+		summarizeBy: none
+		sourceColumn: OperadorSk
+
+	column TerceroSk
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 9690cafd-e7b3-412c-a9b9-b90932684616
+		summarizeBy: none
+		sourceColumn: TerceroSk
+
+	column EstadoDocumentoSk
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: caa3f812-2223-4f65-9f7b-756ec05fa0d3
+		summarizeBy: none
+		sourceColumn: EstadoDocumentoSk
+
+	column TipoDocumentoSk
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 4c9ec527-0011-4572-80a3-ba22fadc7bbf
+		summarizeBy: none
+		sourceColumn: TipoDocumentoSk
+
+	column 'Fecha del documento'
+		dataType: dateTime
+		isHidden
+		formatString: dd/mm/yyyy
+		lineageTag: d43c6027-e5a2-463b-908e-7c9d14178dbf
+		summarizeBy: none
+		sourceColumn: FechaDocumento
+
+	/// Identificador del documento de origen. Se cuenta de forma distinta para contar documentos.
+	column DocumentoId
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 3cd55832-20c3-41e8-b243-0bc24ec50a98
+		summarizeBy: none
+		sourceColumn: DocumentoId
+
+	/// Identificador global estable de la línea; llave natural de la carga.
+	column LineaId
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: ba331217-aed7-460e-8e15-07b9c9733e69
+		summarizeBy: none
+		sourceColumn: LineaId
+
+	column Cantidad
+		dataType: int64
+		isHidden
+		formatString: #,##0
+		lineageTag: a85c23ca-b8ca-4d12-9e60-c7639c04f919
+		summarizeBy: none
+		sourceColumn: Cantidad
+
+	column 'Precio unitario'
+		dataType: decimal
+		isHidden
+		formatString: #,##0.00
+		lineageTag: 04483277-ce31-40ed-ba50-4d59d40cfe41
+		summarizeBy: none
+		sourceColumn: PrecioUnitario
+
+	column 'Descuento porcentual'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 12510a0b-60be-4343-a23b-5716af795ad8
+		summarizeBy: none
+		sourceColumn: DescuentoPct
+
+	/// Importe de la línea sin impuesto, en GTQ, redondeado a 2 decimales. Es la base de la comparación con el presupuesto.
+	column 'Base neta'
+		dataType: decimal
+		isHidden
+		formatString: #,##0.00
+		lineageTag: 4d53a93f-d8b1-4b95-b9a3-1ba5b88ca5cb
+		summarizeBy: none
+		sourceColumn: BaseNeta
+
+	column Impuesto
+		dataType: decimal
+		isHidden
+		formatString: #,##0.00
+		lineageTag: 724db57c-b8f0-40fd-be32-00afcf4e4c9f
+		summarizeBy: none
+		sourceColumn: Impuesto
+
+	/// Base neta más impuesto de la línea, en GTQ.
+	column 'Total de línea'
+		dataType: decimal
+		isHidden
+		formatString: #,##0.00
+		lineageTag: fd26cc59-d383-4b2e-a5be-b279eabf5505
+		summarizeBy: none
+		sourceColumn: TotalLinea
+
+	partition Gastos = entity
+		mode: directLake
+		source
+			entityName: fact_gastos
+			schemaName: gold
+			expressionSource: 'DirectLake - Control de Gastos'
+
