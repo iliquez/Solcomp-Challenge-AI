@@ -24,4 +24,5 @@ ref table 'Estado del documento'
 ref table 'Tipo de documento'
 ref table Gastos
 ref table Presupuesto
+ref table Medidas
 

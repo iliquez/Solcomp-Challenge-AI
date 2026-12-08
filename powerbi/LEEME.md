@@ -4,7 +4,7 @@ Responsable: Antonio Lagunas · Fase 5. Modelo en **Direct Lake** sobre la capa 
 
 ## Estado
 
-Creado con el servidor MCP de modelado de Power BI y exportado a TMDL. **Publicado el 2026-12-08** en el workspace "Control de Gastos" como el modelo semántico `Control de Gastos` (id `857014fa-c69c-4935-8915-9b1738d7fd4b`) y **validado contra los datos** (ver abajo). No tiene medidas todavía (son la tarea 5.2). Falta además el reporte (5.3 y 5.4); el `.pbip` se agrega con el reporte.
+Creado con el servidor MCP de modelado de Power BI y exportado a TMDL. **Publicado el 2026-12-08** en el workspace "Control de Gastos" como el modelo semántico `Control de Gastos` (id `857014fa-c69c-4935-8915-9b1738d7fd4b`) y **validado contra los datos** (ver abajo). Las medidas (tarea 5.2) están en [`medidas.md`](medidas.md). Falta además el reporte (5.3 y 5.4); el `.pbip` se agrega con el reporte.
 
 ## Validación contra la línea base (consultas DAX sobre el modelo publicado)
 
@@ -37,6 +37,7 @@ Nombres de negocio (sin `fact_`, `dim_` ni `snake_case`), como piden las guías 
 | Proveedor | `dim_tercero` | 2,001 | Tercero que factura, con segmento y municipio |
 | Estado del documento | `dim_estado_documento` | 3 | Vigente o Anulado (más Desconocido) |
 | Tipo de documento | `dim_tipo_documento` | 2 | Gasto (más Desconocido) |
+| Medidas | Calculada con DAX, sin origen en gold | 1 (vacía) | Agrupa las 30 medidas en carpetas; no se relaciona con nada |
 
 ## Relaciones
 

@@ -1,0 +1,276 @@
+/// Tabla sin datos que agrupa todas las medidas DAX del modelo, organizadas por carpeta.
+table Medidas
+	lineageTag: f52d2e33-6d1e-453a-9ab7-b58e5e1d1086
+
+	/// Base neta (sin impuesto, en GTQ) de los documentos vigentes. Es el gasto que se compara con el presupuesto. Los documentos anulados quedan fuera.
+	measure 'Gasto neto vigente' =
+			CALCULATE(
+			    SUM(Gastos[Base neta]),
+			    'Estado del documento'[Cuenta en métricas] = TRUE()
+			)
+		formatString: #,##0.00
+		displayFolder: Gasto
+		lineageTag: bd745cfd-b5ad-4287-b2dc-2492d4e1644c
+
+	/// Base neta (sin impuesto, en GTQ) de los documentos anulados. Referencia para medir el efecto de las anulaciones; no entra en las comparaciones con el presupuesto.
+	measure 'Gasto neto anulado' =
+			CALCULATE(
+			    SUM(Gastos[Base neta]),
+			    'Estado del documento'[Cuenta en métricas] = FALSE()
+			)
+		formatString: #,##0.00
+		displayFolder: Gasto
+		lineageTag: f981d163-5fc5-4e52-8eb1-0bf7322de89b
+
+	/// Impuesto (12 %) de los documentos vigentes, en GTQ.
+	measure 'Impuesto vigente' =
+			CALCULATE(
+			    SUM(Gastos[Impuesto]),
+			    'Estado del documento'[Cuenta en métricas] = TRUE()
+			)
+		formatString: #,##0.00
+		displayFolder: Gasto
+		lineageTag: 99887ac7-f7b8-47ef-901f-3580f201d54b
+
+	/// Suma del total de línea (base neta más impuesto) de las líneas visibles. Con un documento en contexto es su total, que incluye las cuatro líneas aunque esté anulado. No se carga: se calcula aquí. No filtra por estado: para métricas de negocio usar Gasto neto vigente.
+	measure 'Total del documento' = SUM(Gastos[Total de línea])
+		formatString: #,##0.00
+		displayFolder: Documentos
+		lineageTag: 25d702e7-a898-42a4-ad21-7379bc8e6aec
+
+	/// Número de líneas de documentos vigentes.
+	measure 'Líneas vigentes' =
+			CALCULATE(
+			    COUNTROWS(Gastos),
+			    'Estado del documento'[Cuenta en métricas] = TRUE()
+			)
+		formatString: #,##0
+		displayFolder: Documentos
+		lineageTag: 9379a85d-933f-4a50-8dc5-deb756aa1cea
+
+	/// Número de documentos vigentes distintos (cada documento tiene cuatro líneas).
+	measure 'Documentos vigentes' =
+			CALCULATE(
+			    DISTINCTCOUNT(Gastos[DocumentoId]),
+			    'Estado del documento'[Cuenta en métricas] = TRUE()
+			)
+		formatString: #,##0
+		displayFolder: Documentos
+		lineageTag: f8db1097-0f99-414a-8bdc-ab6035974a76
+
+	/// Número de documentos anulados distintos.
+	measure 'Documentos anulados' =
+			CALCULATE(
+			    DISTINCTCOUNT(Gastos[DocumentoId]),
+			    'Estado del documento'[Cuenta en métricas] = FALSE()
+			)
+		formatString: #,##0
+		displayFolder: Documentos
+		lineageTag: 5aaaa269-4c9e-4b7f-9b84-3f7df036a59f
+
+	/// Documentos anulados entre el total de documentos (vigentes más anulados).
+	measure 'Tasa de anulación' =
+			VAR _anulados = [Documentos anulados]
+			VAR _vigentes = [Documentos vigentes]
+			RETURN
+			    DIVIDE(_anulados, _vigentes + _anulados)
+		formatString: 0.00%
+		displayFolder: Documentos
+		lineageTag: cfe622d5-be29-4df9-9b2c-9650e185bca8
+
+	/// Base neta vigente entre documentos vigentes, en GTQ. Es el tamaño medio de un documento.
+	measure 'Gasto promedio por documento' = DIVIDE([Gasto neto vigente], [Documentos vigentes])
+		formatString: #,##0.00
+		displayFolder: Documentos
+		lineageTag: 9527b5a9-7920-4c2d-9fda-296bae351119
+
+	/// Gasto neto vigente de la fila entre el gasto neto vigente de todas las filas visibles (respeta los segmentadores, no el agrupamiento del visual). Sirve para proveedores, sucursales y familias.
+	measure 'Participación del gasto' =
+			VAR _gasto = [Gasto neto vigente]
+			VAR _total = CALCULATE([Gasto neto vigente], ALLSELECTED())
+			RETURN
+			    DIVIDE(_gasto, _total)
+		formatString: 0.00%
+		displayFolder: Gasto
+		lineageTag: 63dde4cc-f281-4504-9544-46fbe400b80e
+
+	/// Base neta vigente en GTQ de los meses visibles sin contar el mes parcial. Es el gasto de los totales y de los rankings de desviación.
+	measure 'Gasto neto vigente de meses completos' =
+			VAR _mesParcial = [Mes parcial]
+			RETURN
+			    CALCULATE(
+			        [Gasto neto vigente],
+			        FILTER(VALUES(Fecha[Año-Mes]), Fecha[Año-Mes] <> _mesParcial)
+			    )
+		formatString: #,##0.00
+		displayFolder: Gasto
+		lineageTag: ffd0d257-60a5-4a15-b0dd-6038391d0419
+
+	/// Presupuesto mensual en GTQ, completo: suma el importe de los meses visibles tal como viene en el origen. Para comparar contra el gasto de un mes parcial usar Presupuesto comparable.
+	measure Presupuesto = SUM(Presupuesto[Importe del presupuesto])
+		formatString: #,##0.00
+		displayFolder: Presupuesto
+		lineageTag: 96952b3b-735e-4a2b-bb7c-2297b59319f4
+
+	/// Presupuesto mensual en GTQ ajustado para comparar con el gasto cargado: los meses completos cuentan completos y el mes parcial se prorratea por los días cargados entre los días del mes (5 de 30 en noviembre 2026). Ver docs/arquitectura/criterio-noviembre.md.
+	measure 'Presupuesto comparable' =
+			VAR _mesParcial = [Mes parcial]
+			VAR _factorParcial = DIVIDE([Días cargados del mes parcial], [Días del mes parcial])
+			RETURN
+			    SUMX(
+			        VALUES(Fecha[Año-Mes]),
+			        VAR _presupuestoMes = [Presupuesto]
+			        RETURN _presupuestoMes * IF(Fecha[Año-Mes] = _mesParcial, _factorParcial, 1)
+			    )
+		formatString: #,##0.00
+		displayFolder: Presupuesto
+		lineageTag: d537d56c-2973-48a9-b3ab-8d1a9b160170
+
+	/// Presupuesto en GTQ de los meses visibles sin contar el mes parcial. Es el presupuesto de los totales y de los rankings de desviación.
+	measure 'Presupuesto de meses completos' =
+			VAR _mesParcial = [Mes parcial]
+			RETURN
+			    CALCULATE(
+			        [Presupuesto],
+			        FILTER(VALUES(Fecha[Año-Mes]), Fecha[Año-Mes] <> _mesParcial)
+			    )
+		formatString: #,##0.00
+		displayFolder: Presupuesto
+		lineageTag: 5cf71671-1a40-4633-ab06-5394f223eeea
+
+	/// Gasto neto vigente menos presupuesto, en GTQ, solo de meses completos. Positiva cuando el gasto supera al presupuesto.
+	measure 'Desviación absoluta' = [Gasto neto vigente de meses completos] - [Presupuesto de meses completos]
+		formatString: #,##0.00;-#,##0.00
+		displayFolder: Desviación
+		lineageTag: 77d447ae-f3c5-46d7-8537-8660ac7445a8
+
+	/// Desviación absoluta entre el presupuesto, solo de meses completos. Un 600 % significa que el gasto fue siete veces el presupuesto.
+	measure 'Desviación relativa' = DIVIDE([Desviación absoluta], [Presupuesto de meses completos])
+		formatString: 0.00%
+		displayFolder: Desviación
+		lineageTag: c5609a8a-1321-480a-ad6a-520a4eec5180
+
+	/// Gasto neto vigente entre presupuesto, solo de meses completos. Un 100 % es gastar exactamente lo presupuestado.
+	measure 'Ejecución del presupuesto' = DIVIDE([Gasto neto vigente de meses completos], [Presupuesto de meses completos])
+		formatString: 0.00%
+		displayFolder: Desviación
+		lineageTag: 3ecb7ce9-8539-4757-8424-ba8652b90d80
+
+	/// Base neta vigente en GTQ del mes parcial (1 al 5 de noviembre 2026), si está en la selección.
+	measure 'Gasto vigente del mes parcial' =
+			VAR _mesParcial = [Mes parcial]
+			RETURN
+			    CALCULATE([Gasto neto vigente], KEEPFILTERS(Fecha[Año-Mes] = _mesParcial))
+		formatString: #,##0.00
+		displayFolder: Mes parcial
+		lineageTag: 6feb9378-ab6c-4aa9-a45b-82c6d0d2032a
+
+	/// Presupuesto del mes parcial prorrateado por los días cargados, en GTQ.
+	measure 'Presupuesto prorrateado del mes parcial' =
+			VAR _mesParcial = [Mes parcial]
+			RETURN
+			    CALCULATE([Presupuesto comparable], KEEPFILTERS(Fecha[Año-Mes] = _mesParcial))
+		formatString: #,##0.00
+		displayFolder: Mes parcial
+		lineageTag: 3034093b-2ae9-4f00-b69f-e615f5156c81
+
+	/// Gasto vigente del mes parcial menos su presupuesto prorrateado, en GTQ.
+	measure 'Desviación absoluta del mes parcial' = [Gasto vigente del mes parcial] - [Presupuesto prorrateado del mes parcial]
+		formatString: #,##0.00;-#,##0.00
+		displayFolder: Mes parcial
+		lineageTag: 15de73a2-4578-4830-a035-dc76b596d5de
+
+	/// Desviación absoluta del mes parcial entre su presupuesto prorrateado.
+	measure 'Desviación relativa del mes parcial' = DIVIDE([Desviación absoluta del mes parcial], [Presupuesto prorrateado del mes parcial])
+		formatString: 0.00%
+		displayFolder: Mes parcial
+		lineageTag: 8f6e2e39-8ead-4d10-99cf-ffc30b0ea12b
+
+	/// Cantidad de meses completos de la selección en que el gasto vigente superó al presupuesto.
+	measure 'Meses sobre presupuesto' =
+			SUMX(
+			    VALUES(Fecha[Año-Mes]),
+			    IF([Es mes completo] = 1 && [Gasto neto vigente] > [Presupuesto], 1, 0)
+			)
+		formatString: 0
+		displayFolder: Recurrencia
+		lineageTag: de51711a-4d77-4c5e-9211-f4f10f397450
+
+	/// Cantidad de meses completos de la selección que tienen presupuesto.
+	measure 'Meses con presupuesto' =
+			SUMX(
+			    VALUES(Fecha[Año-Mes]),
+			    IF([Es mes completo] = 1 && NOT ISBLANK([Presupuesto]), 1, 0)
+			)
+		formatString: 0
+		displayFolder: Recurrencia
+		lineageTag: 0cab6f5e-a68d-41cc-9331-f1822902bdf9
+
+	/// Parte de los meses completos con presupuesto en que el gasto superó al presupuesto. Un 100 % es una desviación que se repite todos los meses.
+	measure 'Recurrencia de la desviación' = DIVIDE([Meses sobre presupuesto], [Meses con presupuesto])
+		formatString: 0.0%
+		displayFolder: Recurrencia
+		lineageTag: 6a01d06e-293a-43c2-b07c-7dda06397413
+
+	/// Última fecha de documento cargada, sin importar los filtros. Hoy es el 5 de noviembre de 2026. Define el mes parcial (criterio en docs/arquitectura/criterio-noviembre.md).
+	measure 'Fecha de corte' =
+			CALCULATE(
+			    MAX(Gastos[Fecha del documento]),
+			    REMOVEFILTERS()
+			)
+		formatString: dd/mm/yyyy
+		displayFolder: Periodo parcial
+		lineageTag: 01dafb82-6d0b-4478-96a6-e6bcb1c2adbf
+
+	/// Periodo aaaa-mm del mes de la fecha de corte cuando esa fecha no es el último día del mes; vacío si el último mes está completo. Se calcula solo: no nombra a noviembre.
+	measure 'Mes parcial' =
+			VAR _corte = [Fecha de corte]
+			RETURN
+			    IF(_corte < EOMONTH(_corte, 0), FORMAT(_corte, "yyyy-MM"))
+		displayFolder: Periodo parcial
+		lineageTag: da71b02b-0277-46fc-8252-d6074d93a58a
+
+	/// Días del mes parcial con gasto cargado, del día 1 hasta la fecha de corte.
+	measure 'Días cargados del mes parcial' = IF(NOT ISBLANK([Mes parcial]), DAY([Fecha de corte]))
+		formatString: 0
+		displayFolder: Periodo parcial
+		lineageTag: a0215e14-fc81-47d8-878f-c4a4010cfd32
+
+	/// Días calendario del mes parcial.
+	measure 'Días del mes parcial' = IF(NOT ISBLANK([Mes parcial]), DAY(EOMONTH([Fecha de corte], 0)))
+		formatString: 0
+		displayFolder: Periodo parcial
+		lineageTag: 3978d37e-99d2-45cf-8882-f2e9a8fd5609
+
+	/// Para un mes en contexto: 0 si es el mes parcial y 1 si es un mes completo. Vacío si hay varios meses. Se usa como filtro de visual y en la recurrencia.
+	measure 'Es mes completo' =
+			VAR _periodo = SELECTEDVALUE(Fecha[Año-Mes])
+			RETURN
+			    IF(NOT ISBLANK(_periodo), IF(_periodo = [Mes parcial], 0, 1))
+		formatString: 0
+		isHidden
+		displayFolder: Periodo parcial
+		lineageTag: 41c58b62-b3a8-4a29-92e3-83137e78c73a
+
+	/// Texto para mostrar junto a las cifras cuando la selección incluye el mes parcial; vacío en otro caso.
+	measure 'Nota de periodo parcial' =
+			VAR _mes = [Mes parcial]
+			VAR _incluye =
+			    CALCULATE(COUNTROWS(Fecha), KEEPFILTERS(Fecha[Año-Mes] = _mes)) > 0
+			RETURN
+			    IF(
+			        NOT ISBLANK(_mes) && _incluye,
+			        "Incluye " & _mes & " parcial (" & [Días cargados del mes parcial] & " de " & [Días del mes parcial] & " días); presupuesto prorrateado"
+			    )
+		displayFolder: Periodo parcial
+		lineageTag: ef05ef93-a8c9-4d3d-8abd-cee6544cc33c
+
+	column Medidas
+		isHidden
+		isNameInferred
+		sourceColumn: [Medidas]
+
+	partition Medidas = calculated
+		mode: import
+		source = ROW("Medidas", BLANK())
+
