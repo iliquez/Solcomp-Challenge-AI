@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Control de Gastos"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "f97268e8-cff1-4e43-a102-562c40be001e"
+  }
+}

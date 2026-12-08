@@ -1,0 +1,151 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "ac05f906b0c85d8bcbd2",
+  "position": {
+    "x": 24,
+    "y": 490,
+    "z": 6000,
+    "height": 206,
+    "width": 1232,
+    "tabOrder": 6000
+  },
+  "visual": {
+    "visualType": "pivotTable",
+    "query": {
+      "queryState": {
+        "Rows": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Artículo"
+                    }
+                  },
+                  "Property": "Artículo"
+                }
+              },
+              "queryRef": "Artículo.Artículo",
+              "nativeQueryRef": "Artículo"
+            }
+          ]
+        },
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Gasto neto vigente de meses completos"
+                }
+              },
+              "queryRef": "Medidas.Gasto neto vigente de meses completos",
+              "nativeQueryRef": "Gasto neto vigente de meses completos"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Presupuesto de meses completos"
+                }
+              },
+              "queryRef": "Medidas.Presupuesto de meses completos",
+              "nativeQueryRef": "Presupuesto de meses completos"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Desviación absoluta"
+                }
+              },
+              "queryRef": "Medidas.Desviación absoluta",
+              "nativeQueryRef": "Desviación absoluta"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Desviación relativa"
+                }
+              },
+              "queryRef": "Medidas.Desviación relativa",
+              "nativeQueryRef": "Desviación relativa"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Recurrencia de la desviación"
+                }
+              },
+              "queryRef": "Medidas.Recurrencia de la desviación",
+              "nativeQueryRef": "Recurrencia de la desviación"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Medidas"
+                  }
+                },
+                "Property": "Desviación absoluta"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": false
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Partidas a revisar primero: artículos por desviación absoluta (meses completos)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

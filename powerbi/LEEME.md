@@ -64,6 +64,10 @@ Sucursal, Artículo y Fecha son dimensiones compartidas por los dos hechos: un s
 - **Vigentes:** el filtro de negocio se apoya en la columna `Cuenta en métricas` de Estado del documento.
 - **Noviembre 2026:** el presupuesto trae el mes completo y el gasto solo 5 días; el criterio está en [`docs/arquitectura/criterio-noviembre.md`](../docs/arquitectura/criterio-noviembre.md) y se implementa en las medidas.
 
+## Reporte
+
+[`Control de Gastos.Report`](Control%20de%20Gastos.Report) y [`Control de Gastos.pbip`](Control%20de%20Gastos.pbip): reporte delgado ligado al modelo publicado, con la página 1 "Desviaciones del presupuesto" (tarea 5.3, publicada en el workspace con el id `40e3c91a-074e-4d7d-98ec-38d1573a9595`). Detalle y captura en [`evidence/resultados_pruebas/5.3-pagina-1-tablero.md`](../evidence/resultados_pruebas/5.3-pagina-1-tablero.md). Falta la página 2 (5.4) y la interacción (5.6).
+
 ## Cómo abrirlo
 
 Con Power BI Desktop, abrir la carpeta del modelo como proyecto (o conectar el servidor MCP de modelado a `Control de Gastos.SemanticModel/definition`). Para publicarlo se usa la API de Fabric con las partes de `definition/`, en el workspace "Control de Gastos".
