@@ -11,7 +11,7 @@
       "type": "SharedResources"
     },
     "customTheme": {
-      "name": "Solcomp-cc1aebbf.json",
+      "name": "Solcomp-ad694c26.json",
       "reportVersionAtImport": {
         "visual": "1.8.95",
         "report": "2.0.95",
@@ -95,8 +95,8 @@
           "type": "Image"
         },
         {
-          "name": "Solcomp-cc1aebbf.json",
-          "path": "Solcomp-cc1aebbf.json",
+          "name": "Solcomp-ad694c26.json",
+          "path": "Solcomp-ad694c26.json",
           "type": "CustomTheme"
         },
         {

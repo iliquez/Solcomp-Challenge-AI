@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "e19cbff93cd483c10de8",
   "position": {
-    "x": 90,
-    "y": 480,
-    "z": 4000,
-    "height": 56,
-    "width": 240,
-    "tabOrder": 4000
+    "x": 89.8543046357616,
+    "y": 479.78807947019868,
+    "z": 7000,
+    "height": 55.94701986754967,
+    "width": 135.62913907284769,
+    "tabOrder": 7000
   },
   "visual": {
     "visualType": "actionButton",
@@ -51,8 +51,9 @@
               "solid": {
                 "color": {
                   "expr": {
-                    "Literal": {
-                      "Value": "'#0A2240'"
+                    "ThemeDataColor": {
+                      "ColorId": 0,
+                      "Percent": 0
                     }
                   }
                 }
@@ -62,6 +63,13 @@
               "expr": {
                 "Literal": {
                   "Value": "'center'"
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI'"
                 }
               }
             }
@@ -219,6 +227,13 @@
               "expr": {
                 "Literal": {
                   "Value": "'Boton Inicio'"
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI'"
                 }
               }
             }

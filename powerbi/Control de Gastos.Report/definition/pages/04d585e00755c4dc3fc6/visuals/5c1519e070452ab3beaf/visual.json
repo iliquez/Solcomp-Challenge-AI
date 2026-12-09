@@ -58,9 +58,8 @@
               "solid": {
                 "color": {
                   "expr": {
-                    "ThemeDataColor": {
-                      "ColorId": 0,
-                      "Percent": 0.85
+                    "Literal": {
+                      "Value": "'#0A2240'"
                     }
                   }
                 }
@@ -124,7 +123,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             },

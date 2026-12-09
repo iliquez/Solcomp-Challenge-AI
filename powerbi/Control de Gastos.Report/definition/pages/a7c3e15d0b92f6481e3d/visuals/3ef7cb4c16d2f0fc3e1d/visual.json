@@ -4,10 +4,10 @@
   "position": {
     "x": 18,
     "y": 18,
-    "z": 14000,
+    "z": 15000,
     "height": 40,
     "width": 40,
-    "tabOrder": 14000
+    "tabOrder": 15000
   },
   "visual": {
     "visualType": "image",
@@ -86,6 +86,13 @@
               "expr": {
                 "Literal": {
                   "Value": "'Icono Filtros'"
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI'"
                 }
               }
             }

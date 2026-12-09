@@ -21,9 +21,10 @@
                   {
                     "value": "Proveedores y cambio tras el incremental",
                     "textStyle": {
-                      "fontFamily": "Segoe UI Semibold",
+                      "fontFamily": "Segoe UI",
                       "fontSize": "24px",
-                      "color": "#FFFFFF"
+                      "color": "#FFFFFF",
+                      "fontWeight": "bold"
                     }
                   }
                 ],

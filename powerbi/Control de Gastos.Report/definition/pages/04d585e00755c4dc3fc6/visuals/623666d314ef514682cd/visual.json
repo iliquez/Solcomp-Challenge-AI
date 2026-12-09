@@ -22,7 +22,9 @@
                     "value": "Filtros",
                     "textStyle": {
                       "fontWeight": "bold",
-                      "fontSize": "16px"
+                      "fontSize": "16px",
+                      "color": "#FFFFFF",
+                      "fontFamily": "Segoe UI"
                     }
                   }
                 ]

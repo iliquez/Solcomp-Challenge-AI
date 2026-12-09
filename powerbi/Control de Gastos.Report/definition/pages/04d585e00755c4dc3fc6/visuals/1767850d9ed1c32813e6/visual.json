@@ -122,6 +122,13 @@
                   "Value": "'Boton Proveedores'"
                 }
               }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI'"
+                }
+              }
             }
           }
         }

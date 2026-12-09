@@ -1,10 +1,10 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "4407fdeb7514bac388f1",
   "position": {
     "x": 15,
     "y": 113,
-    "z": 3002,
+    "z": 4000,
     "height": 40,
     "width": 40,
     "tabOrder": 3113
@@ -113,6 +113,13 @@
               "expr": {
                 "Literal": {
                   "Value": "'Boton Desviaciones'"
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI'"
                 }
               }
             }

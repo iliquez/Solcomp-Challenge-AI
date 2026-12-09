@@ -1,5 +1,5 @@
 {
-  "name": "Solcomp-cc1aebbf.json",
+  "name": "Solcomp-ad694c26.json",
   "dataColors": [
     "#00A7E0",
     "#0A2240",
@@ -24,5 +24,27 @@
   "center": "#E6B800",
   "minimum": "#D64554",
   "hyperlink": "#00A7E0",
-  "visitedHyperlink": "#0090C2"
+  "visitedHyperlink": "#0090C2",
+  "textClasses": {
+    "callout": {
+      "fontSize": 45,
+      "fontFace": "Segoe UI",
+      "color": "#0A2240"
+    },
+    "title": {
+      "fontSize": 12,
+      "fontFace": "Segoe UI",
+      "color": "#0A2240"
+    },
+    "header": {
+      "fontSize": 12,
+      "fontFace": "Segoe UI",
+      "color": "#0A2240"
+    },
+    "label": {
+      "fontSize": 10,
+      "fontFace": "Segoe UI",
+      "color": "#0A2240"
+    }
+  }
 }

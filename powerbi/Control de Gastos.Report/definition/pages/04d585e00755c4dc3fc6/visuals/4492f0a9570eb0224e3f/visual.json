@@ -21,9 +21,10 @@
                   {
                     "value": "Desviaciones del presupuesto",
                     "textStyle": {
-                      "fontFamily": "Segoe UI Semibold",
+                      "fontFamily": "Segoe UI",
                       "fontSize": "24px",
-                      "color": "#FFFFFF"
+                      "color": "#FFFFFF",
+                      "fontWeight": "bold"
                     }
                   }
                 ],
