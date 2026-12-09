@@ -1,6 +1,6 @@
 # Prompts de Gerson Cifuentes por tarea
 
-Complementa la [bitácora de IA](bitacora-ia.md) y la [hoja de evidencia](hoja-evidencia.md). Rol: ingeniería de datos (líder). Herramienta: **CC** = Claude Code (desktop); **Chrome** = Claude in Chrome en Edge. Sesiones del 2026-11-19 al 2026-12-04.
+Complementa la [bitácora de IA](bitacora-ia.md) y la [hoja de evidencia](hoja-evidencia.md). Rol: ingeniería de datos (líder). Herramienta: **CC** = Claude Code (desktop); **Chrome** = Claude in Chrome en Edge. Sesiones del 2026-11-19 al 2026-12-09.
 
 Los textos van **tal como se escribieron** (con sus erratas). El enlace privado del proyecto de claude.ai se omitió. Los prompts largos que se pegaron desde [`docs/plan/prompts-fase-2.md`](../docs/plan/prompts-fase-2.md) se indican por referencia, sin copiarlos otra vez. Las instrucciones de control (`pull`, `push`, `commit`) están al final.
 
@@ -44,12 +44,43 @@ Los textos van **tal como se escribieron** (con sus erratas). El enlace privado 
 | 24 | 3.3 Cierre | CC | "marca la 3.3 como hecha" | Tarea marcada; ya terminó todas sus tareas como responsable | Hoja de tareas |
 | 25 | 0.8 Bitácora y evidencia | CC | "Puedes agregar el listado de prompts que he usado en cada etapa del proyecto, indicando cada tarea, esto para la bitacora y la evidencia." | Este documento y las filas de Gerson actualizadas en la bitácora | `evidence/prompts-gerson.md`, `evidence/bitacora-ia.md` |
 
+## Seguimiento de la Fase 3 y planificación (2026-12-04)
+
+| # | Tarea | Herramienta | Prompt | Resultado | Evidencia |
+|---|---|---|---|---|---|
+| 26 | 3.3 Tiempos reales | CC | "agrega los tiempos de la carga inicial a la hoja de evidencia" | Tiempos de `silver.etl_ejecucion`: 13.9, 14.0 y 12.2 s a bronce; 65.3 s a `fact_gastos`; 14.5 s a presupuesto; 3 min 19 s del notebook | `evidence/hoja-evidencia.md` (7f0ea5f) |
+| 27 | Planificación de las Fases 4 a 8 | CC | "Quiero que actualices el artefacto de la planificacion, agregando las tareas faltantes de las fases que aun no se han incluido, genera responsables en base a los perfiles" | 30 tareas nuevas (Fases 4 a 8, 17 h) con responsable y apoyo por perfil, y el resumen actualizado | Hoja de tareas del proyecto |
+| 28 | Reparto sin Javier | CC | "en la planificación no tomes en cuenta a Javier para distribuir tareas." | Pestaña de Javier retirada y sus tareas repartidas entre los otros 5 (de 5.25 a 5.75 h cada uno) | Hoja de tareas del proyecto |
+
+## Fase 4: Carga incremental y pruebas 2 y 3 (2026-12-07)
+
+| # | Tarea | Herramienta | Prompt | Resultado | Evidencia |
+|---|---|---|---|---|---|
+| 29 | 4.1 Carga incremental | CC | "Quiero continuar con la tarea 4.1" | `02_incremental` cargado con el notebook de carga (`LOTE = 02_incremental`): +25,000 documentos y +100,000 líneas (5,000,000 en total), 0 rechazos y controles 3.5 sin fallas. El bronce del incremental se agrega en vez de reemplazarse | `evidence/resultados_pruebas/4.1-carga-incremental.md`, `notebooks/carga_inicial.py` (f66f5a3) |
+| 30 | Recopilatorio del contexto | CC | "quiero que hagas un archivo recopilatorio del contexto y lo subas al repocitorio" | Resumen del reto, equipo, estado por fase, entorno de Fabric, decisiones, cifras, hallazgos, runbook y pendientes | `docs/contexto/recopilatorio-contexto.md` (0532d4b) |
+| 31 | 4.1 Cierre | CC | "marca la 4.1 como hecha" | Tarea marcada en la hoja | Hoja de tareas |
+| 32 | 4.1 Tiempos reales | CC | "traslada los tiempos de la carga incremental a la hoja de evidencia" | 7.5 y 6.7 s a bronce; 42.9 s del `MERGE` a `fact_gastos`; 2 min 0 s del notebook | `evidence/hoja-evidencia.md` (35d6531) |
+| 33 | `OPTIMIZE` antes de la 4.3 | CC | "nos habias sugerido hacer optimize, en que momento recomiendas realizarlo?" y después "Sí, ejecútalo y registra los resultados" | Recomendación: antes de repetir el incremental. Ejecutado en Fabric: `fact_gastos` de 400 a 24 archivos y `fact_gastos_presupuesto` de 200 a 1, sin cambio en los datos | `evidence/resultados_pruebas/4.3-optimize-previo.md`, `notebooks/optimizar_gold.py` (fed8f26) |
+| 34 | 4.3 Repetir el incremental | CC | "Quiero continuar con la tarea 4.3" | Segunda corrida omitida por el SHA-256; 0 diferencias en conteos, totales, huella y controles | `evidence/resultados_pruebas/4.3-repetir-incremental.md` (147a478) |
+| 35 | 4.2 y 4.3 Cierre | CC | "marca la 4.2 y la 4.3 como hecha" | 4.2 (de Antonio, apoyo de Gerson) y 4.3 marcadas en la hoja | Hoja de tareas |
+
+## Fase 5: Tablero (2026-12-09)
+
+| # | Tarea | Herramienta | Prompt | Resultado | Evidencia |
+|---|---|---|---|---|---|
+| 36 | 5.4 Página 2 del tablero (diseño) | CC | "Quiero continuar con la tarea 5.4" | Consulta en SQL de la concentración de proveedores (los 10 mayores suman 0.57 %) y propuesta de diseño con medidas nuevas | — |
+| 37 | 5.4 Página 2 del tablero (construcción) | CC | "Aprobar y construir" (respuesta a la propuesta de diseño) | 9 medidas nuevas en el modelo publicado y la página "Proveedores y cambio tras el incremental" publicada; verificación DAX contra SQL sin diferencias en 328 filas | `evidence/resultados_pruebas/5.4-pagina-2-tablero.md`, `powerbi/verificacion/pagina2.dax`, `fabric/sql/metricas/04_verificacion_pagina2.sql` (7841f9f) |
+| 38 | 5.4 Validación PBIR | CC | "verifica la validacion de la pagina 2, ya que ya esta instalado node.js y la herramienta de reportes" | `powerbi-report-author validate` sobre el reporte: 0 errores y 0 advertencias en 6.4 s | `evidence/resultados_pruebas/5.4-pagina-2-tablero.md` (bbf264c) |
+| 39 | 5.4 Cierre | CC | "marca la 5.4 como hecha" | 5.4 marcada en las pestañas de Antonio (responsable) y Gerson (apoyo) | Hoja de tareas |
+| 40 | Bitácora y evidencia | CC | "Puedes agregar el listado de prompts que he usado en cada etapa del proyecto, indicando cada tarea, esto para la bitacora y la evidencia." | Filas 26 a 40 de este documento y filas de Gerson de las Fases 4 y 5 en la bitácora | `evidence/prompts-gerson.md`, `evidence/bitacora-ia.md` |
+
 ## Instrucciones de control (git y revisión)
 
 Se repitieron varias veces durante el proyecto; no producen un entregable propio.
 
 | Instrucción | Para qué |
 |---|---|
-| "has pull del repositorio", "pull", "haz un pull" | Traer los cambios del equipo antes de seguir |
+| "has pull del repositorio", "pull", "haz un pull" | Traer los cambios del equipo antes de seguir (también antes de las tareas 4.x y 5.x) |
 | "Confirma los cambios del árbol de trabajo con un mensaje razonable.", "Haz commit de los cambios de la 3.1", "Haz commit de los cambios del árbol de trabajo con un mensaje adecuado." | Commits `ae10630`, `f197ffe`, `d9a8c93`, `4b7205d` y `16e3e39` |
 | "Sí, push" | Subir cada commit a `origin/main` |
+| "Sí, cúsbelos", "Sí, commit y push" (botones de cierre de cada tarea) | Commits `7f0ea5f`, `0532d4b`, `f66f5a3`, `35d6531`, `fed8f26`, `147a478`, `7841f9f` y `bbf264c`, cada uno subido a `origin/main` |

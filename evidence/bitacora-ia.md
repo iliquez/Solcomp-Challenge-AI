@@ -7,7 +7,7 @@ Cómo mantenerla: al terminar una tarea, agregar una fila con el prompt (resumid
 
 Herramientas: **CC** = Claude Code (desktop o terminal) · **Web** = claude.ai (proyecto "Solcomp Challenge") · **Chrome** = Claude in Chrome.
 
-Los prompts de Gerson Cifuentes, textuales y por tarea (Fases 0 a 3), están en [`prompts-gerson.md`](prompts-gerson.md); las filas de Gerson de esta bitácora los resumen.
+Los prompts de Gerson Cifuentes, textuales y por tarea (Fases 0 a 5), están en [`prompts-gerson.md`](prompts-gerson.md); las filas de Gerson de esta bitácora los resumen.
 
 ## Fase 0 — Preparación
 
@@ -67,6 +67,29 @@ Filas armadas desde los commits y la evidencia del repo (a 2026-12-04). Los prom
 | 3.4 Revisión de estado | Gerson | CC | Preguntar si la 3.4 está hecha; revisar la hoja, el repo y correr la prueba | Prueba en Python con 0 diferencias en 5 M de líneas; uso real en la 3.3 | `prompts-gerson.md` (prompt 23) |
 | 0.8, 1.E, 2.E Bitácoras | Marcela | CC | Crear la bitácora de IA y la hoja de evidencia con los commits de las Fases 0 a 2; actualizar con la Fase 3 | Este documento y `hoja-evidencia.md` | c4596ac y commit posterior |
 | 0.8 Prompts de Gerson | Gerson | CC | Agregar el listado de prompts usados en cada etapa, por tarea, para la bitácora y la evidencia | `prompts-gerson.md` y filas de Gerson sin la marca *reconstruido* | `evidence/prompts-gerson.md` (prompt 25) |
+
+## Fase 4 — Carga incremental y pruebas 2 y 3
+
+Filas de Gerson (prompts 26 a 35 de [`prompts-gerson.md`](prompts-gerson.md)); las de los demás integrantes se agregan con sus transcripts.
+
+| Tarea | Quién | Herramienta | Prompt / instrucción (resumen) | Resultado | Evidencia |
+|---|---|---|---|---|---|
+| 3.3 Tiempos reales | Gerson | CC | Agregar los tiempos de la carga inicial a la hoja de evidencia | Tiempos de `silver.etl_ejecucion` por proceso y del notebook | `hoja-evidencia.md` (7f0ea5f); prompt 26 |
+| Planificación de las Fases 4 a 8 | Gerson | CC | Agregar a la hoja las tareas de las fases faltantes con responsables por perfil; después, repartirlas sin Javier | 30 tareas nuevas (17 h); reparto entre 5 integrantes | Hoja de tareas; prompts 27 y 28 |
+| 4.1 Carga incremental | Gerson | CC | Continuar con la 4.1: cargar `02_incremental`, correr los controles y registrar conteos y tiempos | +25,000 documentos y +100,000 líneas, 0 rechazos, controles sin fallas | `resultados_pruebas/4.1-carga-incremental.md` (f66f5a3); prompts 29 y 32 |
+| Recopilatorio del contexto | Gerson | CC | Hacer un archivo recopilatorio del contexto del proyecto y subirlo al repositorio | Resumen del reto, estado, decisiones, hallazgos y runbook | `docs/contexto/recopilatorio-contexto.md` (0532d4b); prompt 30 |
+| `OPTIMIZE` de los hechos | Gerson | CC | Preguntar cuándo hacer el `OPTIMIZE` sugerido; ejecutarlo y registrar resultados | `fact_gastos` de 400 a 24 archivos; consultas de control más rápidas; datos sin cambio | `resultados_pruebas/4.3-optimize-previo.md` (fed8f26); prompt 33 |
+| 4.3 Repetir el incremental | Gerson | CC | Continuar con la 4.3: repetir el lote y comprobar que nada cambia | Lote omitido por su SHA-256; 0 diferencias | `resultados_pruebas/4.3-repetir-incremental.md` (147a478); prompt 34 |
+
+## Fase 5 — Tablero
+
+Filas de Gerson (prompts 36 a 40 de [`prompts-gerson.md`](prompts-gerson.md)); las de Antonio (5.1 a 5.3, 5.5 a 5.7) están en su evidencia y se agregan aquí con su transcript.
+
+| Tarea | Quién | Herramienta | Prompt / instrucción (resumen) | Resultado | Evidencia |
+|---|---|---|---|---|---|
+| 5.4 Página 2 del tablero | Gerson (apoyo; responsable Antonio) | CC | Continuar con la 5.4; aprobar la propuesta de diseño y construir | 9 medidas nuevas y página "Proveedores y cambio tras el incremental" publicada; DAX contra SQL sin diferencias | `resultados_pruebas/5.4-pagina-2-tablero.md` (7841f9f); prompts 36 y 37 |
+| 5.4 Validación PBIR | Gerson | CC | Validar la página 2 con la CLI de reportes ya instalada | 0 errores y 0 advertencias | `resultados_pruebas/5.4-pagina-2-tablero.md` (bbf264c); prompt 38 |
+| 0.8 Prompts de Gerson (Fases 4 y 5) | Gerson | CC | Agregar el listado de prompts por etapa y tarea a la bitácora y la evidencia | Prompts 26 a 40 y estas filas | `evidence/prompts-gerson.md`; prompt 40 |
 
 ## Aprendizajes
 
