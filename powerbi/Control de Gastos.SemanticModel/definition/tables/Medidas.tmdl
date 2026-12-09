@@ -265,6 +265,87 @@ table Medidas
 		displayFolder: Periodo parcial
 		lineageTag: ef05ef93-a8c9-4d3d-8abd-cee6544cc33c
 
+	/// Líneas de documento (vigentes y anuladas) cargadas en el mes parcial, es decir, las que trajo el incremental (hoy 100,000 en 5 días).
+	measure 'Líneas cargadas del mes parcial' =
+			VAR _mesParcial = [Mes parcial]
+			RETURN
+			    CALCULATE(COUNTROWS(Gastos), KEEPFILTERS(Fecha[Año-Mes] = _mesParcial), REMOVEFILTERS('Estado del documento'))
+		formatString: #,##0
+		displayFolder: Incremental
+		lineageTag: 661096b0-ba6c-4fc9-ba15-e2b3c7a19372
+
+	/// Documentos distintos (vigentes y anulados) cargados en el mes parcial (hoy 25,000).
+	measure 'Documentos cargados del mes parcial' =
+			VAR _mesParcial = [Mes parcial]
+			RETURN
+			    CALCULATE(DISTINCTCOUNT(Gastos[DocumentoId]), KEEPFILTERS(Fecha[Año-Mes] = _mesParcial), REMOVEFILTERS('Estado del documento'))
+		formatString: #,##0
+		displayFolder: Incremental
+		lineageTag: 2f705b0f-c36d-417f-832d-e99ad97d03ce
+
+	/// Documentos anulados entre documentos cargados en el mes parcial (hoy 480 de 25,000, 1.92 %).
+	measure 'Tasa de anulación del mes parcial' =
+			VAR _mesParcial = [Mes parcial]
+			VAR _anulados =
+			    CALCULATE(DISTINCTCOUNT(Gastos[DocumentoId]), KEEPFILTERS(Fecha[Año-Mes] = _mesParcial), 'Estado del documento'[Cuenta en métricas] = FALSE())
+			RETURN
+			    DIVIDE(_anulados, [Documentos cargados del mes parcial])
+		formatString: 0.00%
+		displayFolder: Incremental
+		lineageTag: 593405f8-c720-4add-bf41-49e167b772b4
+
+	/// Gasto neto vigente por día cargado del mes parcial, en GTQ (hoy 125.9 M entre 5 días).
+	measure 'Gasto diario del mes parcial' = DIVIDE([Gasto vigente del mes parcial], [Días cargados del mes parcial])
+		formatString: #,##0.00
+		displayFolder: Incremental
+		lineageTag: bd21d431-7424-4452-bf41-1348555972d2
+
+	/// Gasto neto vigente por día con gasto de los meses completos del mismo año que el mes parcial (enero a octubre 2026, 304 días), sin importar el filtro de fechas. Respeta los demás segmentadores. Es el día normal contra el que se compara el mes parcial.
+	measure 'Gasto diario de meses completos' =
+			VAR _mesParcial = [Mes parcial]
+			VAR _anio = YEAR([Fecha de corte])
+			VAR _gasto =
+			    CALCULATE([Gasto neto vigente], REMOVEFILTERS(Fecha), Fecha[Año] = _anio, Fecha[Año-Mes] <> _mesParcial)
+			VAR _dias =
+			    CALCULATE(DISTINCTCOUNT(Gastos[Fecha del documento]), REMOVEFILTERS(Fecha), Fecha[Año] = _anio, Fecha[Año-Mes] <> _mesParcial)
+			RETURN
+			    IF(NOT ISBLANK(_mesParcial), DIVIDE(_gasto, _dias))
+		formatString: #,##0.00
+		displayFolder: Incremental
+		lineageTag: 7494e986-6a3a-414a-affb-9df416caf593
+
+	/// Gasto diario del mes parcial entre el gasto diario de los meses completos del mismo año (hoy 4.72 veces: un día de noviembre gasta unas 4.7 veces un día normal).
+	measure 'Veces el gasto diario normal' = DIVIDE([Gasto diario del mes parcial], [Gasto diario de meses completos])
+		formatString: 0.00" veces"
+		displayFolder: Incremental
+		lineageTag: 35116966-93bc-4732-bbd8-7a9efb6a5112
+
+	/// Proveedores con gasto neto vigente en la selección.
+	measure 'Proveedores con gasto' =
+			COUNTROWS(FILTER(ALLSELECTED(Proveedor[TerceroSk]), [Gasto neto vigente] > 0))
+		formatString: #,##0
+		displayFolder: Concentración
+		lineageTag: 5727d5ba-8543-4daa-bf96-2562214bf877
+
+	/// Porcentaje del gasto neto vigente que suman los 10 proveedores con más gasto de la selección. Un valor bajo (hoy 0.57 %) indica que ningún proveedor concentra el gasto.
+	measure 'Participación de los 10 mayores proveedores' =
+			VAR _top =
+			    SUMX(TOPN(10, ALLSELECTED(Proveedor[TerceroSk]), [Gasto neto vigente]), [Gasto neto vigente])
+			RETURN
+			    DIVIDE(_top, CALCULATE([Gasto neto vigente], ALLSELECTED()))
+		formatString: 0.00%
+		displayFolder: Concentración
+		lineageTag: 39e3b27f-aa63-4e74-ac3d-9f7bafd4ca2b
+
+	/// Porcentaje del gasto neto vigente que suman los 100 proveedores con más gasto de la selección (hoy 5.46 % de 2,000 proveedores).
+	measure 'Participación de los 100 mayores proveedores' =
+			VAR _top =
+			    SUMX(TOPN(100, ALLSELECTED(Proveedor[TerceroSk]), [Gasto neto vigente]), [Gasto neto vigente])
+			RETURN
+			    DIVIDE(_top, CALCULATE([Gasto neto vigente], ALLSELECTED()))
+		formatString: 0.00%
+		displayFolder: Concentración
+		lineageTag: c1f6fedf-f99c-4dd8-8f5b-f65c7379f988
 	column Medidas
 		isHidden
 		isNameInferred

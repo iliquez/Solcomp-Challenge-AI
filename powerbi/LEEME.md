@@ -4,7 +4,7 @@ Responsable: Antonio Lagunas · Fase 5. Modelo en **Direct Lake** sobre la capa 
 
 ## Estado
 
-Creado con el servidor MCP de modelado de Power BI y exportado a TMDL. **Publicado el 2026-12-08** en el workspace "Control de Gastos" como el modelo semántico `Control de Gastos` (id `857014fa-c69c-4935-8915-9b1738d7fd4b`) y **validado contra los datos** (ver abajo). Las medidas (tarea 5.2) están en [`medidas.md`](medidas.md). Falta además el reporte (5.3 y 5.4); el `.pbip` se agrega con el reporte.
+Creado con el servidor MCP de modelado de Power BI y exportado a TMDL. **Publicado el 2026-12-08** en el workspace "Control de Gastos" como el modelo semántico `Control de Gastos` (id `857014fa-c69c-4935-8915-9b1738d7fd4b`) y **validado contra los datos** (ver abajo). Las medidas (tarea 5.2, más 9 de la 5.4) están en [`medidas.md`](medidas.md). El reporte (5.3 y 5.4) está en `Control de Gastos.Report`.
 
 ## Validación contra la línea base (consultas DAX sobre el modelo publicado)
 
@@ -66,7 +66,7 @@ Sucursal, Artículo y Fecha son dimensiones compartidas por los dos hechos: un s
 
 ## Reporte
 
-[`Control de Gastos.Report`](Control%20de%20Gastos.Report) y [`Control de Gastos.pbip`](Control%20de%20Gastos.pbip): reporte delgado ligado al modelo publicado, con la página 1 "Desviaciones del presupuesto" (tarea 5.3, publicada en el workspace con el id `40e3c91a-074e-4d7d-98ec-38d1573a9595`). Detalle y captura en [`evidence/resultados_pruebas/5.3-pagina-1-tablero.md`](../evidence/resultados_pruebas/5.3-pagina-1-tablero.md). Los indicadores se verifican con `scripts/verificar_tablero.ps1` (consultas DAX en [`verificacion/pagina1.dax`](verificacion/pagina1.dax) contra un cálculo independiente en SQL; ver [5.5](../evidence/resultados_pruebas/5.5-verificacion-tablero.md)). Falta la página 2 (5.4) y la interacción (5.6).
+[`Control de Gastos.Report`](Control%20de%20Gastos.Report) y [`Control de Gastos.pbip`](Control%20de%20Gastos.pbip): reporte delgado ligado al modelo publicado, con la página 1 "Desviaciones del presupuesto" (tarea 5.3) y la página 2 "Proveedores y cambio tras el incremental" (tarea 5.4), publicado en el workspace con el id `40e3c91a-074e-4d7d-98ec-38d1573a9595`. Detalle y capturas en [`5.3-pagina-1-tablero.md`](../evidence/resultados_pruebas/5.3-pagina-1-tablero.md) y [`5.4-pagina-2-tablero.md`](../evidence/resultados_pruebas/5.4-pagina-2-tablero.md). Los indicadores se verifican con `scripts/verificar_tablero.ps1` (página 1) y `scripts/verificar_tablero.ps1 -Pagina 2` (consultas DAX en [`verificacion/`](verificacion) contra un cálculo independiente en SQL; ver [5.5](../evidence/resultados_pruebas/5.5-verificacion-tablero.md) y 5.4). Falta la interacción (5.6).
 
 ## Cómo abrirlo
 

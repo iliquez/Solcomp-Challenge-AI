@@ -12,12 +12,15 @@ param(
     [string]$Servidor = "en5zcnxv6hme7e6qx6gjpovnmy-3i62wl3kcmaupexrzgbvlk5tky.datawarehouse.fabric.microsoft.com",
     [string]$Base = "lh_gastos",
     [string]$WorkspaceId = "2fab3dda-136a-4701-92f1-c98355abb356",
-    [string]$Modelo = "Control de Gastos"
+    [string]$Modelo = "Control de Gastos",
+    [ValidateSet(1, 2)][int]$Pagina = 1
 )
 $ErrorActionPreference = "Stop"
 $raiz = Join-Path $PSScriptRoot ".."
 $utf8 = [System.Text.Encoding]::UTF8
 $inv = [System.Globalization.CultureInfo]::InvariantCulture
+$archivoSql = if ($Pagina -eq 1) { "fabric\sql\metricas\03_verificacion_tablero.sql" } else { "fabric\sql\metricas\04_verificacion_pagina2.sql" }
+$archivoDax = "powerbi\verificacion\pagina$Pagina.dax"
 
 # ---- 1. SQL ----
 $tokSql = (az account get-access-token --resource https://database.windows.net/ --query accessToken -o tsv)
@@ -29,7 +32,7 @@ $sqlSets = New-Object System.Collections.ArrayList
 $sqlCols = New-Object System.Collections.ArrayList
 try {
     $cmd = $cn.CreateCommand(); $cmd.CommandTimeout = 600
-    $cmd.CommandText = [System.IO.File]::ReadAllText((Join-Path $raiz "fabric\sql\metricas\03_verificacion_tablero.sql"), $utf8)
+    $cmd.CommandText = [System.IO.File]::ReadAllText((Join-Path $raiz $archivoSql), $utf8)
     $reloj = [Diagnostics.Stopwatch]::StartNew()
     $rd = $cmd.ExecuteReader()
     do {
@@ -52,7 +55,7 @@ $h = @{ Authorization = "Bearer $tokPbi" }
 $base = "https://api.powerbi.com/v1.0/myorg/groups/$WorkspaceId/datasets"
 $ds = (Invoke-RestMethod -Uri $base -Headers $h).value | Where-Object { $_.name -eq $Modelo } | Select-Object -First 1
 if (-not $ds) { throw "No se encontro el modelo '$Modelo' en el workspace." }
-$dax = [System.IO.File]::ReadAllText((Join-Path $raiz "powerbi\verificacion\pagina1.dax"), $utf8)
+$dax = [System.IO.File]::ReadAllText((Join-Path $raiz $archivoDax), $utf8)
 $consultas = @($dax -split "(?m)^-- ###.*$" | Where-Object { $_ -match "EVALUATE" } | ForEach-Object { $_.Trim() })
 if ($consultas.Count -ne $sqlSets.Count) { throw "Hay $($consultas.Count) consultas DAX y $($sqlSets.Count) resultados SQL." }
 $daxSets = New-Object System.Collections.ArrayList
@@ -75,8 +78,13 @@ foreach ($q in $consultas) {
 Write-Host ("DAX: {0} consultas en {1:N1} s" -f $daxSets.Count, $reloj.Elapsed.TotalSeconds)
 
 # ---- 3. Comparacion ----
-$nombres = @("Indicadores de las tarjetas", "Gasto mensual por region", "Desviacion por sucursal", "Matriz de articulos", "Gasto y presupuesto por anio", "Gasto por region")
-$claves = @(0, 2, 1, 1, 1, 1)
+if ($Pagina -eq 1) {
+    $nombres = @("Indicadores de las tarjetas", "Gasto mensual por region", "Desviacion por sucursal", "Matriz de articulos", "Gasto y presupuesto por anio", "Gasto por region")
+    $claves = @(0, 2, 1, 1, 1, 1)
+} else {
+    $nombres = @("Indicadores de las tarjetas", "Los 15 proveedores con mas gasto", "Participacion por segmento", "Gasto por dia en 2026 y dia normal")
+    $claves = @(0, 1, 1, 1)
+}
 function Convertir($x) { if ($null -eq $x) { return $null } if ($x -is [string]) { return $x } return [double]$x }
 function Igual($a, $b, $tol) {
     if ($null -eq $a -and $null -eq $b) { return $true }
@@ -105,8 +113,13 @@ for ($i = 0; $i -lt $sqlSets.Count; $i++) {
     Write-Host ("{0}. {1}: SQL {2} filas, DAX {3} filas, valores distintos {4}, solo en SQL {5}, solo en DAX {6}, dif max {7} -> {8}" -f ($i + 1), $nombres[$i], $mapaSql.Count, $mapaDax.Count, $dif, $solo, $extra, $maxd, $estado)
 }
 
-# ---- 4. Contraste con la linea base de la carga inicial (3.6) ----
-$base36 = @(
+# ---- 4. Contraste con la linea base: carga inicial (3.6) para la pagina 1; incremental (4.1 y 4.2) para la pagina 2 ----
+if ($Pagina -eq 2) { $base36 = @(
+    @{ n = "Proveedores con gasto"; set = 0; clave = "fila"; col = 0; valor = 2000 },
+    @{ n = "Lineas cargadas por el incremental (4.1)"; set = 0; clave = "fila"; col = 3; valor = 100000 },
+    @{ n = "Documentos cargados por el incremental (4.1)"; set = 0; clave = "fila"; col = 4; valor = 25000 },
+    @{ n = "Gasto vigente del incremental (4.2)"; set = 0; clave = "fila"; col = 6; valor = 125908162.45 }
+) } else { $base36 = @(
     @{ n = "Gasto vigente de la carga inicial"; set = 0; clave = "fila"; col = 0; valor = 5287281810.78 },
     @{ n = "Gasto vigente 2024"; set = 4; clave = "2024"; col = 1; valor = 1783826838.80 },
     @{ n = "Presupuesto 2024"; set = 4; clave = "2024"; col = 2; valor = 137970972.00 },
@@ -118,7 +131,7 @@ $base36 = @(
     @{ n = "Gasto vigente Occidente"; set = 5; clave = "Occidente"; col = 1; valor = 1319770676.46 },
     @{ n = "Gasto vigente Oriente"; set = 5; clave = "Oriente"; col = 1; valor = 1322220998.15 },
     @{ n = "Gasto vigente Sur"; set = 5; clave = "Sur"; col = 1; valor = 1324502197.25 }
-)
+) }
 $fallas36 = 0
 foreach ($c in $base36) {
     $fila = $null
@@ -128,7 +141,7 @@ foreach ($c in $base36) {
         $v = Convertir $fila[$c.col]; $obt = $v.ToString("N2", $inv)
         if (Igual $v $c.valor 0.005) { $est = "OK" } else { $est = "FALLA"; $fallas36++ }
     }
-    Write-Host ("3.6 {0}: tablero {1}, linea base {2} -> {3}" -f $c.n, $obt, $c.valor.ToString("N2", $inv), $est)
+    Write-Host ("Linea base {0}: tablero {1}, linea base {2} -> {3}" -f $c.n, $obt, $c.valor.ToString("N2", $inv), $est)
 }
 $total += $fallas36
 if ($total) { Write-Host "DIFERENCIAS: $total" -ForegroundColor Red; exit 1 } else { Write-Host "Sin diferencias." -ForegroundColor Green }

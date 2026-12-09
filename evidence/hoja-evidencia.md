@@ -28,7 +28,8 @@ Las grabaciones viven en esa carpeta. Falta anotar abajo la fecha y el nombre ex
 | Controles de calidad (carga inicial) | `fabric/sql/calidad/`, `evidence/resultados_pruebas/3.5-controles-de-calidad.md` | 3 | Completa para `01_inicial`; tras el incremental (4.1) salen sin fallas |
 | Métricas de referencia (línea base de `01_inicial`) | `fabric/sql/metricas/`, `evidence/resultados_pruebas/3.6-metricas-de-referencia.md` | 3 | Completa |
 | Prompts de Gerson por tarea | `evidence/prompts-gerson.md` (prompts textuales de las Fases 0 a 3, 2026-11-19 a 2026-12-04) | 0–3 | Completa |
-| Pruebas controladas, tablero, observaciones, consulta IA y agente | — | 3–8 | Sin iniciar |
+| Tablero, página 2: proveedores y cambio tras el incremental | `powerbi/Control de Gastos.Report` (página `a7c3e15d0b92f6481e3d`), 9 medidas nuevas en `Medidas.tmdl`, `evidence/resultados_pruebas/5.4-pagina-2-tablero.md`, `evidence/capturas/5.4-pagina-2-proveedores-incremental.jpg` | 5 | Completa (publicada y verificada sin diferencias; falta interacción, 5.6) |
+| Pruebas controladas, observaciones, consulta IA y agente | — | 4–8 | Sin iniciar |
 
 ## 3. Cierre por fase
 
@@ -59,5 +60,7 @@ Las grabaciones viven en esa carpeta. Falta anotar abajo la fecha y el nombre ex
 | `OPTIMIZE` de `fact_gastos_presupuesto` | 5.0 s; de 200 a 1 archivo; consulta de control de 2.34 s a 0.63 s | `evidence/resultados_pruebas/4.3-optimize-previo.md` |
 | Repetir el incremental (4.3, omite los 2 archivos por su SHA-256) | 43 s del notebook, 0 filas nuevas y 0 diferencias en conteos, totales y huella | `evidence/resultados_pruebas/4.3-repetir-incremental.md` |
 | Métricas 3.6 y controles 3.5 tras compactar y repetir | 4.0 s las métricas (11.9 s antes); controles de 0.3 a 3.5 s (antes de 1.9 a 5.0 s) | `evidence/resultados_pruebas/4.3-repetir-incremental.md` |
+| Verificación de la página 2 del tablero (5.4): DAX contra SQL | 6.6 s SQL y 6.9 s DAX; 4 resultados y 328 filas comparadas, 0 diferencias | `scripts/verificar_tablero.ps1 -Pagina 2` (2026-12-09) |
+| Medidas nuevas de la página 2 (9 medidas en una consulta DAX) | 4.4 s | `executeQueries` sobre el modelo publicado (2026-12-09) |
 
 Entorno de las mediciones de carga: capacidad de prueba de Fabric (FTL64), Starter Pool y Fabric Runtime 2.0. Los tiempos de procesamiento salen de `silver.etl_ejecucion` (columna `DuracionSegundos`); el total del notebook incluye el arranque de la sesión de Spark, el cálculo del SHA-256 de los archivos y las verificaciones finales de conteo.

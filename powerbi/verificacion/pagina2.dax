@@ -1,0 +1,35 @@
+// Tarea 5.4 - Consultas DAX de la pagina 2 del tablero (proveedores y cambio tras el incremental), equivalentes a
+// fabric/sql/metricas/04_verificacion_pagina2.sql en el mismo orden. Cada consulta empieza despues de una linea "-- ###".
+// Usan las mismas medidas y filtros que los visuales de la pagina 2.
+
+-- ### 1. Indicadores de las tarjetas
+EVALUATE ROW(
+    "proveedores", [Proveedores con gasto],
+    "r_top10", [Participación de los 10 mayores proveedores],
+    "r_top100", [Participación de los 100 mayores proveedores],
+    "lineas", [Líneas cargadas del mes parcial],
+    "documentos", [Documentos cargados del mes parcial],
+    "r_tasa_anulacion", [Tasa de anulación del mes parcial],
+    "gasto_parcial", [Gasto vigente del mes parcial],
+    "gasto_diario_parcial", [Gasto diario del mes parcial],
+    "gasto_diario_normal", [Gasto diario de meses completos],
+    "r_veces", [Veces el gasto diario normal]
+)
+
+-- ### 2. Los 15 proveedores con mas gasto neto vigente
+EVALUATE TOPN(15, SUMMARIZECOLUMNS(Proveedor[Proveedor], "gasto", [Gasto neto vigente]), [gasto], DESC)
+
+-- ### 3. Participacion del gasto por segmento
+EVALUATE SUMMARIZECOLUMNS(Proveedor[Segmento], "r_participacion", [Participación del gasto])
+
+-- ### 4. Gasto vigente por dia en 2026 y dia normal (solo dias con gasto)
+EVALUATE
+SELECTCOLUMNS(
+    FILTER(
+        SUMMARIZECOLUMNS(Fecha[Fecha], TREATAS({2026}, Fecha[Año]), "gasto", [Gasto neto vigente], "normal", [Gasto diario de meses completos]),
+        NOT ISBLANK([gasto])
+    ),
+    "fecha", FORMAT(Fecha[Fecha], "yyyy-MM-dd"),
+    "gasto", [gasto],
+    "normal", [normal]
+)

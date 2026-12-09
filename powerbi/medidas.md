@@ -1,6 +1,6 @@
 # Medidas DAX del modelo Control de Gastos (tarea 5.2)
 
-Responsable: Antonio Lagunas · Fase 5. Las 30 medidas viven en la tabla **Medidas** del modelo publicado `Control de Gastos` y en su TMDL ([`Medidas.tmdl`](Control%20de%20Gastos.SemanticModel/definition/tables/Medidas.tmdl)), organizadas en las carpetas de visualización Gasto, Documentos, Presupuesto, Desviación, Mes parcial, Recurrencia y Periodo parcial. `Medidas` es una tabla calculada sin datos (`ROW("Medidas", BLANK())`, con su única columna oculta) que no se relaciona con nada. Importes en GTQ, siempre base neta (sin impuesto) salvo donde se dice.
+Responsable: Antonio Lagunas · Fase 5. Las 39 medidas viven en la tabla **Medidas** del modelo publicado `Control de Gastos` y en su TMDL ([`Medidas.tmdl`](Control%20de%20Gastos.SemanticModel/definition/tables/Medidas.tmdl)), organizadas en las carpetas de visualización Gasto, Documentos, Presupuesto, Desviación, Mes parcial, Recurrencia, Periodo parcial, Incremental y Concentración (estas dos últimas, con 9 medidas, se agregaron en la 5.4). `Medidas` es una tabla calculada sin datos (`ROW("Medidas", BLANK())`, con su única columna oculta) que no se relaciona con nada. Importes en GTQ, siempre base neta (sin impuesto) salvo donde se dice.
 
 ## Reglas que aplican todas
 
@@ -45,6 +45,22 @@ Responsable: Antonio Lagunas · Fase 5. Las 30 medidas viven en la tabla **Medid
 | Días cargados del mes parcial, Días del mes parcial | 5 y 30 hoy |
 | Nota de periodo parcial | Texto para pie de gráfica cuando la selección incluye el mes parcial |
 | Es mes completo (oculta) | 1 o 0 para un mes en contexto; sirve de filtro de visual |
+
+## Incremental y concentración (carpetas Incremental y Concentración, tarea 5.4)
+
+Las agregó Gerson Cifuentes con Claude Code el 2026-12-09 para la página 2 del tablero ([evidencia 5.4](../evidence/resultados_pruebas/5.4-pagina-2-tablero.md)). El incremental es el mes parcial del criterio 4.4. Hoy coincide con el lote `02_incremental`.
+
+| Medida | Qué calcula | Valor hoy |
+|---|---|---|
+| Líneas cargadas del mes parcial | Líneas del mes parcial, vigentes y anuladas | 100,000 |
+| Documentos cargados del mes parcial | Documentos distintos del mes parcial, vigentes y anulados | 25,000 |
+| Tasa de anulación del mes parcial | Documentos anulados entre documentos del mes parcial | 1.92 % |
+| Gasto diario del mes parcial | Gasto vigente del mes parcial entre días cargados | 25,181,632.49 |
+| Gasto diario de meses completos | Gasto vigente por día con gasto de los meses completos del año del mes parcial, sin el filtro de fechas | 5,334,188.32 (enero a octubre 2026, 304 días) |
+| Veces el gasto diario normal | Gasto diario del mes parcial entre el de meses completos | 4.72 |
+| Proveedores con gasto | Proveedores de la selección con gasto vigente | 2,000 |
+| Participación de los 10 mayores proveedores | Gasto de los 10 proveedores con más gasto entre el gasto de la selección (`TOPN` sobre `ALLSELECTED`) | 0.57 % |
+| Participación de los 100 mayores proveedores | Igual, con los 100 mayores | 5.46 % |
 
 ## Validación contra la línea base (consultas DAX sobre el modelo publicado, 2026-12-08)
 
