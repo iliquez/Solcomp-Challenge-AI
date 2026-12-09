@@ -28,7 +28,8 @@ Las grabaciones viven en esa carpeta. Falta anotar abajo la fecha y el nombre ex
 | Controles de calidad (carga inicial) | `fabric/sql/calidad/`, `evidence/resultados_pruebas/3.5-controles-de-calidad.md` | 3 | Completa para `01_inicial`; tras el incremental (4.1) salen sin fallas |
 | Métricas de referencia (línea base de `01_inicial`) | `fabric/sql/metricas/`, `evidence/resultados_pruebas/3.6-metricas-de-referencia.md` | 3 | Completa |
 | Prompts de Gerson por tarea | `evidence/prompts-gerson.md` (prompts textuales de las Fases 0 a 3, 2026-11-19 a 2026-12-04) | 0–3 | Completa |
-| Tablero, página 2: proveedores y cambio tras el incremental | `powerbi/Control de Gastos.Report` (página `a7c3e15d0b92f6481e3d`), 9 medidas nuevas en `Medidas.tmdl`, `evidence/resultados_pruebas/5.4-pagina-2-tablero.md`, `evidence/capturas/5.4-pagina-2-proveedores-incremental.jpg` | 5 | Completa (publicada y verificada sin diferencias; falta interacción, 5.6) |
+| Tablero, página 2: proveedores y cambio tras el incremental | `powerbi/Control de Gastos.Report` (página `a7c3e15d0b92f6481e3d`), 9 medidas nuevas en `Medidas.tmdl`, `evidence/resultados_pruebas/5.4-pagina-2-tablero.md`, `evidence/capturas/5.4-pagina-2-proveedores-incremental.jpg` | 5 | Completa (publicada y verificada sin diferencias) |
+| Tablero: segmentadores, interacción y publicación | `powerbi/Control de Gastos.Report` (7 segmentadores), `scripts/publicar_reporte.ps1`, `evidence/resultados_pruebas/5.6-interaccion-y-publicacion.md`, `evidence/capturas/5.6-*.jpg` | 5 | Completa (publicada y probada en el servicio) |
 | Pruebas controladas, observaciones, consulta IA y agente | — | 4–8 | Sin iniciar |
 
 ## 3. Cierre por fase
