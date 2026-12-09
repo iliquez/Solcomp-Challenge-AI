@@ -30,6 +30,7 @@ Las grabaciones viven en esa carpeta. Falta anotar abajo la fecha y el nombre ex
 | Prompts de Gerson por tarea | `evidence/prompts-gerson.md` (40 prompts textuales de las Fases 0 a 5, 2026-11-19 a 2026-12-09) | 0–5 | Completa |
 | Tablero, página 2: proveedores y cambio tras el incremental | `powerbi/Control de Gastos.Report` (página `a7c3e15d0b92f6481e3d`), 9 medidas nuevas en `Medidas.tmdl`, `evidence/resultados_pruebas/5.4-pagina-2-tablero.md`, `evidence/capturas/5.4-pagina-2-proveedores-incremental.jpg` | 5 | Completa (publicada y verificada sin diferencias) |
 | Tablero: segmentadores, interacción y publicación | `powerbi/Control de Gastos.Report` (7 segmentadores), `scripts/publicar_reporte.ps1`, `evidence/resultados_pruebas/5.6-interaccion-y-publicacion.md`, `evidence/capturas/5.6-*.jpg` | 5 | Completa (publicada y probada en el servicio) |
+| Tablero: rediseño, ajustes y validación (portada, panel de navegación, filtros plegables, tooltip, subKPIs de año anterior, diseño Solcomp) | `powerbi/Control de Gastos.Report`, 13 medidas nuevas en `Medidas.tmdl`, `scripts/publicar_modelo.ps1`, `evidence/resultados_pruebas/5.7-redisenio-del-tablero.md`, `evidence/capturas/5.7-*.jpg` | 5 | Completa (modelo y reporte publicados; revisado en el servicio) |
 | Pruebas controladas, observaciones, consulta IA y agente | — | 4–8 | Sin iniciar |
 
 ## 3. Cierre por fase
