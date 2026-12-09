@@ -1,7 +1,7 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
   "name": "a7c3e15d0b92f6481e3d",
-  "displayName": "Proveedores y cambio tras el incremental",
+  "displayName": "Gasto de Proveedores",
   "displayOption": "FitToPage",
   "height": 744,
   "width": 1280,

@@ -106,7 +106,7 @@
             "tooltip": {
               "expr": {
                 "Literal": {
-                  "Value": "'Proveedores y cambio tras el incremental'"
+                  "Value": "'Gasto de Proveedores'"
                 }
               }
             }

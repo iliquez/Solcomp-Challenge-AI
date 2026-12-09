@@ -74,6 +74,12 @@
               "visualType": "slicer",
               "objects": {}
             }
+          },
+          "41a2dabcc5800dda6df6": {
+            "singleVisual": {
+              "visualType": "slicer",
+              "objects": {}
+            }
           }
         }
       }

@@ -98,6 +98,15 @@
                 "mode": "hidden"
               }
             }
+          },
+          "a6fadb2f3105f0bf038b": {
+            "singleVisual": {
+              "visualType": "slicer",
+              "objects": {},
+              "display": {
+                "mode": "hidden"
+              }
+            }
           }
         }
       }

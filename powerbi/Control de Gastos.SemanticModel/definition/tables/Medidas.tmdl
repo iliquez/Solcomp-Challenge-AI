@@ -346,6 +346,131 @@ table Medidas
 		formatString: 0.00%
 		displayFolder: Concentración
 		lineageTag: c1f6fedf-f99c-4dd8-8f5b-f65c7379f988
+	/// Gasto neto vigente, en GTQ, de los mismos meses completos de la selección pero del año anterior (2026-01 a 2026-10 se compara con 2025-01 a 2025-10). Vacío si el año anterior no tiene datos.
+	measure 'Gasto neto año anterior' =
+			VAR _mesParcial = [Mes parcial]
+			VAR _mesesAnt =
+			    SELECTCOLUMNS(
+			        FILTER(VALUES(Fecha[Año-Mes]), Fecha[Año-Mes] <> _mesParcial && NOT ISBLANK([Gasto neto vigente])),
+			        "Periodo", FORMAT(VALUE(LEFT(Fecha[Año-Mes], 4)) - 1, "0") & MID(Fecha[Año-Mes], 5, 3)
+			    )
+			RETURN
+			    CALCULATE([Gasto neto vigente], REMOVEFILTERS(Fecha), TREATAS(_mesesAnt, Fecha[Año-Mes]))
+		formatString: #,##0.00
+		displayFolder: Año anterior
+		lineageTag: 8466fed2-eac5-4f5d-8da4-95466478370b
+
+	/// Presupuesto, en GTQ, de los mismos meses completos de la selección pero del año anterior.
+	measure 'Presupuesto año anterior' =
+			VAR _mesParcial = [Mes parcial]
+			VAR _mesesAnt =
+			    SELECTCOLUMNS(
+			        FILTER(VALUES(Fecha[Año-Mes]), Fecha[Año-Mes] <> _mesParcial && NOT ISBLANK([Gasto neto vigente])),
+			        "Periodo", FORMAT(VALUE(LEFT(Fecha[Año-Mes], 4)) - 1, "0") & MID(Fecha[Año-Mes], 5, 3)
+			    )
+			RETURN
+			    CALCULATE([Presupuesto], REMOVEFILTERS(Fecha), TREATAS(_mesesAnt, Fecha[Año-Mes]))
+		formatString: #,##0.00
+		displayFolder: Año anterior
+		lineageTag: 3193c1c9-c352-461f-99fe-5e9c13b70d0e
+
+	/// Gasto neto entre presupuesto de los mismos meses del año anterior.
+	measure 'Ejecución año anterior' =
+			DIVIDE([Gasto neto año anterior], [Presupuesto año anterior])
+		formatString: 0.00%
+		displayFolder: Año anterior
+		lineageTag: 94e8072a-22bb-4e5a-8966-7531ece759b9
+
+	/// Parte de los meses del año anterior (los mismos meses completos de la selección) en que el gasto superó al presupuesto.
+	measure 'Recurrencia año anterior' =
+			VAR _mesParcial = [Mes parcial]
+			VAR _mesesAnt =
+			    SELECTCOLUMNS(
+			        FILTER(VALUES(Fecha[Año-Mes]), Fecha[Año-Mes] <> _mesParcial && NOT ISBLANK([Gasto neto vigente])),
+			        "Periodo", FORMAT(VALUE(LEFT(Fecha[Año-Mes], 4)) - 1, "0") & MID(Fecha[Año-Mes], 5, 3)
+			    )
+			VAR _sobre = CALCULATE(SUMX(VALUES(Fecha[Año-Mes]), IF([Gasto neto vigente] > [Presupuesto], 1, 0)), REMOVEFILTERS(Fecha), TREATAS(_mesesAnt, Fecha[Año-Mes]))
+			VAR _con = CALCULATE(SUMX(VALUES(Fecha[Año-Mes]), IF(NOT ISBLANK([Presupuesto]), 1, 0)), REMOVEFILTERS(Fecha), TREATAS(_mesesAnt, Fecha[Año-Mes]))
+			RETURN
+			    DIVIDE(_sobre, _con)
+		formatString: 0.0%
+		displayFolder: Año anterior
+		lineageTag: d0df3566-a0d6-40cd-89d3-b00f6eeb91a2
+
+	/// Variación relativa del gasto neto de meses completos contra el mismo periodo del año anterior. Positiva cuando se gastó más que el año anterior.
+	measure 'Gasto neto vs año anterior' =
+			VAR _ant = [Gasto neto año anterior]
+			RETURN
+			    IF(NOT ISBLANK(_ant), DIVIDE([Gasto neto vigente de meses completos] - _ant, _ant))
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Año anterior
+		lineageTag: 522c6188-437a-4312-af4d-4d8c4acecc56
+
+	/// Variación relativa del presupuesto de meses completos contra el mismo periodo del año anterior.
+	measure 'Presupuesto vs año anterior' =
+			VAR _ant = [Presupuesto año anterior]
+			RETURN
+			    IF(NOT ISBLANK(_ant), DIVIDE([Presupuesto de meses completos] - _ant, _ant))
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Año anterior
+		lineageTag: 799d45c4-7ad0-47cc-bf1c-20b4f88e4177
+
+	/// Diferencia en puntos porcentuales de la ejecución del presupuesto contra el año anterior.
+	measure 'Ejecución vs año anterior' =
+			VAR _ant = [Ejecución año anterior]
+			RETURN
+			    IF(NOT ISBLANK(_ant), [Ejecución del presupuesto] - _ant)
+		formatString: +0.00%;-0.00%;0.00%
+		displayFolder: Año anterior
+		lineageTag: a3d830f0-bd8b-45b3-be0f-4fde09b54a3d
+
+	/// Diferencia en puntos porcentuales de la recurrencia de la desviación contra el año anterior.
+	measure 'Recurrencia vs año anterior' =
+			VAR _ant = [Recurrencia año anterior]
+			RETURN
+			    IF(NOT ISBLANK(_ant), [Recurrencia de la desviación] - _ant)
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Año anterior
+		lineageTag: 101aeb15-0b25-459f-928b-5a95e46e37af
+
+	/// Texto para la tarjeta: gasto neto del año anterior y variación contra él (▲ más, ▼ menos).
+	measure 'Gasto neto año anterior y variación' =
+			VAR _ant = [Gasto neto año anterior]
+			VAR _var = [Gasto neto vs año anterior]
+			VAR _valor = IF(ABS(_ant) >= 1000000000, FORMAT(_ant / 1000000000, "0.00") & "bn", FORMAT(_ant / 1000000, "0.00") & "M")
+			RETURN
+			    IF(NOT ISBLANK(_ant), _valor & "  " & IF(_var >= 0, "▲ ", "▼ ") & FORMAT(ABS(_var), "0.0%"))
+		displayFolder: Año anterior
+		lineageTag: 39b53ab6-1df5-483d-a9f4-2dd3e89e85a7
+
+	/// Texto para la tarjeta: presupuesto del año anterior y variación contra él.
+	measure 'Presupuesto año anterior y variación' =
+			VAR _ant = [Presupuesto año anterior]
+			VAR _var = [Presupuesto vs año anterior]
+			VAR _valor = IF(ABS(_ant) >= 1000000000, FORMAT(_ant / 1000000000, "0.00") & "bn", FORMAT(_ant / 1000000, "0.00") & "M")
+			RETURN
+			    IF(NOT ISBLANK(_ant), _valor & "  " & IF(_var >= 0, "▲ ", "▼ ") & FORMAT(ABS(_var), "0.0%"))
+		displayFolder: Año anterior
+		lineageTag: f4900299-8865-40f1-a63b-634201d1c898
+
+	/// Texto para la tarjeta: ejecución del año anterior y diferencia en puntos porcentuales.
+	measure 'Ejecución año anterior y variación' =
+			VAR _ant = [Ejecución año anterior]
+			VAR _var = [Ejecución vs año anterior]
+			RETURN
+			    IF(NOT ISBLANK(_ant), FORMAT(_ant, "0.00%") & "  " & IF(_var >= 0, "▲ ", "▼ ") & FORMAT(ABS(_var) * 100, "0.0") & " pp")
+		displayFolder: Año anterior
+		lineageTag: f16ba2c4-6930-4682-bd20-cf0234710aa7
+
+	/// Texto para la tarjeta: recurrencia del año anterior y diferencia en puntos porcentuales.
+	measure 'Recurrencia año anterior y variación' =
+			VAR _ant = [Recurrencia año anterior]
+			VAR _var = [Recurrencia vs año anterior]
+			RETURN
+			    IF(NOT ISBLANK(_ant), FORMAT(_ant, "0.0%") & "  " & IF(_var >= 0, "▲ ", "▼ ") & FORMAT(ABS(_var) * 100, "0.0") & " pp")
+		displayFolder: Año anterior
+		lineageTag: 0b09d53b-9d90-4436-944f-f75300d3b6d4
+
 	column Medidas
 		isHidden
 		isNameInferred
