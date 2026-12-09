@@ -1,8 +1,10 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/pagesMetadata/1.0.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/pagesMetadata/1.1.0/schema.json",
   "pageOrder": [
+    "93951fc5c4d0b7cf9a3a",
     "04d585e00755c4dc3fc6",
-    "a7c3e15d0b92f6481e3d"
+    "a7c3e15d0b92f6481e3d",
+    "f3d242a2ec78bcffacfa"
   ],
-  "activePageName": "04d585e00755c4dc3fc6"
+  "activePageName": "a7c3e15d0b92f6481e3d"
 }

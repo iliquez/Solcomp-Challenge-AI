@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "e4a7c0d53f6b81249d5e",
   "position": {
-    "x": 696,
-    "y": 176,
-    "z": 4000,
+    "x": 753,
+    "y": 135,
+    "z": 7000,
     "height": 100,
-    "width": 560,
-    "tabOrder": 4000
+    "width": 521,
+    "tabOrder": 7000
   },
   "visual": {
     "visualType": "cardVisual",
@@ -43,7 +43,7 @@
               },
               "queryRef": "Medidas.Gasto diario del mes parcial",
               "nativeQueryRef": "Gasto diario del mes parcial",
-              "displayName": "Por día, parcial"
+              "displayName": "Día parcial"
             },
             {
               "field": {
@@ -58,7 +58,7 @@
               },
               "queryRef": "Medidas.Gasto diario de meses completos",
               "nativeQueryRef": "Gasto diario de meses completos",
-              "displayName": "Por día, ene-oct"
+              "displayName": "Día ene-oct"
             },
             {
               "field": {
@@ -73,7 +73,7 @@
               },
               "queryRef": "Medidas.Veces el gasto diario normal",
               "nativeQueryRef": "Veces el gasto diario normal",
-              "displayName": "Veces lo normal"
+              "displayName": "Veces normal"
             }
           ]
         }
@@ -94,6 +94,17 @@
               "expr": {
                 "Literal": {
                   "Value": "true"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#0A2240'"
+                    }
+                  }
                 }
               }
             }
@@ -117,6 +128,17 @@
               "expr": {
                 "Literal": {
                   "Value": "true"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#5A6B7B'"
+                    }
+                  }
                 }
               }
             }
@@ -181,6 +203,75 @@
               "expr": {
                 "Literal": {
                   "Value": "'Incremental: gasto y ritmo diario'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E2EAF0'"
+                    }
+                  }
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            },
+            "width": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
                 }
               }
             }

@@ -3,6 +3,39 @@
   "name": "04d585e00755c4dc3fc6",
   "displayName": "Desviaciones del presupuesto",
   "displayOption": "FitToPage",
-  "height": 808,
-  "width": 1280
+  "height": 744,
+  "width": 1280,
+  "visualInteractions": [
+    {
+      "source": "ac05f906b0c85d8bcbd2",
+      "target": "230021375338c875e482",
+      "type": "DataFilter"
+    }
+  ],
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#F4F8FB'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ]
+  }
 }

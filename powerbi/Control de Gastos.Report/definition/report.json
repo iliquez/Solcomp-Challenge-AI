@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.0.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.4.0/schema.json",
   "themeCollection": {
     "baseTheme": {
       "name": "CY24SU10",
@@ -9,6 +9,15 @@
         "page": "1.3.95"
       },
       "type": "SharedResources"
+    },
+    "customTheme": {
+      "name": "Solcomp-cc1aebbf.json",
+      "reportVersionAtImport": {
+        "visual": "1.8.95",
+        "report": "2.0.95",
+        "page": "1.3.95"
+      },
+      "type": "RegisteredResources"
     }
   },
   "objects": {
@@ -19,6 +28,19 @@
             "expr": {
               "Literal": {
                 "Value": "'Middle'"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "outspacePane": [
+      {
+        "properties": {
+          "expanded": {
+            "expr": {
+              "Literal": {
+                "Value": "false"
               }
             }
           }
@@ -37,6 +59,57 @@
           "type": "BaseTheme"
         }
       ]
+    },
+    {
+      "name": "RegisteredResources",
+      "type": "RegisteredResources",
+      "items": [
+        {
+          "name": "dashboard-active.png",
+          "path": "dashboard-active.png",
+          "type": "Image"
+        },
+        {
+          "name": "dashboard-inactive.png",
+          "path": "dashboard-inactive.png",
+          "type": "Image"
+        },
+        {
+          "name": "filter-settings-active.png",
+          "path": "filter-settings-active.png",
+          "type": "Image"
+        },
+        {
+          "name": "filter-settings-inactive.png",
+          "path": "filter-settings-inactive.png",
+          "type": "Image"
+        },
+        {
+          "name": "home-inactive.png",
+          "path": "home-inactive.png",
+          "type": "Image"
+        },
+        {
+          "name": "logo-solcomp-blanco.png",
+          "path": "logo-solcomp-blanco.png",
+          "type": "Image"
+        },
+        {
+          "name": "Solcomp-cc1aebbf.json",
+          "path": "Solcomp-cc1aebbf.json",
+          "type": "CustomTheme"
+        },
+        {
+          "name": "supplier-active.png",
+          "path": "supplier-active.png",
+          "type": "Image"
+        },
+        {
+          "name": "supplier-inactive.png",
+          "path": "supplier-inactive.png",
+          "type": "Image"
+        }
+      ]
     }
   ],
   "settings": {
@@ -46,5 +119,6 @@
     "allowChangeFilterTypes": true,
     "useEnhancedTooltips": true,
     "useDefaultAggregateDisplayName": true
-  }
+  },
+  "linguisticSchemaSyncVersion": 0
 }

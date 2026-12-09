@@ -1,0 +1,28 @@
+{
+  "name": "Solcomp-cc1aebbf.json",
+  "dataColors": [
+    "#00A7E0",
+    "#0A2240",
+    "#3EB667",
+    "#7A8896",
+    "#0090C2",
+    "#B3E9F2",
+    "#3F5266",
+    "#98A6B4"
+  ],
+  "foreground": "#0A2240",
+  "foregroundNeutralSecondary": "#5A6B7B",
+  "foregroundNeutralTertiary": "#98A6B4",
+  "background": "#FFFFFF",
+  "backgroundLight": "#F4F8FB",
+  "backgroundNeutral": "#E2EAF0",
+  "tableAccent": "#00A7E0",
+  "good": "#3EB667",
+  "neutral": "#E6B800",
+  "bad": "#D64554",
+  "maximum": "#3EB667",
+  "center": "#E6B800",
+  "minimum": "#D64554",
+  "hyperlink": "#00A7E0",
+  "visitedHyperlink": "#0090C2"
+}

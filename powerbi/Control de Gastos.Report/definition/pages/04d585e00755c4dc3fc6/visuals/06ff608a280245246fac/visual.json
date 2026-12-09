@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "06ff608a280245246fac",
   "position": {
-    "x": 24,
-    "y": 292,
-    "z": 4000,
+    "x": 75,
+    "y": 251,
+    "z": 7000,
     "height": 270,
-    "width": 744,
-    "tabOrder": 4000
+    "width": 724,
+    "tabOrder": 7000
   },
   "visual": {
     "visualType": "lineChart",
@@ -27,25 +27,8 @@
                 }
               },
               "queryRef": "Fecha.Año-Mes",
-              "nativeQueryRef": "Año-Mes"
-            }
-          ]
-        },
-        "Y": {
-          "projections": [
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Medidas"
-                    }
-                  },
-                  "Property": "Gasto neto vigente de meses completos"
-                }
-              },
-              "queryRef": "Medidas.Gasto neto vigente de meses completos",
-              "nativeQueryRef": "Gasto neto vigente de meses completos"
+              "nativeQueryRef": "Año-Mes",
+              "active": true
             }
           ]
         },
@@ -66,7 +49,42 @@
               "nativeQueryRef": "Región"
             }
           ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Gasto neto vigente"
+                }
+              },
+              "queryRef": "Medidas.Gasto neto vigente",
+              "nativeQueryRef": "Gasto neto vigente"
+            }
+          ]
         }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Fecha"
+                  }
+                },
+                "Property": "Año-Mes"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
       }
     },
     "objects": {
@@ -125,7 +143,76 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Gasto neto vigente por mes y región (meses completos)'"
+                  "Value": "'Gasto neto vigente por mes y región '"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E2EAF0'"
+                    }
+                  }
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            },
+            "width": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
                 }
               }
             }

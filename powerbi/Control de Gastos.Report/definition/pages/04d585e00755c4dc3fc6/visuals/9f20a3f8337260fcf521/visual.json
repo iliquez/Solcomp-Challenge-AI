@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "9f20a3f8337260fcf521",
   "position": {
-    "x": 24,
-    "y": 176,
-    "z": 2000,
-    "height": 100,
-    "width": 700,
-    "tabOrder": 2000
+    "x": 74.596026490066222,
+    "y": 113.58940397350993,
+    "z": 3000,
+    "height": 125.45695364238411,
+    "width": 1198.6225165562914,
+    "tabOrder": 3000
   },
   "visual": {
     "visualType": "cardVisual",
@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "Medidas.Gasto neto vigente de meses completos",
-              "nativeQueryRef": "Gasto neto vigente de meses completos"
+              "nativeQueryRef": "Gasto neto vigente de meses completos",
+              "displayName": "Gasto neto"
             },
             {
               "field": {
@@ -41,7 +42,8 @@
                 }
               },
               "queryRef": "Medidas.Presupuesto de meses completos",
-              "nativeQueryRef": "Presupuesto de meses completos"
+              "nativeQueryRef": "Presupuesto de meses completos",
+              "displayName": "Presupuesto"
             },
             {
               "field": {
@@ -55,7 +57,8 @@
                 }
               },
               "queryRef": "Medidas.Ejecución del presupuesto",
-              "nativeQueryRef": "Ejecución del presupuesto"
+              "nativeQueryRef": "Ejecución del presupuesto",
+              "displayName": "Ejecución"
             },
             {
               "field": {
@@ -69,7 +72,8 @@
                 }
               },
               "queryRef": "Medidas.Recurrencia de la desviación",
-              "nativeQueryRef": "Recurrencia de la desviación"
+              "nativeQueryRef": "Recurrencia de la desviación",
+              "displayName": "Recurrencia"
             }
           ]
         }
@@ -90,6 +94,17 @@
               "expr": {
                 "Literal": {
                   "Value": "true"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#0A2240'"
+                    }
+                  }
                 }
               }
             }
@@ -113,6 +128,17 @@
               "expr": {
                 "Literal": {
                   "Value": "true"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#5A6B7B'"
+                    }
+                  }
                 }
               }
             }
@@ -174,6 +200,75 @@
               "expr": {
                 "Literal": {
                   "Value": "'Meses completos: gasto neto vigente contra presupuesto'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E2EAF0'"
+                    }
+                  }
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            },
+            "width": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
                 }
               }
             }

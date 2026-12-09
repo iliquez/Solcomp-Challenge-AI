@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "d3f6b9c42e5a70138c4d",
   "position": {
-    "x": 340,
-    "y": 176,
-    "z": 3000,
+    "x": 383,
+    "y": 135,
+    "z": 5000,
     "height": 100,
-    "width": 340,
-    "tabOrder": 3000
+    "width": 355,
+    "tabOrder": 5000
   },
   "visual": {
     "visualType": "cardVisual",
@@ -28,7 +28,7 @@
               },
               "queryRef": "Medidas.Líneas cargadas del mes parcial",
               "nativeQueryRef": "Líneas cargadas del mes parcial",
-              "displayName": "Líneas cargadas"
+              "displayName": "Líneas"
             },
             {
               "field": {
@@ -43,7 +43,7 @@
               },
               "queryRef": "Medidas.Documentos cargados del mes parcial",
               "nativeQueryRef": "Documentos cargados del mes parcial",
-              "displayName": "Documentos cargados"
+              "displayName": "Docs"
             },
             {
               "field": {
@@ -58,7 +58,7 @@
               },
               "queryRef": "Medidas.Tasa de anulación del mes parcial",
               "nativeQueryRef": "Tasa de anulación del mes parcial",
-              "displayName": "Tasa de anulación"
+              "displayName": "Anulación"
             }
           ]
         }
@@ -71,7 +71,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "16D"
+                  "Value": "14D"
                 }
               }
             },
@@ -86,6 +86,17 @@
               "expr": {
                 "Literal": {
                   "Value": "1D"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#0A2240'"
+                    }
+                  }
                 }
               }
             }
@@ -109,6 +120,17 @@
               "expr": {
                 "Literal": {
                   "Value": "true"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#5A6B7B'"
+                    }
+                  }
                 }
               }
             }
@@ -173,6 +195,75 @@
               "expr": {
                 "Literal": {
                   "Value": "'Incremental: volumen cargado'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E2EAF0'"
+                    }
+                  }
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            },
+            "width": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
                 }
               }
             }
