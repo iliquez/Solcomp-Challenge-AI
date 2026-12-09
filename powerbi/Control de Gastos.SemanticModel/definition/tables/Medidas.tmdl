@@ -471,6 +471,19 @@ table Medidas
 		displayFolder: Año anterior
 		lineageTag: 0b09d53b-9d90-4436-944f-f75300d3b6d4
 
+	/// Gasto neto vigente por día con gasto (de los días con al menos un documento vigente) en el periodo visible. Por mes da el promedio diario de ese mes; no depende de cuántos días tenga el mes ni de cuántos se hayan cargado.
+	measure 'Gasto diario promedio' =
+			VAR _dias =
+			    CALCULATE(
+			        DISTINCTCOUNT(Gastos[Fecha del documento]),
+			        'Estado del documento'[Cuenta en métricas] = TRUE()
+			    )
+			RETURN
+			    DIVIDE([Gasto neto vigente], _dias)
+		formatString: #,##0.00
+		displayFolder: Gasto
+		lineageTag: 01942e9f-5321-439b-ac94-d5680fe83adc
+
 	column Medidas
 		isHidden
 		isNameInferred
