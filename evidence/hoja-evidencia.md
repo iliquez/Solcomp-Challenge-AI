@@ -62,5 +62,6 @@ Las grabaciones viven en esa carpeta. Falta anotar abajo la fecha y el nombre ex
 | Métricas 3.6 y controles 3.5 tras compactar y repetir | 4.0 s las métricas (11.9 s antes); controles de 0.3 a 3.5 s (antes de 1.9 a 5.0 s) | `evidence/resultados_pruebas/4.3-repetir-incremental.md` |
 | Verificación de la página 2 del tablero (5.4): DAX contra SQL | 6.6 s SQL y 6.9 s DAX; 4 resultados y 328 filas comparadas, 0 diferencias | `scripts/verificar_tablero.ps1 -Pagina 2` (2026-12-09) |
 | Medidas nuevas de la página 2 (9 medidas en una consulta DAX) | 4.4 s | `executeQueries` sobre el modelo publicado (2026-12-09) |
+| Validación PBIR del reporte con `powerbi-report-author validate` (2 páginas) | 6.4 s; 0 errores y 0 advertencias | `evidence/resultados_pruebas/5.4-pagina-2-tablero.md` (2026-12-09) |
 
 Entorno de las mediciones de carga: capacidad de prueba de Fabric (FTL64), Starter Pool y Fabric Runtime 2.0. Los tiempos de procesamiento salen de `silver.etl_ejecucion` (columna `DuracionSegundos`); el total del notebook incluye el arranque de la sesión de Spark, el cálculo del SHA-256 de los archivos y las verificaciones finales de conteo.
