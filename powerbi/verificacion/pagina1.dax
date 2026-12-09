@@ -1,0 +1,40 @@
+// Tarea 5.5 - Consultas DAX equivalentes a fabric/sql/metricas/03_verificacion_tablero.sql, en el mismo orden.
+// Cada consulta empieza despues de una linea "-- ###". Usan las mismas medidas que la pagina 1 del tablero.
+
+-- ### 1. Indicadores de las tarjetas
+EVALUATE ROW(
+    "gasto_completos", [Gasto neto vigente de meses completos],
+    "presupuesto_completos", [Presupuesto de meses completos],
+    "desviacion_abs", [Desviación absoluta],
+    "r_desviacion_rel", [Desviación relativa],
+    "r_ejecucion", [Ejecución del presupuesto],
+    "meses_sobre", [Meses sobre presupuesto],
+    "meses_con_presupuesto", [Meses con presupuesto],
+    "r_recurrencia", [Recurrencia de la desviación],
+    "gasto_parcial", [Gasto vigente del mes parcial],
+    "presupuesto_prorrateado", [Presupuesto prorrateado del mes parcial],
+    "desviacion_abs_parcial", [Desviación absoluta del mes parcial],
+    "r_desviacion_rel_parcial", [Desviación relativa del mes parcial]
+)
+
+-- ### 2. Gasto mensual por region
+EVALUATE SUMMARIZECOLUMNS(Fecha[Año-Mes], Sucursal[Región], "gasto", [Gasto neto vigente de meses completos])
+
+-- ### 3. Desviacion absoluta por sucursal
+EVALUATE SUMMARIZECOLUMNS(Sucursal[Sucursal], "desviacion_abs", [Desviación absoluta])
+
+-- ### 4. Matriz de articulos
+EVALUATE SUMMARIZECOLUMNS(
+    'Artículo'[Artículo],
+    "gasto", [Gasto neto vigente de meses completos],
+    "presupuesto", [Presupuesto de meses completos],
+    "desviacion_abs", [Desviación absoluta],
+    "r_desviacion_rel", [Desviación relativa],
+    "r_recurrencia", [Recurrencia de la desviación]
+)
+
+-- ### 5. Por anio
+EVALUATE SUMMARIZECOLUMNS(Fecha[Año], "gasto", [Gasto neto vigente de meses completos], "presupuesto", [Presupuesto de meses completos])
+
+-- ### 6. Por region
+EVALUATE SUMMARIZECOLUMNS(Sucursal[Región], "gasto", [Gasto neto vigente de meses completos])

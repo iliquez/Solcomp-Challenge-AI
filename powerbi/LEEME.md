@@ -66,7 +66,7 @@ Sucursal, Artículo y Fecha son dimensiones compartidas por los dos hechos: un s
 
 ## Reporte
 
-[`Control de Gastos.Report`](Control%20de%20Gastos.Report) y [`Control de Gastos.pbip`](Control%20de%20Gastos.pbip): reporte delgado ligado al modelo publicado, con la página 1 "Desviaciones del presupuesto" (tarea 5.3, publicada en el workspace con el id `40e3c91a-074e-4d7d-98ec-38d1573a9595`). Detalle y captura en [`evidence/resultados_pruebas/5.3-pagina-1-tablero.md`](../evidence/resultados_pruebas/5.3-pagina-1-tablero.md). Falta la página 2 (5.4) y la interacción (5.6).
+[`Control de Gastos.Report`](Control%20de%20Gastos.Report) y [`Control de Gastos.pbip`](Control%20de%20Gastos.pbip): reporte delgado ligado al modelo publicado, con la página 1 "Desviaciones del presupuesto" (tarea 5.3, publicada en el workspace con el id `40e3c91a-074e-4d7d-98ec-38d1573a9595`). Detalle y captura en [`evidence/resultados_pruebas/5.3-pagina-1-tablero.md`](../evidence/resultados_pruebas/5.3-pagina-1-tablero.md). Los indicadores se verifican con `scripts/verificar_tablero.ps1` (consultas DAX en [`verificacion/pagina1.dax`](verificacion/pagina1.dax) contra un cálculo independiente en SQL; ver [5.5](../evidence/resultados_pruebas/5.5-verificacion-tablero.md)). Falta la página 2 (5.4) y la interacción (5.6).
 
 ## Cómo abrirlo
 
