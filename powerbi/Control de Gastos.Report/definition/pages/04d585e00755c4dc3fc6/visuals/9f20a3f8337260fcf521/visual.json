@@ -68,12 +68,12 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Recurrencia de la desviación"
+                  "Property": "Partidas sobre su presupuesto"
                 }
               },
-              "queryRef": "Medidas.Recurrencia de la desviación",
-              "nativeQueryRef": "Recurrencia de la desviación",
-              "displayName": "Recurrencia"
+              "queryRef": "Medidas.Partidas sobre su presupuesto",
+              "nativeQueryRef": "Partidas sobre su presupuesto",
+              "displayName": "Partidas (artículos) sobre presupuesto"
             }
           ]
         }
@@ -446,7 +446,7 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Recurrencia año anterior y variación"
+                  "Property": "Partidas sobre su presupuesto: detalle"
                 }
               }
             }
@@ -459,7 +459,7 @@
                 }
               }
             ],
-            "metadata": "Medidas.Recurrencia de la desviación",
+            "metadata": "Medidas.Partidas sobre su presupuesto",
             "id": "field-3bfc895b-e132-42bf-88f6-30c926456ae3",
             "order": 0
           }
@@ -615,7 +615,7 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Recurrencia vs año anterior"
+                  "Property": "Partidas sobre su presupuesto: detalle"
                 }
               }
             },
@@ -639,7 +639,7 @@
             }
           },
           "selector": {
-            "metadata": "Medidas.Recurrencia de la desviación"
+            "metadata": "Medidas.Partidas sobre su presupuesto"
           }
         }
       ],
@@ -802,7 +802,7 @@
             }
           },
           "selector": {
-            "metadata": "Medidas.Recurrencia de la desviación"
+            "metadata": "Medidas.Partidas sobre su presupuesto"
           }
         },
         {
@@ -817,13 +817,13 @@
             "titleText": {
               "expr": {
                 "Literal": {
-                  "Value": "'vs AA'"
+                  "Value": "'Son'"
                 }
               }
             }
           },
           "selector": {
-            "metadata": "Medidas.Recurrencia de la desviación",
+            "metadata": "Medidas.Partidas sobre su presupuesto",
             "id": "field-3bfc895b-e132-42bf-88f6-30c926456ae3"
           }
         }

@@ -892,3 +892,25 @@ table Medidas
 			    IF(_n > 100, FORMAT(_parejo, "0.00%") & " (el real es " & FORMAT(DIVIDE([Participación de los 100 mayores proveedores], _parejo), "0.0") & " veces mayor)")
 		displayFolder: Concentración
 		lineageTag: 7d7a3be9-5656-48fd-bec2-0e95f104375e
+
+	/// Artículos con presupuesto en los meses completos de la selección.
+	measure 'Partidas con presupuesto' =
+			COUNTROWS(FILTER(VALUES('Artículo'[Artículo]), [Presupuesto de meses completos] > 0))
+		formatString: #,##0
+		displayFolder: Desviación
+		lineageTag: 9cc2d0a5-d3b0-45c3-9f4e-7e7da385d2db
+
+	/// Artículos cuyo gasto neto vigente de meses completos supera su presupuesto, entre los que tienen presupuesto (hoy 110 de 120 en 2026).
+	measure 'Partidas sobre su presupuesto' =
+			COUNTROWS(FILTER(VALUES('Artículo'[Artículo]), [Presupuesto de meses completos] > 0 && [Desviación absoluta] > 0))
+		formatString: #,##0
+		displayFolder: Desviación
+		lineageTag: 026bf1cd-d12a-491e-a118-0be9f8fd73c2
+
+	/// Texto de apoyo del indicador Partidas sobre presupuesto: qué porcentaje y de cuántas partidas con presupuesto.
+	measure 'Partidas sobre su presupuesto: detalle' =
+			VAR _n = [Partidas con presupuesto]
+			RETURN
+			    IF(_n > 0, FORMAT(DIVIDE([Partidas sobre su presupuesto], _n), "0%") & " de " & FORMAT(_n, "#,##0") & " partidas")
+		displayFolder: Desviación
+		lineageTag: 0ed7213c-20d0-405f-8a93-cafabf2a92e8

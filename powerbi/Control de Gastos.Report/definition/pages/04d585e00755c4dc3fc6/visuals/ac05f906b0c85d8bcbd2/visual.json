@@ -797,7 +797,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Partidas a revisar primero: prioridad = promedio de la posición en monto, % y tendencia (meses completos)'"
+                  "Value": "'Partidas a revisar primero (cada partida es un artículo; al expandir se ve por sucursal): prioridad = promedio de la posición en monto, % y tendencia (meses completos)'"
                 }
               }
             },
