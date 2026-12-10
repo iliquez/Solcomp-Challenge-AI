@@ -79,8 +79,11 @@ Write-Host ("DAX: {0} consultas en {1:N1} s" -f $daxSets.Count, $reloj.Elapsed.T
 
 # ---- 3. Comparacion ----
 if ($Pagina -eq 1) {
-    $nombres = @("Indicadores de las tarjetas", "Gasto mensual por region", "Desviacion por sucursal", "Matriz de articulos", "Gasto y presupuesto por anio", "Gasto por region")
-    $claves = @(0, 2, 1, 1, 1, 1)
+    $nombres = @("Indicadores de las tarjetas", "Gasto mensual por region", "Desviacion por sucursal", "Matriz de articulos", "Gasto y presupuesto por anio", "Gasto por region",
+        "Partidas sobre su presupuesto y fecha de corte", "Comparacion con el anio anterior (2026)", "Aporte y desviacion relativa por sucursal",
+        "Aporte y desviacion relativa por familia", "Mapa de calor familia por sucursal", "Cascada del presupuesto al gasto", "Partidas a revisar (prioridad, tendencia y razon)",
+        "Conclusiones en texto")
+    $claves = @(0, 2, 1, 1, 1, 1, 1, 0, 1, 1, 2, 1, 1, 0)
 } else {
     $nombres = @("Indicadores de las tarjetas", "Los 15 proveedores con mas gasto", "Participacion por segmento", "Gasto por dia en 2026 y dia normal", "Curva de Pareto (100 grupos)", "Ejecucion, fecha de corte y textos de apoyo")
     $claves = @(0, 1, 1, 1, 1, 0)

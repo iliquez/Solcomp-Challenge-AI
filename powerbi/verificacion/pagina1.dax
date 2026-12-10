@@ -38,3 +38,62 @@ EVALUATE SUMMARIZECOLUMNS(Fecha[Año], "gasto", [Gasto neto vigente de meses com
 
 -- ### 6. Por region
 EVALUATE SUMMARIZECOLUMNS(Sucursal[Región], "gasto", [Gasto neto vigente de meses completos])
+
+-- ### 7. Partidas sobre su presupuesto y fecha de corte (tarjeta), sin filtro de anio y con 2026
+EVALUATE
+UNION(
+    ROW("contexto", "Todos", "partidas", [Partidas sobre su presupuesto], "partidas_txt", [Partidas sobre su presupuesto: detalle], "fecha_corte", FORMAT([Fecha de corte], "yyyy-MM-dd")),
+    CALCULATETABLE(
+        ROW("contexto", "2026", "partidas", [Partidas sobre su presupuesto], "partidas_txt", [Partidas sobre su presupuesto: detalle], "fecha_corte", FORMAT([Fecha de corte], "yyyy-MM-dd")),
+        TREATAS({2026}, Fecha[Año])
+    )
+)
+
+-- ### 8. Comparacion con el anio anterior (tarjeta), con el segmentador de anio en 2026
+EVALUATE
+CALCULATETABLE(
+    ROW(
+        "gasto_ant", [Gasto neto año anterior],
+        "r_gasto_var", [Gasto neto vs año anterior],
+        "presupuesto_ant", [Presupuesto año anterior],
+        "r_presupuesto_var", [Presupuesto vs año anterior],
+        "r_ejecucion_ant", [Ejecución año anterior],
+        "r_ejecucion_var", [Ejecución vs año anterior],
+        "gasto_txt", [Gasto neto año anterior y variación],
+        "presupuesto_txt", [Presupuesto año anterior y variación],
+        "ejecucion_txt", [Ejecución año anterior y variación]
+    ),
+    TREATAS({2026}, Fecha[Año])
+)
+
+-- ### 9. Aporte a la desviacion y desviacion relativa por sucursal (barras y tooltip)
+EVALUATE SUMMARIZECOLUMNS(Sucursal[Sucursal], "r_aporte", [Aporte a la desviación], "r_desviacion_rel", [Desviación relativa])
+
+-- ### 10. Aporte a la desviacion y desviacion relativa por familia (barras con el selector en Familia)
+EVALUATE SUMMARIZECOLUMNS('Artículo'[Familia], "r_aporte", [Aporte a la desviación], "r_desviacion_rel", [Desviación relativa])
+
+-- ### 11. Mapa de calor: aporte a la desviacion por familia y sucursal
+EVALUATE SUMMARIZECOLUMNS('Artículo'[Familia], Sucursal[Sucursal], "r_aporte", [Aporte a la desviación])
+
+-- ### 12. Cascada del presupuesto al gasto por familia
+EVALUATE SUMMARIZECOLUMNS('Pasos de la cascada'[Paso], "valor", [Valor de la cascada])
+
+-- ### 13. Partidas a revisar: prioridad, desviaciones, aporte, tendencia y razon por articulo
+EVALUATE
+SUMMARIZECOLUMNS(
+    'Artículo'[Artículo],
+    "desviacion_abs", [Desviación absoluta],
+    "r_aporte", [Aporte a la desviación],
+    "r_desviacion_rel", [Desviación relativa],
+    "tendencia_pp", [Tendencia reciente de la desviación],
+    "prioridad", [Prioridad de revisión],
+    "por_que", [Por qué revisarla]
+)
+
+-- ### 14. Conclusiones en texto: cascada, aporte por sucursal y desviacion relativa (selector en Sucursal y en Familia)
+EVALUATE ROW(
+    "cascada", [Conclusión de la cascada],
+    "aporte", [Conclusión del aporte por sucursal],
+    "relativa_sucursal", [Conclusión de la desviación relativa],
+    "relativa_familia", CALCULATE([Conclusión de la desviación relativa], TREATAS({1}, 'Desviación por'[Desviación por Orden]))
+)

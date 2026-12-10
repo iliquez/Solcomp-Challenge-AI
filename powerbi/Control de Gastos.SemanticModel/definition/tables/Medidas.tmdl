@@ -676,10 +676,15 @@ table Medidas
 		displayFolder: Concentración
 		lineageTag: 8a2e0369-d7fe-4e81-b247-419ba1fef22a
 
-	/// Cambio, en puntos porcentuales, de la desviación relativa de los últimos 3 meses completos contra la de los meses completos anteriores de la selección. Positivo = la partida empeora.
+	/// Cambio, en puntos porcentuales, de la desviación relativa de los últimos 3 meses completos con presupuesto contra la de los meses completos anteriores de la selección. Positivo = la partida empeora. Solo cuenta meses con presupuesto: los meses del calendario sin datos (diciembre 2026) no entran.
 	measure 'Tendencia reciente de la desviación' =
 			VAR _mp = [Mes parcial]
-			VAR _completos = FILTER(VALUES(Fecha[Año-Mes]), Fecha[Año-Mes] <> _mp)
+			VAR _completos =
+			    FILTER(
+			        VALUES(Fecha[Año-Mes]),
+			        Fecha[Año-Mes] <> _mp
+			            && NOT ISBLANK(CALCULATE([Presupuesto de meses completos], REMOVEFILTERS('Artículo'), REMOVEFILTERS(Sucursal)))
+			    )
 			VAR _ult = TOPN(3, _completos, Fecha[Año-Mes], DESC)
 			VAR _ant = EXCEPT(_completos, _ult)
 			VAR _reciente = CALCULATE([Desviación relativa], _ult)
@@ -690,11 +695,11 @@ table Medidas
 		displayFolder: Prioridad
 		lineageTag: b21c03ea-5d0d-486a-bdc9-72fe9eb19ead
 
-	/// Posición de la partida para revisarla (1 = primero): promedio de sus posiciones en desviación absoluta, desviación relativa y tendencia reciente, comparada con las demás partidas de la selección.
+	/// Posición de la partida para revisarla (1 = primero): promedio de sus posiciones en desviación absoluta, desviación relativa y tendencia reciente, comparada con las demás partidas de la selección que tienen datos (sin el miembro Desconocido).
 	measure 'Prioridad de revisión' =
 			VAR _t =
 			    ADDCOLUMNS(
-			        ALLSELECTED('Artículo'[Artículo]),
+			        FILTER(ALLSELECTED('Artículo'[Artículo]), NOT ISBLANK([Desviación absoluta])),
 			        "@a", [Desviación absoluta],
 			        "@r", [Desviación relativa],
 			        "@t", [Tendencia reciente de la desviación]
@@ -720,7 +725,7 @@ table Medidas
 	measure 'Por qué revisarla' =
 			VAR _t =
 			    ADDCOLUMNS(
-			        ALLSELECTED('Artículo'[Artículo]),
+			        FILTER(ALLSELECTED('Artículo'[Artículo]), NOT ISBLANK([Desviación absoluta])),
 			        "@a", [Desviación absoluta],
 			        "@r", [Desviación relativa],
 			        "@t", [Tendencia reciente de la desviación]
