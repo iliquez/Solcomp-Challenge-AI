@@ -33,3 +33,23 @@ SELECTCOLUMNS(
     "gasto", [gasto],
     "normal", [normal]
 )
+
+-- ### 5. Curva de Pareto (5.8): gasto acumulado por porcentaje de proveedores, barras por grupo y referencia del 80%
+EVALUATE
+SUMMARIZECOLUMNS(
+    'Pareto de proveedores'[Porcentaje de proveedores],
+    "r_acumulado", [Gasto acumulado de proveedores],
+    "hasta_80", [Gasto por grupo hasta el 80%],
+    "despues_80", [Gasto por grupo después del 80%],
+    "r_referencia", [Referencia del 80% del gasto]
+)
+
+-- ### 6. Ejecucion, fecha de corte y textos de apoyo de las tarjetas y la conclusion (5.7 y 5.8)
+EVALUATE ROW(
+    "r_ejecucion", [Ejecución del presupuesto],
+    "fecha_corte", FORMAT([Fecha de corte], "yyyy-MM-dd"),
+    "promedio", [Gasto promedio por proveedor],
+    "top10", [Top 10 contra reparto parejo],
+    "top100", [Top 100 contra reparto parejo],
+    "conclusion", [Conclusión de la concentración de proveedores]
+)

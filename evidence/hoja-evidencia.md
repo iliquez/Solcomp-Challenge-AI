@@ -67,6 +67,7 @@ Las grabaciones viven en esa carpeta. Falta anotar abajo la fecha y el nombre ex
 | Verificación de la página 2 del tablero (5.4): DAX contra SQL | 6.6 s SQL y 6.9 s DAX; 4 resultados y 328 filas comparadas, 0 diferencias | `scripts/verificar_tablero.ps1 -Pagina 2` (2026-12-09) |
 | Medidas nuevas de la página 2 (9 medidas en una consulta DAX) | 4.4 s | `executeQueries` sobre el modelo publicado (2026-12-09) |
 | Validación PBIR del reporte con `powerbi-report-author validate` (2 páginas) | 6.4 s; 0 errores y 0 advertencias | `evidence/resultados_pruebas/5.4-pagina-2-tablero.md` (2026-12-09) |
+| Verificación ampliada de la página "Gasto de Proveedores" (15 medidas, incluida la curva de Pareto) | 8.0 s SQL y 4.9 s DAX; 6 comparaciones y 429 filas, 0 diferencias | `scripts/verificar_tablero.ps1 -Pagina 2` (2026-12-10) |
 | Prioridad de las partidas (5.8): tendencia, posición promedio y razón de 122 artículos | 1.7 s | `executeQueries` sobre el modelo publicado (2026-12-10) |
 | Mapa de calor (5.8): 120 celdas del modelo contra T-SQL independiente | 120 celdas comparadas, diferencia máxima de 0.0005 puntos porcentuales | `fabric/sql/metricas/05_verificacion_mapa_calor.sql` y `evidence/resultados_pruebas/5.8-respuestas-a-las-5-preguntas.md` |
 | Publicación del reporte con la página del incremental (5.8) | 119 partes, `Succeeded` | `scripts/publicar_reporte.ps1` (2026-12-10) |

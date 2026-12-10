@@ -64,3 +64,70 @@ JOIN gold.dim_estado_documento AS e ON e.EstadoDocumentoSk = f.EstadoDocumentoSk
 CROSS JOIN n
 WHERE e.EstadoCodigo = 'Vigente' AND YEAR(f.FechaDocumento) = 2026
 GROUP BY f.FechaDocumento;
+
+-- 5. Curva de Pareto (5.8): para cada porcentaje de proveedores p (1 a 100), el gasto acumulado de los k proveedores con
+--    mas gasto (k = techo de n x p / 100), el gasto del grupo (acumulado de p menos el de p - 1), separado en "hasta el 80%"
+--    (el acumulado anterior es menor a 80%) y "despues del 80%", y la referencia constante de 80%.
+WITH prov AS (
+    SELECT f.TerceroSk, SUM(f.BaseNeta) AS gasto
+    FROM gold.fact_gastos AS f JOIN gold.dim_estado_documento AS e ON e.EstadoDocumentoSk = f.EstadoDocumentoSk
+    WHERE e.EstadoCodigo = 'Vigente' GROUP BY f.TerceroSk HAVING SUM(f.BaseNeta) > 0
+), tot AS (SELECT COUNT(*) AS np, SUM(gasto) AS total FROM prov),
+cum AS (SELECT ROW_NUMBER() OVER (ORDER BY gasto DESC) AS n, gasto FROM prov),
+acu AS (SELECT n, SUM(gasto) OVER (ORDER BY n ROWS UNBOUNDED PRECEDING) AS acum FROM cum),
+dig AS (SELECT d FROM (VALUES (0), (1), (2), (3), (4), (5), (6), (7), (8), (9)) AS v(d)),
+pct AS (SELECT a.d * 10 + b.d + 1 AS p FROM dig AS a CROSS JOIN dig AS b),
+pk AS (
+    SELECT pct.p, a.acum, tot.total
+    FROM pct CROSS JOIN tot
+    JOIN acu AS a ON a.n = CASE WHEN CEILING(tot.np * pct.p / 100.0) < 1 THEN 1 ELSE CEILING(tot.np * pct.p / 100.0) END
+), g AS (
+    SELECT p, acum, total, COALESCE(LAG(acum) OVER (ORDER BY p), 0) AS ant FROM pk
+)
+SELECT p AS porcentaje,
+       CAST(acum / total AS FLOAT) AS r_acumulado,
+       CASE WHEN ant / total < 0.8 THEN acum - ant END AS hasta_80,
+       CASE WHEN ant / total >= 0.8 THEN acum - ant END AS despues_80,
+       CAST(0.8 AS FLOAT) AS r_referencia
+FROM g;
+
+-- 6. Ejecucion del presupuesto (meses completos), fecha de corte y textos de apoyo de las tarjetas y la conclusion de la
+--    curva de Pareto, armados con el mismo formato (cultura en-US del modelo).
+WITH prov AS (
+    SELECT f.TerceroSk, SUM(f.BaseNeta) AS gasto
+    FROM gold.fact_gastos AS f JOIN gold.dim_estado_documento AS e ON e.EstadoDocumentoSk = f.EstadoDocumentoSk
+    WHERE e.EstadoCodigo = 'Vigente' GROUP BY f.TerceroSk HAVING SUM(f.BaseNeta) > 0
+), tot AS (SELECT COUNT(*) AS np, SUM(gasto) AS total FROM prov),
+cum AS (SELECT ROW_NUMBER() OVER (ORDER BY gasto DESC) AS n, gasto FROM prov),
+acu AS (SELECT n, SUM(gasto) OVER (ORDER BY n ROWS UNBOUNDED PRECEDING) AS acum FROM cum),
+dig AS (SELECT d FROM (VALUES (0), (1), (2), (3), (4), (5), (6), (7), (8), (9)) AS v(d)),
+pct AS (SELECT a.d * 10 + b.d + 1 AS p FROM dig AS a CROSS JOIN dig AS b),
+par AS (
+    SELECT pct.p, CAST(a.acum / tot.total AS FLOAT) AS r
+    FROM pct CROSS JOIN tot
+    JOIN acu AS a ON a.n = CASE WHEN CEILING(tot.np * pct.p / 100.0) < 1 THEN 1 ELSE CEILING(tot.np * pct.p / 100.0) END
+), r AS (
+    SELECT tot.np, tot.total,
+           CAST((SELECT SUM(gasto) FROM cum WHERE n <= 10) / tot.total AS FLOAT) AS top10,
+           CAST((SELECT SUM(gasto) FROM cum WHERE n <= 100) / tot.total AS FLOAT) AS top100,
+           (SELECT MIN(p) FROM par WHERE r >= 0.8) AS p80,
+           (SELECT r FROM par WHERE p = 20) AS a20
+    FROM tot
+), ej AS (
+    SELECT (SELECT SUM(f.BaseNeta) FROM gold.fact_gastos AS f
+              JOIN gold.dim_estado_documento AS e ON e.EstadoDocumentoSk = f.EstadoDocumentoSk
+             WHERE e.EstadoCodigo = 'Vigente' AND f.FechaDocumento < @ini) AS gasto,
+           (SELECT SUM(ImportePresupuesto) FROM gold.fact_gastos_presupuesto WHERE FechaPresupuesto < @ini) AS presupuesto
+)
+SELECT CAST(ej.gasto / ej.presupuesto AS FLOAT) AS r_ejecucion,
+       CONVERT(VARCHAR(10), @corte, 23) AS fecha_corte,
+       FORMAT(CAST(r.total / r.np / 1000000 AS FLOAT), '0.00', 'en-US') + N'M por proveedor' AS promedio,
+       FORMAT(10.0 / r.np, '0.00%', 'en-US') + N' (el real es ' + FORMAT(r.top10 / (10.0 / r.np), '0.0', 'en-US') + N' veces mayor)' AS top10,
+       FORMAT(100.0 / r.np, '0.00%', 'en-US') + N' (el real es ' + FORMAT(r.top100 / (100.0 / r.np), '0.0', 'en-US') + N' veces mayor)' AS top100,
+       N'Regla 80/20: en muchos negocios, el 20% de los proveedores explica el 80% del gasto. '
+       + N'Aquí el 20% con más gasto explica solo el ' + FORMAT(r.a20, '0%', 'en-US') + N'. '
+       + N'Para llegar al 80% del gasto hacen falta ' + FORMAT(CEILING(r.np * r.p80 / 100.0), '#,##0', 'en-US')
+       + N' de ' + FORMAT(r.np, '#,##0', 'en-US') + N' proveedores (el ' + CAST(r.p80 AS NVARCHAR(3)) + N'%). '
+       + CASE WHEN r.a20 >= 0.7 THEN N'Hay concentración: conviene vigilar primero a ese grupo pequeño.'
+              ELSE N'Conclusión: el gasto está repartido y ningún grupo pequeño de proveedores domina.' END AS conclusion
+FROM r CROSS JOIN ej;

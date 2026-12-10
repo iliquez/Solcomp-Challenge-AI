@@ -82,13 +82,14 @@ if ($Pagina -eq 1) {
     $nombres = @("Indicadores de las tarjetas", "Gasto mensual por region", "Desviacion por sucursal", "Matriz de articulos", "Gasto y presupuesto por anio", "Gasto por region")
     $claves = @(0, 2, 1, 1, 1, 1)
 } else {
-    $nombres = @("Indicadores de las tarjetas", "Los 15 proveedores con mas gasto", "Participacion por segmento", "Gasto por dia en 2026 y dia normal")
-    $claves = @(0, 1, 1, 1)
+    $nombres = @("Indicadores de las tarjetas", "Los 15 proveedores con mas gasto", "Participacion por segmento", "Gasto por dia en 2026 y dia normal", "Curva de Pareto (100 grupos)", "Ejecucion, fecha de corte y textos de apoyo")
+    $claves = @(0, 1, 1, 1, 1, 0)
 }
 function Convertir($x) { if ($null -eq $x) { return $null } if ($x -is [string]) { return $x } return [double]$x }
 function Igual($a, $b, $tol) {
     if ($null -eq $a -and $null -eq $b) { return $true }
     if ($null -eq $a -or $null -eq $b) { return $false }
+    if ($a -is [string] -or $b -is [string]) { return ([string]$a -ceq [string]$b) }
     return ([math]::Abs($a - $b) -le $tol)
 }
 $total = 0
@@ -104,7 +105,7 @@ for ($i = 0; $i -lt $sqlSets.Count; $i++) {
         for ($j = $nk; $j -lt $cols.Count; $j++) {
             $tol = if ($cols[$j] -like "r_*") { 1e-6 } else { 0.005 }
             $x = Convertir $a[$j]; $y = Convertir $b[$j]
-            if (-not (Igual $x $y $tol)) { $dif++; if ($null -ne $x -and $null -ne $y) { $maxd = [math]::Max($maxd, [math]::Abs($x - $y)) } }
+            if (-not (Igual $x $y $tol)) { $dif++; if ($null -ne $x -and $null -ne $y -and -not ($x -is [string]) -and -not ($y -is [string])) { $maxd = [math]::Max($maxd, [math]::Abs($x - $y)) } }
         }
     }
     $extra = @($mapaDax.Keys | Where-Object { -not $mapaSql.ContainsKey($_) }).Count
