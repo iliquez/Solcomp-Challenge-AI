@@ -1,38 +1,19 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
-  "name": "b7d0f3a86c9e14572a81",
+  "name": "1f9d1db3da76fb656782",
   "position": {
-    "x": 915,
-    "y": 667,
-    "z": 12000,
-    "height": 206.92417739628038,
-    "width": 559,
-    "tabOrder": 13000
+    "x": 75,
+    "y": 135,
+    "z": 7000,
+    "height": 100,
+    "width": 420,
+    "tabOrder": 9000
   },
   "visual": {
-    "visualType": "lineChart",
+    "visualType": "cardVisual",
     "query": {
       "queryState": {
-        "Category": {
-          "projections": [
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Fecha"
-                    }
-                  },
-                  "Property": "Fecha"
-                }
-              },
-              "queryRef": "Fecha.Fecha",
-              "nativeQueryRef": "Fecha",
-              "active": true
-            }
-          ]
-        },
-        "Y": {
+        "Data": {
           "projections": [
             {
               "field": {
@@ -42,12 +23,12 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Gasto neto vigente"
+                  "Property": "Líneas cargadas del mes parcial"
                 }
               },
-              "queryRef": "Medidas.Gasto neto vigente",
-              "nativeQueryRef": "Gasto neto vigente",
-              "displayName": "Gasto neto vigente por día"
+              "queryRef": "Medidas.Líneas cargadas del mes parcial",
+              "nativeQueryRef": "Líneas cargadas del mes parcial",
+              "displayName": "Líneas"
             },
             {
               "field": {
@@ -57,19 +38,34 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Gasto diario de meses completos"
+                  "Property": "Documentos cargados del mes parcial"
                 }
               },
-              "queryRef": "Medidas.Gasto diario de meses completos",
-              "nativeQueryRef": "Gasto diario de meses completos",
-              "displayName": "Gasto diario de enero a octubre"
+              "queryRef": "Medidas.Documentos cargados del mes parcial",
+              "nativeQueryRef": "Documentos cargados del mes parcial",
+              "displayName": "Docs"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Tasa de anulación del mes parcial"
+                }
+              },
+              "queryRef": "Medidas.Tasa de anulación del mes parcial",
+              "nativeQueryRef": "Tasa de anulación del mes parcial",
+              "displayName": "Anulación"
             }
           ]
         }
       }
     },
     "objects": {
-      "categoryAxis": [
+      "value": [
         {
           "properties": {
             "fontSize": {
@@ -79,67 +75,121 @@
                 }
               }
             },
-            "showAxisTitle": {
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#0A2240'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI'"
+                }
+              }
+            }
+          },
+          "selector": {
+            "id": "default"
+          }
+        }
+      ],
+      "label": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            },
+            "textWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#5A6B7B'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI'"
+                }
+              }
+            }
+          },
+          "selector": {
+            "id": "default"
+          }
+        }
+      ],
+      "outline": [
+        {
+          "properties": {
+            "show": {
               "expr": {
                 "Literal": {
                   "Value": "false"
                 }
               }
-            },
-            "fontFamily": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Segoe UI'"
-                }
-              }
             }
+          },
+          "selector": {
+            "id": "default"
           }
         }
       ],
-      "valueAxis": [
+      "cardCalloutArea": [
         {
           "properties": {
-            "showAxisTitle": {
+            "show": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
                 }
               }
             },
-            "fontFamily": {
+            "paddingUniform": {
               "expr": {
                 "Literal": {
-                  "Value": "'Segoe UI'"
-                }
-              }
-            },
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "12D"
+                  "Value": "2L"
                 }
               }
             }
-          }
-        }
-      ],
-      "legend": [
-        {
-          "properties": {
-            "fontFamily": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Segoe UI'"
-                }
-              }
-            },
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "12D"
-                }
-              }
-            }
+          },
+          "selector": {
+            "id": "default"
           }
         }
       ]
@@ -158,7 +208,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Gasto neto vigente por día en 2026: el incremental (1 al 5 de noviembre) contra el día normal'"
+                  "Value": "'Incremental: volumen cargado'"
                 }
               }
             },
@@ -231,62 +281,5 @@
         }
       ]
     }
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "f2",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Fecha"
-              }
-            },
-            "Property": "Año"
-          }
-        },
-        "type": "Categorical",
-        "filter": {
-          "Version": 2,
-          "From": [
-            {
-              "Name": "f",
-              "Entity": "Fecha",
-              "Type": 0
-            }
-          ],
-          "Where": [
-            {
-              "Condition": {
-                "In": {
-                  "Expressions": [
-                    {
-                      "Column": {
-                        "Expression": {
-                          "SourceRef": {
-                            "Source": "f"
-                          }
-                        },
-                        "Property": "Año"
-                      }
-                    }
-                  ],
-                  "Values": [
-                    [
-                      {
-                        "Literal": {
-                          "Value": "2026L"
-                        }
-                      }
-                    ]
-                  ]
-                }
-              }
-            }
-          ]
-        }
-      }
-    ]
   }
 }

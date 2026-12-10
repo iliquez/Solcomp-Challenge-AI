@@ -1,13 +1,13 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
-  "name": "d3f6b9c42e5a70138c4d",
+  "name": "b06f0435bab7dbe07b40",
   "position": {
-    "x": 499,
+    "x": 511,
     "y": 135,
-    "z": 7000,
+    "z": 9000,
     "height": 100,
-    "width": 408,
-    "tabOrder": 9000
+    "width": 600,
+    "tabOrder": 10000
   },
   "visual": {
     "visualType": "cardVisual",
@@ -23,12 +23,12 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Líneas cargadas del mes parcial"
+                  "Property": "Gasto vigente del mes parcial"
                 }
               },
-              "queryRef": "Medidas.Líneas cargadas del mes parcial",
-              "nativeQueryRef": "Líneas cargadas del mes parcial",
-              "displayName": "Líneas"
+              "queryRef": "Medidas.Gasto vigente del mes parcial",
+              "nativeQueryRef": "Gasto vigente del mes parcial",
+              "displayName": "Gasto vigente"
             },
             {
               "field": {
@@ -38,12 +38,12 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Documentos cargados del mes parcial"
+                  "Property": "Gasto diario del mes parcial"
                 }
               },
-              "queryRef": "Medidas.Documentos cargados del mes parcial",
-              "nativeQueryRef": "Documentos cargados del mes parcial",
-              "displayName": "Docs"
+              "queryRef": "Medidas.Gasto diario del mes parcial",
+              "nativeQueryRef": "Gasto diario del mes parcial",
+              "displayName": "Día parcial"
             },
             {
               "field": {
@@ -53,12 +53,27 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Tasa de anulación del mes parcial"
+                  "Property": "Gasto diario de meses completos"
                 }
               },
-              "queryRef": "Medidas.Tasa de anulación del mes parcial",
-              "nativeQueryRef": "Tasa de anulación del mes parcial",
-              "displayName": "Anulación"
+              "queryRef": "Medidas.Gasto diario de meses completos",
+              "nativeQueryRef": "Gasto diario de meses completos",
+              "displayName": "Día ene-oct"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Veces el gasto diario normal"
+                }
+              },
+              "queryRef": "Medidas.Veces el gasto diario normal",
+              "nativeQueryRef": "Veces el gasto diario normal",
+              "displayName": "Veces normal"
             }
           ]
         }
@@ -79,13 +94,6 @@
               "expr": {
                 "Literal": {
                   "Value": "true"
-                }
-              }
-            },
-            "labelDisplayUnits": {
-              "expr": {
-                "Literal": {
-                  "Value": "1D"
                 }
               }
             },
@@ -208,7 +216,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Incremental: volumen cargado'"
+                  "Value": "'Incremental: gasto y ritmo diario'"
                 }
               }
             },

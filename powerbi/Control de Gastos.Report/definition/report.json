@@ -90,6 +90,16 @@
           "type": "Image"
         },
         {
+          "name": "incremental-active.png",
+          "path": "incremental-active.png",
+          "type": "Image"
+        },
+        {
+          "name": "incremental-inactive.png",
+          "path": "incremental-inactive.png",
+          "type": "Image"
+        },
+        {
           "name": "logo-solcomp-blanco.png",
           "path": "logo-solcomp-blanco.png",
           "type": "Image"

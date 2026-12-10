@@ -752,3 +752,143 @@ table Medidas
 			    )
 		displayFolder: Prioridad
 		lineageTag: 1dccb28f-adf9-40ca-8015-b53a74dc6e4e
+
+	/// Documentos vigentes por día cargado del mes parcial (hoy unos 4,900 en 5 días).
+	measure 'Documentos vigentes por día del mes parcial' =
+			VAR _mes = [Mes parcial]
+			RETURN
+			    DIVIDE(CALCULATE([Documentos vigentes], KEEPFILTERS(Fecha[Año-Mes] = _mes)), [Días cargados del mes parcial])
+		formatString: #,##0
+		displayFolder: Incremental
+		lineageTag: 8f9da820-f895-465b-bb8e-8a864e0cc4ff
+
+	/// Documentos vigentes por día con gasto de los meses completos del mismo año que el mes parcial (hoy unos 1,160), sin importar el filtro de fechas. Es el día normal contra el que se compara el incremental.
+	measure 'Documentos vigentes por día de meses completos' =
+			VAR _mes = [Mes parcial]
+			VAR _anio = YEAR([Fecha de corte])
+			VAR _docs =
+			    CALCULATE([Documentos vigentes], REMOVEFILTERS(Fecha), Fecha[Año] = _anio, Fecha[Año-Mes] <> _mes)
+			VAR _dias =
+			    CALCULATE(DISTINCTCOUNT(Gastos[Fecha del documento]), REMOVEFILTERS(Fecha), Fecha[Año] = _anio, Fecha[Año-Mes] <> _mes)
+			RETURN
+			    IF(NOT ISBLANK(_mes), DIVIDE(_docs, _dias))
+		formatString: #,##0
+		displayFolder: Incremental
+		lineageTag: d6cef162-f723-417d-bf65-07bcafb0d044
+
+	/// Gasto neto vigente promedio por documento vigente en el mes parcial, en GTQ.
+	measure 'Ticket promedio del mes parcial' =
+			VAR _mes = [Mes parcial]
+			RETURN
+			    DIVIDE([Gasto vigente del mes parcial], CALCULATE([Documentos vigentes], KEEPFILTERS(Fecha[Año-Mes] = _mes)))
+		formatString: #,##0.00
+		displayFolder: Incremental
+		lineageTag: e963525b-255c-4a62-aa1a-b82f8ca8f728
+
+	/// Gasto neto vigente promedio por documento vigente de los meses completos del mismo año que el mes parcial, en GTQ.
+	measure 'Ticket promedio de meses completos' =
+			VAR _mes = [Mes parcial]
+			VAR _anio = YEAR([Fecha de corte])
+			VAR _gasto =
+			    CALCULATE([Gasto neto vigente], REMOVEFILTERS(Fecha), Fecha[Año] = _anio, Fecha[Año-Mes] <> _mes)
+			VAR _docs =
+			    CALCULATE([Documentos vigentes], REMOVEFILTERS(Fecha), Fecha[Año] = _anio, Fecha[Año-Mes] <> _mes)
+			RETURN
+			    IF(NOT ISBLANK(_mes), DIVIDE(_gasto, _docs))
+		formatString: #,##0.00
+		displayFolder: Incremental
+		lineageTag: fcfe7bac-80bb-4668-a2b1-7053e82843df
+
+	/// Documentos vigentes por día del incremental entre los de un día normal (hoy 4.2 veces).
+	measure 'Veces los documentos por día' =
+			DIVIDE([Documentos vigentes por día del mes parcial], [Documentos vigentes por día de meses completos])
+		formatString: 0.00" veces"
+		displayFolder: Incremental
+		lineageTag: 2617661b-f153-4b9e-90f5-28e366814e99
+
+	/// Variación del ticket promedio del incremental contra el de los meses completos (hoy +11.7 %).
+	measure 'Cambio del ticket promedio' =
+			VAR _r = DIVIDE([Ticket promedio del mes parcial], [Ticket promedio de meses completos])
+			RETURN
+			    IF(NOT ISBLANK(_r), _r - 1)
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Incremental
+		lineageTag: e9235d12-3d68-4b18-a20a-f095a4653483
+
+	/// Parte del aumento del gasto por día que se explica por más documentos por día (el resto es ticket). Se calcula con logaritmos: LN(veces los documentos) entre LN(veces el gasto).
+	measure 'Peso del volumen en el aumento' =
+			DIVIDE(LN([Veces los documentos por día]), LN([Veces el gasto diario normal]))
+		formatString: 0%
+		displayFolder: Incremental
+		lineageTag: 55deae48-d744-45b8-a117-9abbb8799633
+
+	/// Participación de cada sucursal en el gasto de los meses completos del mismo año que el mes parcial, sin importar el filtro de fechas.
+	measure 'Participación del gasto en meses completos' =
+			VAR _mes = [Mes parcial]
+			VAR _anio = YEAR([Fecha de corte])
+			VAR _g =
+			    CALCULATE([Gasto neto vigente], REMOVEFILTERS(Fecha), Fecha[Año] = _anio, Fecha[Año-Mes] <> _mes)
+			VAR _t =
+			    CALCULATE([Gasto neto vigente], REMOVEFILTERS(Fecha), Fecha[Año] = _anio, Fecha[Año-Mes] <> _mes, ALLSELECTED(Sucursal[Sucursal]))
+			RETURN
+			    IF(NOT ISBLANK(_mes), DIVIDE(_g, _t))
+		formatString: 0.0%
+		displayFolder: Incremental
+		lineageTag: e5c17d78-bb28-45c8-b8aa-a0cc718715f4
+
+	/// Participación de cada sucursal en el gasto vigente del mes parcial (el incremental).
+	measure 'Participación del gasto del mes parcial' =
+			DIVIDE([Gasto vigente del mes parcial], CALCULATE([Gasto vigente del mes parcial], ALLSELECTED(Sucursal[Sucursal])))
+		formatString: 0.0%
+		displayFolder: Incremental
+		lineageTag: 3e3f3c09-f32b-4aee-9dcb-ccf9e42d7563
+
+	/// Conclusión en texto de qué cambió con la carga incremental: cuántas veces sube el gasto por día, cuánto se debe a más documentos y cuánto a un ticket más alto.
+	measure 'Conclusión del incremental' =
+			VAR _veces = [Veces el gasto diario normal]
+			VAR _vol = [Peso del volumen en el aumento]
+			VAR _docsNuevo = [Documentos vigentes por día del mes parcial]
+			VAR _docsBase = [Documentos vigentes por día de meses completos]
+			VAR _tick = [Cambio del ticket promedio]
+			VAR _dif = MAXX(ALLSELECTED(Sucursal[Sucursal]), ABS([Participación del gasto del mes parcial] - [Participación del gasto en meses completos]))
+			RETURN
+			    IF(
+			        ISBLANK(_veces),
+			        "La selección no incluye datos del incremental.",
+			        "Un día del incremental gasta " & FORMAT(_veces, "0.0") & " veces un día normal. " &
+			        FORMAT(_vol, "0%") & " de ese aumento viene de más documentos por día (de " & FORMAT(_docsBase, "#,##0") & " a " & FORMAT(_docsNuevo, "#,##0") & ") y " &
+			        FORMAT(1 - _vol, "0%") & " de un ticket promedio " & IF(_tick >= 0, "más alto (+", "más bajo (") & FORMAT(_tick, "0.0%") & "). " &
+			        IF(
+			            _dif < 0.01,
+			            "El reparto por sucursal casi no cambió (máximo " & FORMAT(_dif * 100, "0.0") & " puntos): es un aumento de escala, no de composición.",
+			            "El reparto por sucursal sí cambió (hasta " & FORMAT(_dif * 100, "0.0") & " puntos)."
+			        )
+			    )
+		displayFolder: Incremental
+		lineageTag: 13dd58c0-20c2-40b2-a007-e859a3d1bc7d
+
+	/// Texto de apoyo del indicador Proveedores: gasto neto vigente promedio por proveedor con gasto, en millones de GTQ.
+	measure 'Gasto promedio por proveedor' =
+			VAR _n = [Proveedores con gasto]
+			RETURN
+			    IF(_n > 0, FORMAT(DIVIDE([Gasto neto vigente], _n) / 1000000, "0.00") & "M por proveedor")
+		displayFolder: Concentración
+		lineageTag: ca4afc1a-2e15-48ff-bcfb-797bbaca04c5
+
+	/// Texto de apoyo del indicador Top 10: qué porcentaje del gasto sumarían 10 proveedores si el gasto estuviera repartido por igual, y cuántas veces es mayor el porcentaje real.
+	measure 'Top 10 contra reparto parejo' =
+			VAR _n = [Proveedores con gasto]
+			VAR _parejo = DIVIDE(10, _n)
+			RETURN
+			    IF(_n > 10, FORMAT(_parejo, "0.00%") & " (el real es " & FORMAT(DIVIDE([Participación de los 10 mayores proveedores], _parejo), "0.0") & " veces mayor)")
+		displayFolder: Concentración
+		lineageTag: 8ab1a04b-fa6e-4cfb-89b0-28e51af05b48
+
+	/// Texto de apoyo del indicador Top 100: qué porcentaje del gasto sumarían 100 proveedores si el gasto estuviera repartido por igual, y cuántas veces es mayor el porcentaje real.
+	measure 'Top 100 contra reparto parejo' =
+			VAR _n = [Proveedores con gasto]
+			VAR _parejo = DIVIDE(100, _n)
+			RETURN
+			    IF(_n > 100, FORMAT(_parejo, "0.00%") & " (el real es " & FORMAT(DIVIDE([Participación de los 100 mayores proveedores], _parejo), "0.0") & " veces mayor)")
+		displayFolder: Concentración
+		lineageTag: 7d7a3be9-5656-48fd-bec2-0e95f104375e
