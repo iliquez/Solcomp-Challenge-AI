@@ -675,3 +675,80 @@ table Medidas
 		formatString: #,##0
 		displayFolder: Concentración
 		lineageTag: 8a2e0369-d7fe-4e81-b247-419ba1fef22a
+
+	/// Cambio, en puntos porcentuales, de la desviación relativa de los últimos 3 meses completos contra la de los meses completos anteriores de la selección. Positivo = la partida empeora.
+	measure 'Tendencia reciente de la desviación' =
+			VAR _mp = [Mes parcial]
+			VAR _completos = FILTER(VALUES(Fecha[Año-Mes]), Fecha[Año-Mes] <> _mp)
+			VAR _ult = TOPN(3, _completos, Fecha[Año-Mes], DESC)
+			VAR _ant = EXCEPT(_completos, _ult)
+			VAR _reciente = CALCULATE([Desviación relativa], _ult)
+			VAR _previo = CALCULATE([Desviación relativa], _ant)
+			RETURN
+			    IF(NOT ISBLANK(_reciente) && NOT ISBLANK(_previo), (_reciente - _previo) * 100)
+		formatString: +0;-0;0" pp"
+		displayFolder: Prioridad
+		lineageTag: b21c03ea-5d0d-486a-bdc9-72fe9eb19ead
+
+	/// Posición de la partida para revisarla (1 = primero): promedio de sus posiciones en desviación absoluta, desviación relativa y tendencia reciente, comparada con las demás partidas de la selección.
+	measure 'Prioridad de revisión' =
+			VAR _t =
+			    ADDCOLUMNS(
+			        ALLSELECTED('Artículo'[Artículo]),
+			        "@a", [Desviación absoluta],
+			        "@r", [Desviación relativa],
+			        "@t", [Tendencia reciente de la desviación]
+			    )
+			VAR _t2 =
+			    ADDCOLUMNS(
+			        _t,
+			        "@pa", RANKX(_t, [@a], , DESC),
+			        "@pr", RANKX(_t, [@r], , DESC),
+			        "@pt", RANKX(_t, [@t], , DESC)
+			    )
+			VAR _t3 = ADDCOLUMNS(_t2, "@s", ([@pa] + [@pr] + [@pt]) / 3)
+			VAR _art = SELECTEDVALUE('Artículo'[Artículo])
+			VAR _fila = FILTER(_t3, 'Artículo'[Artículo] = _art)
+			VAR _mia = MAXX(_fila, [@s])
+			RETURN
+			    IF(NOT ISBLANK(_art) && NOT ISBLANK(_mia), COUNTROWS(FILTER(_t3, [@s] < _mia)) + 1)
+		formatString: 0
+		displayFolder: Prioridad
+		lineageTag: b779179a-9342-4640-bf69-e078788fec6a
+
+	/// Frase corta que explica la prioridad: en cuál de los tres criterios (monto, porcentaje o tendencia) destaca más la partida, cuántas veces supera su presupuesto y si empeora o mejora.
+	measure 'Por qué revisarla' =
+			VAR _t =
+			    ADDCOLUMNS(
+			        ALLSELECTED('Artículo'[Artículo]),
+			        "@a", [Desviación absoluta],
+			        "@r", [Desviación relativa],
+			        "@t", [Tendencia reciente de la desviación]
+			    )
+			VAR _t2 =
+			    ADDCOLUMNS(
+			        _t,
+			        "@pa", RANKX(_t, [@a], , DESC),
+			        "@pr", RANKX(_t, [@r], , DESC),
+			        "@pt", RANKX(_t, [@t], , DESC)
+			    )
+			VAR _t3 = ADDCOLUMNS(_t2, "@s", ([@pa] + [@pr] + [@pt]) / 3)
+			VAR _art = SELECTEDVALUE('Artículo'[Artículo])
+			VAR _fila = FILTER(_t3, 'Artículo'[Artículo] = _art)
+			VAR _mia = MAXX(_fila, [@s])
+			VAR _n = COUNTROWS(_t3)
+			VAR _pa = MAXX(_fila, [@pa])
+			VAR _pr = MAXX(_fila, [@pr])
+			VAR _pt = MAXX(_fila, [@pt])
+			VAR _mejor = MIN(_pa, MIN(_pr, _pt))
+			VAR _dim = IF(_mejor = _pa, "monto", IF(_mejor = _pr, "porcentaje", "tendencia"))
+			VAR _rel = MAXX(_fila, [@r])
+			VAR _tr = MAXX(_fila, [@t])
+			RETURN
+			    IF(
+			        NOT ISBLANK(_art) && NOT ISBLANK(_mia),
+			        "Destaca por " & _dim & " (#" & _mejor & " de " & _n & "); gasta " & FORMAT(1 + _rel, "0.0") & " veces su presupuesto; " &
+			        IF(_tr >= 0, "empeora ", "mejora ") & FORMAT(ABS(_tr), "0") & " pp."
+			    )
+		displayFolder: Prioridad
+		lineageTag: 1dccb28f-adf9-40ca-8015-b53a74dc6e4e
