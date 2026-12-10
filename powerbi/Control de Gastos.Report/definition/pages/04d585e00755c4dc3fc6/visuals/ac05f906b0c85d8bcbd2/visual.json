@@ -29,6 +29,21 @@
               "queryRef": "Artículo.Artículo",
               "nativeQueryRef": "Artículo",
               "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Sucursal"
+                    }
+                  },
+                  "Property": "Sucursal"
+                }
+              },
+              "queryRef": "Sucursal.Sucursal",
+              "nativeQueryRef": "Sucursal",
+              "active": false
             }
           ]
         },
@@ -169,6 +184,12 @@
               }
             ],
             "isPinned": true
+          },
+          {
+            "queryRefs": [
+              "Sucursal.Sucursal"
+            ],
+            "isCollapsed": true
           }
         ],
         "root": {}

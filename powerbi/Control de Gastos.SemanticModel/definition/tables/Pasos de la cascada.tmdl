@@ -1,0 +1,20 @@
+/// Pasos de la cascada del presupuesto al gasto: el presupuesto y las 10 familias de artículo, en una tabla fija (el catálogo de familias se entrega una sola vez). Se usa con la medida Valor de la cascada.
+table 'Pasos de la cascada'
+	lineageTag: 5d91f733-88fe-4026-9963-b772c8f9cc75
+
+	column Paso
+		lineageTag: addeb659-98a5-4677-a4ed-da3308d16bea
+		summarizeBy: none
+		sourceColumn: [Paso]
+		sortByColumn: Orden
+
+	column Orden
+		isHidden
+		formatString: 0
+		lineageTag: f5230ba4-eebf-4690-b720-9e9c8ea79afc
+		summarizeBy: sum
+		sourceColumn: [Orden]
+
+	partition 'Pasos de la cascada' = calculated
+		mode: import
+		source = DATATABLE("Paso", STRING, "Orden", INTEGER, {{"Presupuesto", 0}, {"Administracion", 1}, {"Comercial", 2}, {"Equipamiento", 3}, {"Insumos", 4}, {"Logistica", 5}, {"Mantenimiento", 6}, {"Operacion", 7}, {"Otros", 8}, {"Servicios", 9}, {"Tecnologia", 10}})

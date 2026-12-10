@@ -914,3 +914,51 @@ table Medidas
 			    IF(_n > 0, FORMAT(DIVIDE([Partidas sobre su presupuesto], _n), "0%") & " de " & FORMAT(_n, "#,##0") & " partidas")
 		displayFolder: Desviación
 		lineageTag: 0ed7213c-20d0-405f-8a93-cafabf2a92e8
+
+	/// Valor de cada paso de la cascada del presupuesto al gasto: el presupuesto de meses completos en el primer paso y, en cada familia, su desviación absoluta (gasto menos presupuesto). Las barras suman el gasto neto vigente de meses completos.
+	measure 'Valor de la cascada' =
+			VAR _paso = SELECTEDVALUE('Pasos de la cascada'[Paso])
+			RETURN
+			    IF(
+			        _paso = "Presupuesto",
+			        [Presupuesto de meses completos],
+			        IF(NOT ISBLANK(_paso), CALCULATE([Desviación absoluta], KEEPFILTERS('Artículo'[Familia] = _paso)))
+			    )
+		formatString: #,##0
+		displayFolder: Desviación
+		lineageTag: 44f5022d-3712-4561-8074-00eccc2b77cf
+
+	/// Conclusión en texto de la cascada del presupuesto al gasto por familia: diferencia total, qué familia aporta más y cuál menos, y si la diferencia está repartida o concentrada. Responde a los filtros.
+	measure 'Conclusión de la cascada' =
+			VAR _t =
+			    FILTER(
+			        ADDCOLUMNS(
+			            FILTER(ALL('Pasos de la cascada'[Paso]), 'Pasos de la cascada'[Paso] <> "Presupuesto"),
+			            "@v", [Valor de la cascada]
+			        ),
+			        NOT ISBLANK([@v])
+			    )
+			VAR _n = COUNTROWS(_t)
+			VAR _total = SUMX(_t, [@v])
+			VAR _alta = TOPN(1, _t, [@v], DESC)
+			VAR _baja = TOPN(1, _t, [@v], ASC)
+			VAR _nomA = MAXX(_alta, 'Pasos de la cascada'[Paso])
+			VAR _vA = MAXX(_alta, [@v])
+			VAR _nomB = MAXX(_baja, 'Pasos de la cascada'[Paso])
+			VAR _vB = MAXX(_baja, [@v])
+			VAR _ppto = [Presupuesto de meses completos]
+			VAR _gasto = [Gasto neto vigente de meses completos]
+			RETURN
+			    IF(
+			        _n < 2 || _total <= 0,
+			        "Hay una sola familia o ninguna diferencia en la selección: amplía los filtros para comparar.",
+			        "Del presupuesto de " & FORMAT(_ppto / 1000000, "#,##0") & "M al gasto de " & FORMAT(_gasto / 1000000, "#,##0") & "M hay " & FORMAT(_total / 1000000, "#,##0") & "M de diferencia. " &
+			        _nomA & " aporta más (" & FORMAT(DIVIDE(_vA, _total), "0%") & ") y " & _nomB & " menos (" & FORMAT(DIVIDE(_vB, _total), "0%") & "). " &
+			        IF(
+			            DIVIDE(_vA, _total) < 1.5 / _n,
+			            "La diferencia está repartida entre las familias: ninguna la explica por sí sola.",
+			            _nomA & " concentra buena parte de la diferencia: conviene revisarla primero."
+			        )
+			    )
+		displayFolder: Desviación
+		lineageTag: b25bab23-facf-4816-9d4d-bab180c7e49b

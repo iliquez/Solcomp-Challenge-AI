@@ -27,4 +27,5 @@ ref table Presupuesto
 ref table Medidas
 ref table 'Desviación por'
 ref table 'Pareto de proveedores'
+ref table 'Pasos de la cascada'
 
