@@ -2,7 +2,7 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "ac05f906b0c85d8bcbd2",
   "position": {
-    "x": 76.420029204635767,
+    "x": 76.42002920463577,
     "y": 501.22548566569935,
     "z": 13000,
     "height": 289.94658139405925,
@@ -779,7 +779,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "692.5500950256968D"
+                  "Value": "560D"
                 }
               }
             }

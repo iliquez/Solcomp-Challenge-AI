@@ -96,6 +96,14 @@ Filas de Gerson (prompts 36 a 40 de [`prompts-gerson.md`](prompts-gerson.md)); l
 | 5.8 Pregunta 4 | Antonio | CC | Usar el promedio de las tres posiciones como prioridad de las partidas; ampliar el canvas para que se vea bien | Prioridad, tendencia reciente y razón en texto; tabla ordenada por prioridad | `5.8-respuestas-a-las-5-preguntas.md` (0d99300) |
 | 5.8 Pregunta 5 | Antonio | CC | "Analiza si es mejor hacer una página solo para lo que cambió con la carga incremental"; armar la página y mover lo del incremental | Página nueva "Qué cambió con el incremental" con descomposición volumen/ticket (93 % / 7 %) y reparto por sucursal; quinto icono de navegación | `5.8-respuestas-a-las-5-preguntas.md` (0d6cfec) |
 
+## Fase 6 — Observaciones
+
+Filas de Antonio (6.3); las de Ismael (6.1 y 6.2) y Mirna (6.4) se agregan con sus transcripts.
+
+| Tarea | Quién | Herramienta | Prompt / instrucción (resumen) | Resultado | Evidencia |
+|---|---|---|---|---|---|
+| 6.3 Observaciones en el tablero | Antonio | CC | "Vamos con la 6.3, cómo hacemos para que la app exponga la BD"; crear el acceso directo; publicar el modelo; "agrega la tabla de observaciones pero en una nueva página, con iconos de navegación" | La base de la app ya se replica a OneLake: acceso directo `observaciones` en `lh_gastos`, tabla y 5 medidas en el modelo, página "Observaciones" con su icono de navegación, verificada con la observación real de Ismael | `resultados_pruebas/6.3-observaciones-en-el-tablero.md` |
+
 ## Aprendizajes
 
 - Con el contexto común pegado al inicio de cada prompt, cada tarea lee del repo la salida de la anterior y el equipo no depende de copiar y pegar entre chats.

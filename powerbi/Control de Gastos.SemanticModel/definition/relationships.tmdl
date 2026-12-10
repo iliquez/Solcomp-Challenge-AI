@@ -38,3 +38,10 @@ relationship Presupuesto_ArticuloSk_Artículo_ArticuloSk
 	fromColumn: Presupuesto.ArticuloSk
 	toColumn: Artículo.ArticuloSk
 
+relationship Observaciones_SucursalId_Sucursal_SucursalId
+	fromColumn: Observaciones.SucursalId
+	toColumn: Sucursal.SucursalId
+
+relationship Observaciones_ArticuloId_Artículo_ArticuloId
+	fromColumn: Observaciones.ArticuloId
+	toColumn: Artículo.ArticuloId

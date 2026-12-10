@@ -1,0 +1,64 @@
+/// Observaciones sobre desviaciones registradas en la Fabric App Control de Gastos. Se leen de la base de datos de la app (replicada a OneLake) mediante el acceso directo `observaciones` del Lakehouse; el tablero solo las lee.
+table Observaciones
+	lineageTag: bc8c7529-0317-40a0-8dc4-015bf73b544c
+
+	column Id
+		dataType: string
+		isHidden
+		lineageTag: e8832647-5e74-4693-b608-cdd361f6b86d
+		summarizeBy: none
+		sourceColumn: id
+
+	column ArticuloId
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 9ce5869e-9699-4eea-a482-50fd3aeadc69
+		summarizeBy: none
+		sourceColumn: articuloId
+
+	column SucursalId
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 9a593825-5d31-4a14-9082-a95e2acc2b47
+		summarizeBy: none
+		sourceColumn: sucursalId
+
+	column Periodo
+		dataType: string
+		lineageTag: c14e7b36-ff91-4b4b-9a96-62e86cdf000c
+		summarizeBy: none
+		sourceColumn: periodo
+
+	column Texto
+		dataType: string
+		lineageTag: 7398c2b4-4181-4214-bc4a-48d5f798dd33
+		summarizeBy: none
+		sourceColumn: texto
+
+	column Autor
+		dataType: string
+		lineageTag: 2ed8c130-c823-4bef-b576-171a0345e5a6
+		summarizeBy: none
+		sourceColumn: autor
+
+	column 'Nombre del autor'
+		dataType: string
+		lineageTag: 20fc04e0-24de-4256-ae52-f88431a41e0f
+		summarizeBy: none
+		sourceColumn: autorNombre
+
+	column 'Creada en'
+		dataType: dateTime
+		formatString: dd/mm/yyyy hh:nn
+		lineageTag: 69b35840-4c4e-4cf2-bea0-2bf4ffc7d8e6
+		summarizeBy: none
+		sourceColumn: creadaEn
+
+	partition Observaciones = entity
+		mode: directLake
+		source
+			entityName: observaciones
+			schemaName: dbo
+			expressionSource: 'DirectLake - Control de Gastos'

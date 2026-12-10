@@ -962,3 +962,50 @@ table Medidas
 			    )
 		displayFolder: Desviación
 		lineageTag: b25bab23-facf-4816-9d4d-bab180c7e49b
+
+	/// Número de observaciones registradas en la Fabric App para la selección (partida, sucursal y meses visibles). Vacío si no hay ninguna.
+	measure 'Observaciones registradas' =
+			CALCULATE(
+			    COUNTROWS(Observaciones),
+			    TREATAS(VALUES(Fecha[Año-Mes]), Observaciones[Periodo])
+			)
+		formatString: #,##0
+		displayFolder: Observaciones
+		lineageTag: 4337dd69-f962-4848-a99b-8729f96b2854
+
+	/// Texto de la observación más reciente de la selección, con su autor y fecha. Vacío si no hay ninguna.
+	measure 'Última observación' =
+			VAR _t =
+			    CALCULATETABLE(
+			        Observaciones,
+			        TREATAS(VALUES(Fecha[Año-Mes]), Observaciones[Periodo])
+			    )
+			VAR _u = TOPN(1, _t, Observaciones[Creada en], DESC)
+			RETURN
+			    IF(
+			        COUNTROWS(_u) > 0,
+			        MAXX(_u, Observaciones[Texto]) & " (" & COALESCE(MAXX(_u, Observaciones[Nombre del autor]), MAXX(_u, Observaciones[Autor])) & ", " & FORMAT(MAXX(_u, Observaciones[Creada en]), "dd/mm/yyyy") & ")"
+			    )
+		displayFolder: Observaciones
+		lineageTag: 0d62b481-d2e1-4ec6-a94c-e36ca7e64c05
+
+	/// Número de observaciones registradas en la Fabric App que cumplen los filtros de sucursal y artículo (sin filtrar por fecha).
+	measure 'Total de observaciones' =
+			COUNTROWS(Observaciones) + 0
+		formatString: #,##0
+		displayFolder: Observaciones
+		lineageTag: f333b4d6-d663-4396-81f4-e66109dda61c
+
+	/// Artículos distintos que tienen al menos una observación.
+	measure 'Partidas con observación' =
+			DISTINCTCOUNT(Observaciones[ArticuloId])
+		formatString: #,##0
+		displayFolder: Observaciones
+		lineageTag: 1059e72c-0deb-4087-a961-013340067180
+
+	/// Fecha y hora de la observación más reciente.
+	measure 'Fecha de la última observación' =
+			MAX(Observaciones[Creada en])
+		formatString: dd/mm/yyyy hh:nn
+		displayFolder: Observaciones
+		lineageTag: 0f49af9b-7e57-47a9-b2d4-f0fa46aec0b1

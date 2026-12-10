@@ -105,6 +105,16 @@
           "type": "Image"
         },
         {
+          "name": "observaciones-active.png",
+          "path": "observaciones-active.png",
+          "type": "Image"
+        },
+        {
+          "name": "observaciones-inactive.png",
+          "path": "observaciones-inactive.png",
+          "type": "Image"
+        },
+        {
           "name": "Solcomp-ad694c26.json",
           "path": "Solcomp-ad694c26.json",
           "type": "CustomTheme"
