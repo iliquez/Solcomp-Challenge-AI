@@ -1,0 +1,1279 @@
+{
+  "source": "gastos",
+  "connector": "fabric-sqlanalytics",
+  "connectionString": "en5zcnxv6hme7e6qx6gjpovnmy-3i62wl3kcmaupexrzgbvlk5tky.datawarehouse.fabric.microsoft.com",
+  "discoveredAt": "2026-12-09T22:13:19.827Z",
+  "schemas": [
+    {
+      "schemaName": "bronze",
+      "tables": [
+        {
+          "tableName": "stg_file_articulos",
+          "columns": [
+            {
+              "columnName": "articulo_id",
+              "dataType": "varchar",
+              "isNullable": true,
+              "maxLength": 8000
+            },
+            {
+              "columnName": "codigo",
+              "dataType": "varchar",
+              "isNullable": true,
+              "maxLength": 8000
+            },
+            {
+              "columnName": "descripcion",
+              "dataType": "varchar",
+              "isNullable": true,
+              "maxLength": 8000
+            },
+            {
+              "columnName": "familia_id",
+              "dataType": "varchar",
+              "isNullable": true,
+              "maxLength": 8000
+            },
+            {
+              "columnName": "unidad",
+              "dataType": "varchar",
+              "isNullable": true,
+              "maxLength": 8000
+            },
+            {
+              "columnName": "costo_referencia",
+              "dataType": "varchar",
+              "isNullable": true,
+              "maxLength": 8000
+            },
+            {
+              "columnName": "LoteId",
+              "dataType": "varchar",
+              "isNullable": true,
+              "maxLength": 8000
+            },
+            {
+              "columnName": "FechaCarga",
+              "dataType": "datetime2",
+              "isNullable": true,
+              "datePrecision": 6
+            },
+            {
+              "columnName": "UsuarioCarga",
+              "dataType": "varchar",
+              "isNullable": true,
+              "maxLength": 8000
+            }
+          ]
+        },
+        {
+          "tableName": "stg_file_detalle_documentos",
+          "columns": [
+            {
+              "columnName": "linea_id",
+              "dataType": "varchar",
+              "isNullable": true,
+              "maxLength": 8000
+            },
+            {
+              "columnName": "documento_id",
+              "dataType": "varchar",
+              "isNullable": true,
+              "maxLength": 8000
+            },
+            {
+              "columnName": "numero_linea",
+              "dataType": "varchar",
+              "isNullable": true,
+              "maxLength": 8000
+            },
+            {
+              "columnName": "articulo_id",
+              "dataType": "varchar",
+              "isNullable": true,
+              "maxLength": 8000
+            },
+            {
+              "columnName": "cantidad",
+              "dataType": "varchar",
+              "isNullable": true,
+              "maxLength": 8000
+            },
+            {
+              "columnName": "precio_unitario",
+              "dataType": "varchar",
+              "isNullable": true,
+              "maxLength": 8000
+            },
+            {
+              "columnName": "descuento_pct",
+              "dataType": "varchar",
+              "isNullable": true,
+              "maxLength": 8000
+            },
+            {
+              "columnName": "base_neta",
+              "dataType": "varchar",
+              "isNullable": true,
+              "maxLength": 8000
+            },
+            {
+              "columnName": "impuesto",
+              "dataType": "varchar",
+              "isNullable": true,
+              "maxLength": 8000
+            },
+            {
+              "columnName": "total_linea",
+              "dataType": "varchar",
+              "isNullable": true,
+              "maxLength": 8000
+            },
+            {
+              "columnName": "LoteId",
+              "dataType": "varchar",
+              "isNullable": true,
+              "maxLength": 8000
+            },
+            {
+              "columnName": "FechaCarga",
+              "dataType": "datetime2",
+              "isNullable": true,
+              "datePrecision": 6
+            },
+            {
+              "columnName": "UsuarioCarga",
+              "dataType": "varchar",
+              "isNullable": true,
+              "maxLength": 8000
+            }
+          ]
+        },
+        {
+          "tableName": "stg_file_documentos",
+          "columns": [
+            {
+              "columnName": "documento_id",
+              "dataType": "varchar",
+              "isNullable": true,
+              "maxLength": 8000
+            },
+            {
+              "columnName": "fecha_documento",
+              "dataType": "varchar",
+              "isNullable": true,
+              "maxLength": 8000
+            },
+            {
+              "columnName": "sucursal_id",
+              "dataType": "varchar",
+              "isNullable": true,
+              "maxLength": 8000
+            },
+            {
+              "columnName": "operador_id",
+              "dataType": "varchar",
+              "isNullable": true,
+              "maxLength": 8000
+            },
+            {
+              "columnName": "tercero_id",
+              "dataType": "varchar",
+              "isNullable": true,
+              "maxLength": 8000
+            },
+            {
+              "columnName": "tipo",
+              "dataType": "varchar",
+              "isNullable": true,
+              "maxLength": 8000
+            },
+            {
+              "columnName": "estado",
+              "dataType": "varchar",
+              "isNullable": true,
+              "maxLength": 8000
+            },
+            {
+              "columnName": "fecha_vencimiento",
+              "dataType": "varchar",
+              "isNullable": true,
+              "maxLength": 8000
+            },
+            {
+              "columnName": "total_documento",
+              "dataType": "varchar",
+              "isNullable": true,
+              "maxLength": 8000
+            },
+            {
+              "columnName": "fecha_actualizacion",
+              "dataType": "varchar",
+              "isNullable": true,
+              "maxLength": 8000
+            },
+            {
+              "columnName": "LoteId",
+              "dataType": "varchar",
+              "isNullable": true,
+              "maxLength": 8000
+            },
+            {
+              "columnName": "FechaCarga",
+              "dataType": "datetime2",
+              "isNullable": true,
+              "datePrecision": 6
+            },
+            {
+              "columnName": "UsuarioCarga",
+              "dataType": "varchar",
+              "isNullable": true,
+              "maxLength": 8000
+            }
+          ]
+        },
+        {
+          "tableName": "stg_file_familias",
+          "columns": [
+            {
+              "columnName": "familia_id",
+              "dataType": "varchar",
+              "isNullable": true,
+              "maxLength": 8000
+            },
+            {
+              "columnName": "nombre",
+              "dataType": "varchar",
+              "isNullable": true,
+              "maxLength": 8000
+            },
+            {
+              "columnName": "LoteId",
+              "dataType": "varchar",
+              "isNullable": true,
+              "maxLength": 8000
+            },
+            {
+              "columnName": "FechaCarga",
+              "dataType": "datetime2",
+              "isNullable": true,
+              "datePrecision": 6
+            },
+            {
+              "columnName": "UsuarioCarga",
+              "dataType": "varchar",
+              "isNullable": true,
+              "maxLength": 8000
+            }
+          ]
+        },
+        {
+          "tableName": "stg_file_operadores",
+          "columns": [
+            {
+              "columnName": "operador_id",
+              "dataType": "varchar",
+              "isNullable": true,
+              "maxLength": 8000
+            },
+            {
+              "columnName": "nombre",
+              "dataType": "varchar",
+              "isNullable": true,
+              "maxLength": 8000
+            },
+            {
+              "columnName": "sucursal_id",
+              "dataType": "varchar",
+              "isNullable": true,
+              "maxLength": 8000
+            },
+            {
+              "columnName": "cargo",
+              "dataType": "varchar",
+              "isNullable": true,
+              "maxLength": 8000
+            },
+            {
+              "columnName": "LoteId",
+              "dataType": "varchar",
+              "isNullable": true,
+              "maxLength": 8000
+            },
+            {
+              "columnName": "FechaCarga",
+              "dataType": "datetime2",
+              "isNullable": true,
+              "datePrecision": 6
+            },
+            {
+              "columnName": "UsuarioCarga",
+              "dataType": "varchar",
+              "isNullable": true,
+              "maxLength": 8000
+            }
+          ]
+        },
+        {
+          "tableName": "stg_file_presupuestos",
+          "columns": [
+            {
+              "columnName": "periodo",
+              "dataType": "varchar",
+              "isNullable": true,
+              "maxLength": 8000
+            },
+            {
+              "columnName": "sucursal_id",
+              "dataType": "varchar",
+              "isNullable": true,
+              "maxLength": 8000
+            },
+            {
+              "columnName": "articulo_id",
+              "dataType": "varchar",
+              "isNullable": true,
+              "maxLength": 8000
+            },
+            {
+              "columnName": "importe_presupuesto",
+              "dataType": "varchar",
+              "isNullable": true,
+              "maxLength": 8000
+            },
+            {
+              "columnName": "LoteId",
+              "dataType": "varchar",
+              "isNullable": true,
+              "maxLength": 8000
+            },
+            {
+              "columnName": "FechaCarga",
+              "dataType": "datetime2",
+              "isNullable": true,
+              "datePrecision": 6
+            },
+            {
+              "columnName": "UsuarioCarga",
+              "dataType": "varchar",
+              "isNullable": true,
+              "maxLength": 8000
+            }
+          ]
+        },
+        {
+          "tableName": "stg_file_sucursales",
+          "columns": [
+            {
+              "columnName": "sucursal_id",
+              "dataType": "varchar",
+              "isNullable": true,
+              "maxLength": 8000
+            },
+            {
+              "columnName": "nombre",
+              "dataType": "varchar",
+              "isNullable": true,
+              "maxLength": 8000
+            },
+            {
+              "columnName": "departamento",
+              "dataType": "varchar",
+              "isNullable": true,
+              "maxLength": 8000
+            },
+            {
+              "columnName": "region",
+              "dataType": "varchar",
+              "isNullable": true,
+              "maxLength": 8000
+            },
+            {
+              "columnName": "pais",
+              "dataType": "varchar",
+              "isNullable": true,
+              "maxLength": 8000
+            },
+            {
+              "columnName": "moneda",
+              "dataType": "varchar",
+              "isNullable": true,
+              "maxLength": 8000
+            },
+            {
+              "columnName": "LoteId",
+              "dataType": "varchar",
+              "isNullable": true,
+              "maxLength": 8000
+            },
+            {
+              "columnName": "FechaCarga",
+              "dataType": "datetime2",
+              "isNullable": true,
+              "datePrecision": 6
+            },
+            {
+              "columnName": "UsuarioCarga",
+              "dataType": "varchar",
+              "isNullable": true,
+              "maxLength": 8000
+            }
+          ]
+        },
+        {
+          "tableName": "stg_file_terceros",
+          "columns": [
+            {
+              "columnName": "tercero_id",
+              "dataType": "varchar",
+              "isNullable": true,
+              "maxLength": 8000
+            },
+            {
+              "columnName": "nombre",
+              "dataType": "varchar",
+              "isNullable": true,
+              "maxLength": 8000
+            },
+            {
+              "columnName": "segmento",
+              "dataType": "varchar",
+              "isNullable": true,
+              "maxLength": 8000
+            },
+            {
+              "columnName": "municipio",
+              "dataType": "varchar",
+              "isNullable": true,
+              "maxLength": 8000
+            },
+            {
+              "columnName": "plazo_dias",
+              "dataType": "varchar",
+              "isNullable": true,
+              "maxLength": 8000
+            },
+            {
+              "columnName": "LoteId",
+              "dataType": "varchar",
+              "isNullable": true,
+              "maxLength": 8000
+            },
+            {
+              "columnName": "FechaCarga",
+              "dataType": "datetime2",
+              "isNullable": true,
+              "datePrecision": 6
+            },
+            {
+              "columnName": "UsuarioCarga",
+              "dataType": "varchar",
+              "isNullable": true,
+              "maxLength": 8000
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "schemaName": "gold",
+      "tables": [
+        {
+          "tableName": "dim_articulo",
+          "columns": [
+            {
+              "columnName": "ArticuloSk",
+              "dataType": "bigint",
+              "isNullable": false,
+              "precision": 19,
+              "scale": 0
+            },
+            {
+              "columnName": "ArticuloId",
+              "dataType": "int",
+              "isNullable": false,
+              "precision": 10,
+              "scale": 0
+            },
+            {
+              "columnName": "Codigo",
+              "dataType": "varchar",
+              "isNullable": true,
+              "maxLength": 8000
+            },
+            {
+              "columnName": "Descripcion",
+              "dataType": "varchar",
+              "isNullable": true,
+              "maxLength": 8000
+            },
+            {
+              "columnName": "Unidad",
+              "dataType": "varchar",
+              "isNullable": true,
+              "maxLength": 8000
+            },
+            {
+              "columnName": "CostoReferencia",
+              "dataType": "decimal",
+              "isNullable": true,
+              "precision": 18,
+              "scale": 2
+            },
+            {
+              "columnName": "FamiliaId",
+              "dataType": "int",
+              "isNullable": true,
+              "precision": 10,
+              "scale": 0
+            },
+            {
+              "columnName": "FamiliaNombre",
+              "dataType": "varchar",
+              "isNullable": true,
+              "maxLength": 8000
+            },
+            {
+              "columnName": "UsuarioCreacion",
+              "dataType": "varchar",
+              "isNullable": false,
+              "maxLength": 8000
+            },
+            {
+              "columnName": "FechaCreacion",
+              "dataType": "datetime2",
+              "isNullable": false,
+              "datePrecision": 6
+            }
+          ]
+        },
+        {
+          "tableName": "dim_estado_documento",
+          "columns": [
+            {
+              "columnName": "EstadoDocumentoSk",
+              "dataType": "bigint",
+              "isNullable": false,
+              "precision": 19,
+              "scale": 0
+            },
+            {
+              "columnName": "EstadoCodigo",
+              "dataType": "varchar",
+              "isNullable": false,
+              "maxLength": 8000
+            },
+            {
+              "columnName": "Nombre",
+              "dataType": "varchar",
+              "isNullable": true,
+              "maxLength": 8000
+            },
+            {
+              "columnName": "CuentaEnMetricas",
+              "dataType": "bit",
+              "isNullable": false
+            },
+            {
+              "columnName": "UsuarioCreacion",
+              "dataType": "varchar",
+              "isNullable": false,
+              "maxLength": 8000
+            },
+            {
+              "columnName": "FechaCreacion",
+              "dataType": "datetime2",
+              "isNullable": false,
+              "datePrecision": 6
+            }
+          ]
+        },
+        {
+          "tableName": "dim_fecha",
+          "columns": [
+            {
+              "columnName": "Fecha",
+              "dataType": "date",
+              "isNullable": false,
+              "datePrecision": 0
+            },
+            {
+              "columnName": "Anio",
+              "dataType": "int",
+              "isNullable": false,
+              "precision": 10,
+              "scale": 0
+            },
+            {
+              "columnName": "Mes",
+              "dataType": "int",
+              "isNullable": false,
+              "precision": 10,
+              "scale": 0
+            },
+            {
+              "columnName": "DiaSemana",
+              "dataType": "int",
+              "isNullable": false,
+              "precision": 10,
+              "scale": 0
+            },
+            {
+              "columnName": "NombreDiaSemana",
+              "dataType": "varchar",
+              "isNullable": false,
+              "maxLength": 8000
+            },
+            {
+              "columnName": "SemanaAnio",
+              "dataType": "int",
+              "isNullable": false,
+              "precision": 10,
+              "scale": 0
+            },
+            {
+              "columnName": "NombreMes",
+              "dataType": "varchar",
+              "isNullable": false,
+              "maxLength": 8000
+            },
+            {
+              "columnName": "NombreMesCorto",
+              "dataType": "varchar",
+              "isNullable": false,
+              "maxLength": 8000
+            },
+            {
+              "columnName": "Trimestre",
+              "dataType": "int",
+              "isNullable": false,
+              "precision": 10,
+              "scale": 0
+            },
+            {
+              "columnName": "AnioMes",
+              "dataType": "varchar",
+              "isNullable": false,
+              "maxLength": 8000
+            },
+            {
+              "columnName": "UsuarioCreacion",
+              "dataType": "varchar",
+              "isNullable": false,
+              "maxLength": 8000
+            },
+            {
+              "columnName": "FechaCreacion",
+              "dataType": "datetime2",
+              "isNullable": false,
+              "datePrecision": 6
+            }
+          ]
+        },
+        {
+          "tableName": "dim_operador",
+          "columns": [
+            {
+              "columnName": "OperadorSk",
+              "dataType": "bigint",
+              "isNullable": false,
+              "precision": 19,
+              "scale": 0
+            },
+            {
+              "columnName": "OperadorId",
+              "dataType": "int",
+              "isNullable": false,
+              "precision": 10,
+              "scale": 0
+            },
+            {
+              "columnName": "Nombre",
+              "dataType": "varchar",
+              "isNullable": true,
+              "maxLength": 8000
+            },
+            {
+              "columnName": "Cargo",
+              "dataType": "varchar",
+              "isNullable": true,
+              "maxLength": 8000
+            },
+            {
+              "columnName": "SucursalIdOrigen",
+              "dataType": "int",
+              "isNullable": true,
+              "precision": 10,
+              "scale": 0
+            },
+            {
+              "columnName": "UsuarioCreacion",
+              "dataType": "varchar",
+              "isNullable": false,
+              "maxLength": 8000
+            },
+            {
+              "columnName": "FechaCreacion",
+              "dataType": "datetime2",
+              "isNullable": false,
+              "datePrecision": 6
+            }
+          ]
+        },
+        {
+          "tableName": "dim_sucursal",
+          "columns": [
+            {
+              "columnName": "SucursalSk",
+              "dataType": "bigint",
+              "isNullable": false,
+              "precision": 19,
+              "scale": 0
+            },
+            {
+              "columnName": "SucursalId",
+              "dataType": "int",
+              "isNullable": false,
+              "precision": 10,
+              "scale": 0
+            },
+            {
+              "columnName": "Nombre",
+              "dataType": "varchar",
+              "isNullable": true,
+              "maxLength": 8000
+            },
+            {
+              "columnName": "Departamento",
+              "dataType": "varchar",
+              "isNullable": true,
+              "maxLength": 8000
+            },
+            {
+              "columnName": "Region",
+              "dataType": "varchar",
+              "isNullable": true,
+              "maxLength": 8000
+            },
+            {
+              "columnName": "Pais",
+              "dataType": "varchar",
+              "isNullable": true,
+              "maxLength": 8000
+            },
+            {
+              "columnName": "Moneda",
+              "dataType": "varchar",
+              "isNullable": true,
+              "maxLength": 8000
+            },
+            {
+              "columnName": "UsuarioCreacion",
+              "dataType": "varchar",
+              "isNullable": false,
+              "maxLength": 8000
+            },
+            {
+              "columnName": "FechaCreacion",
+              "dataType": "datetime2",
+              "isNullable": false,
+              "datePrecision": 6
+            }
+          ]
+        },
+        {
+          "tableName": "dim_tercero",
+          "columns": [
+            {
+              "columnName": "TerceroSk",
+              "dataType": "bigint",
+              "isNullable": false,
+              "precision": 19,
+              "scale": 0
+            },
+            {
+              "columnName": "TerceroId",
+              "dataType": "int",
+              "isNullable": false,
+              "precision": 10,
+              "scale": 0
+            },
+            {
+              "columnName": "Nombre",
+              "dataType": "varchar",
+              "isNullable": true,
+              "maxLength": 8000
+            },
+            {
+              "columnName": "Segmento",
+              "dataType": "varchar",
+              "isNullable": true,
+              "maxLength": 8000
+            },
+            {
+              "columnName": "Municipio",
+              "dataType": "varchar",
+              "isNullable": true,
+              "maxLength": 8000
+            },
+            {
+              "columnName": "PlazoDias",
+              "dataType": "int",
+              "isNullable": true,
+              "precision": 10,
+              "scale": 0
+            },
+            {
+              "columnName": "UsuarioCreacion",
+              "dataType": "varchar",
+              "isNullable": false,
+              "maxLength": 8000
+            },
+            {
+              "columnName": "FechaCreacion",
+              "dataType": "datetime2",
+              "isNullable": false,
+              "datePrecision": 6
+            }
+          ]
+        },
+        {
+          "tableName": "dim_tipo_documento",
+          "columns": [
+            {
+              "columnName": "TipoDocumentoSk",
+              "dataType": "bigint",
+              "isNullable": false,
+              "precision": 19,
+              "scale": 0
+            },
+            {
+              "columnName": "TipoCodigo",
+              "dataType": "varchar",
+              "isNullable": false,
+              "maxLength": 8000
+            },
+            {
+              "columnName": "Nombre",
+              "dataType": "varchar",
+              "isNullable": true,
+              "maxLength": 8000
+            },
+            {
+              "columnName": "UsuarioCreacion",
+              "dataType": "varchar",
+              "isNullable": false,
+              "maxLength": 8000
+            },
+            {
+              "columnName": "FechaCreacion",
+              "dataType": "datetime2",
+              "isNullable": false,
+              "datePrecision": 6
+            }
+          ]
+        },
+        {
+          "tableName": "fact_gastos",
+          "columns": [
+            {
+              "columnName": "SucursalSk",
+              "dataType": "bigint",
+              "isNullable": false,
+              "precision": 19,
+              "scale": 0
+            },
+            {
+              "columnName": "ArticuloSk",
+              "dataType": "bigint",
+              "isNullable": false,
+              "precision": 19,
+              "scale": 0
+            },
+            {
+              "columnName": "OperadorSk",
+              "dataType": "bigint",
+              "isNullable": false,
+              "precision": 19,
+              "scale": 0
+            },
+            {
+              "columnName": "TerceroSk",
+              "dataType": "bigint",
+              "isNullable": false,
+              "precision": 19,
+              "scale": 0
+            },
+            {
+              "columnName": "EstadoDocumentoSk",
+              "dataType": "bigint",
+              "isNullable": false,
+              "precision": 19,
+              "scale": 0
+            },
+            {
+              "columnName": "TipoDocumentoSk",
+              "dataType": "bigint",
+              "isNullable": false,
+              "precision": 19,
+              "scale": 0
+            },
+            {
+              "columnName": "FechaDocumento",
+              "dataType": "date",
+              "isNullable": true,
+              "datePrecision": 0
+            },
+            {
+              "columnName": "FechaVencimiento",
+              "dataType": "date",
+              "isNullable": true,
+              "datePrecision": 0
+            },
+            {
+              "columnName": "FechaActualizacion",
+              "dataType": "datetime2",
+              "isNullable": false,
+              "datePrecision": 6
+            },
+            {
+              "columnName": "DocumentoId",
+              "dataType": "int",
+              "isNullable": false,
+              "precision": 10,
+              "scale": 0
+            },
+            {
+              "columnName": "LineaId",
+              "dataType": "int",
+              "isNullable": false,
+              "precision": 10,
+              "scale": 0
+            },
+            {
+              "columnName": "Cantidad",
+              "dataType": "int",
+              "isNullable": false,
+              "precision": 10,
+              "scale": 0
+            },
+            {
+              "columnName": "PrecioUnitario",
+              "dataType": "decimal",
+              "isNullable": false,
+              "precision": 18,
+              "scale": 2
+            },
+            {
+              "columnName": "DescuentoPct",
+              "dataType": "int",
+              "isNullable": false,
+              "precision": 10,
+              "scale": 0
+            },
+            {
+              "columnName": "BaseNeta",
+              "dataType": "decimal",
+              "isNullable": false,
+              "precision": 18,
+              "scale": 2
+            },
+            {
+              "columnName": "Impuesto",
+              "dataType": "decimal",
+              "isNullable": false,
+              "precision": 18,
+              "scale": 2
+            },
+            {
+              "columnName": "TotalLinea",
+              "dataType": "decimal",
+              "isNullable": false,
+              "precision": 18,
+              "scale": 2
+            },
+            {
+              "columnName": "FechaCarga",
+              "dataType": "datetime2",
+              "isNullable": false,
+              "datePrecision": 6
+            },
+            {
+              "columnName": "UsuarioCarga",
+              "dataType": "varchar",
+              "isNullable": false,
+              "maxLength": 8000
+            }
+          ]
+        },
+        {
+          "tableName": "fact_gastos_presupuesto",
+          "columns": [
+            {
+              "columnName": "SucursalSk",
+              "dataType": "bigint",
+              "isNullable": false,
+              "precision": 19,
+              "scale": 0
+            },
+            {
+              "columnName": "ArticuloSk",
+              "dataType": "bigint",
+              "isNullable": false,
+              "precision": 19,
+              "scale": 0
+            },
+            {
+              "columnName": "FechaPresupuesto",
+              "dataType": "date",
+              "isNullable": true,
+              "datePrecision": 0
+            },
+            {
+              "columnName": "ImportePresupuesto",
+              "dataType": "decimal",
+              "isNullable": false,
+              "precision": 18,
+              "scale": 2
+            },
+            {
+              "columnName": "FechaCarga",
+              "dataType": "datetime2",
+              "isNullable": false,
+              "datePrecision": 6
+            },
+            {
+              "columnName": "UsuarioCarga",
+              "dataType": "varchar",
+              "isNullable": false,
+              "maxLength": 8000
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "schemaName": "silver",
+      "tables": [
+        {
+          "tableName": "dq_rechazos",
+          "columns": [
+            {
+              "columnName": "RechazoId",
+              "dataType": "varchar",
+              "isNullable": false,
+              "maxLength": 8000
+            },
+            {
+              "columnName": "LoteId",
+              "dataType": "varchar",
+              "isNullable": false,
+              "maxLength": 8000
+            },
+            {
+              "columnName": "TablaOrigen",
+              "dataType": "varchar",
+              "isNullable": false,
+              "maxLength": 8000
+            },
+            {
+              "columnName": "LlaveNatural",
+              "dataType": "varchar",
+              "isNullable": true,
+              "maxLength": 8000
+            },
+            {
+              "columnName": "ReglaIncumplida",
+              "dataType": "varchar",
+              "isNullable": false,
+              "maxLength": 8000
+            },
+            {
+              "columnName": "Motivo",
+              "dataType": "varchar",
+              "isNullable": true,
+              "maxLength": 8000
+            },
+            {
+              "columnName": "RegistroOriginal",
+              "dataType": "varchar",
+              "isNullable": true,
+              "maxLength": 8000
+            },
+            {
+              "columnName": "UsuarioCreacion",
+              "dataType": "varchar",
+              "isNullable": false,
+              "maxLength": 8000
+            },
+            {
+              "columnName": "FechaCreacion",
+              "dataType": "datetime2",
+              "isNullable": false,
+              "datePrecision": 6
+            }
+          ]
+        },
+        {
+          "tableName": "etl_ejecucion",
+          "columns": [
+            {
+              "columnName": "EjecucionId",
+              "dataType": "varchar",
+              "isNullable": false,
+              "maxLength": 8000
+            },
+            {
+              "columnName": "LoteId",
+              "dataType": "varchar",
+              "isNullable": false,
+              "maxLength": 8000
+            },
+            {
+              "columnName": "Proceso",
+              "dataType": "varchar",
+              "isNullable": false,
+              "maxLength": 8000
+            },
+            {
+              "columnName": "Estado",
+              "dataType": "varchar",
+              "isNullable": false,
+              "maxLength": 8000
+            },
+            {
+              "columnName": "FechaInicio",
+              "dataType": "datetime2",
+              "isNullable": false,
+              "datePrecision": 6
+            },
+            {
+              "columnName": "FechaFin",
+              "dataType": "datetime2",
+              "isNullable": true,
+              "datePrecision": 6
+            },
+            {
+              "columnName": "DuracionSegundos",
+              "dataType": "decimal",
+              "isNullable": true,
+              "precision": 18,
+              "scale": 3
+            },
+            {
+              "columnName": "FilasProcesadas",
+              "dataType": "bigint",
+              "isNullable": true,
+              "precision": 19,
+              "scale": 0
+            },
+            {
+              "columnName": "MensajeError",
+              "dataType": "varchar",
+              "isNullable": true,
+              "maxLength": 8000
+            },
+            {
+              "columnName": "UsuarioCreacion",
+              "dataType": "varchar",
+              "isNullable": false,
+              "maxLength": 8000
+            },
+            {
+              "columnName": "FechaCreacion",
+              "dataType": "datetime2",
+              "isNullable": false,
+              "datePrecision": 6
+            }
+          ]
+        },
+        {
+          "tableName": "etl_lote",
+          "columns": [
+            {
+              "columnName": "LoteId",
+              "dataType": "varchar",
+              "isNullable": false,
+              "maxLength": 8000
+            },
+            {
+              "columnName": "Archivo",
+              "dataType": "varchar",
+              "isNullable": false,
+              "maxLength": 8000
+            },
+            {
+              "columnName": "Sha256",
+              "dataType": "varchar",
+              "isNullable": false,
+              "maxLength": 8000
+            },
+            {
+              "columnName": "TipoLote",
+              "dataType": "varchar",
+              "isNullable": false,
+              "maxLength": 8000
+            },
+            {
+              "columnName": "FilasLeidas",
+              "dataType": "bigint",
+              "isNullable": true,
+              "precision": 19,
+              "scale": 0
+            },
+            {
+              "columnName": "FilasCargadas",
+              "dataType": "bigint",
+              "isNullable": true,
+              "precision": 19,
+              "scale": 0
+            },
+            {
+              "columnName": "FilasRechazadas",
+              "dataType": "bigint",
+              "isNullable": true,
+              "precision": 19,
+              "scale": 0
+            },
+            {
+              "columnName": "WatermarkFechaActualizacion",
+              "dataType": "datetime2",
+              "isNullable": true,
+              "datePrecision": 6
+            },
+            {
+              "columnName": "Estado",
+              "dataType": "varchar",
+              "isNullable": false,
+              "maxLength": 8000
+            },
+            {
+              "columnName": "FechaInicio",
+              "dataType": "datetime2",
+              "isNullable": false,
+              "datePrecision": 6
+            },
+            {
+              "columnName": "FechaFin",
+              "dataType": "datetime2",
+              "isNullable": true,
+              "datePrecision": 6
+            },
+            {
+              "columnName": "UsuarioCreacion",
+              "dataType": "varchar",
+              "isNullable": false,
+              "maxLength": 8000
+            },
+            {
+              "columnName": "FechaCreacion",
+              "dataType": "datetime2",
+              "isNullable": false,
+              "datePrecision": 6
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

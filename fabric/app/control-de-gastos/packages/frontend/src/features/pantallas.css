@@ -1,0 +1,98 @@
+/* Pantallas Desviaciones y Detalle. Solo tokens --sc-*; sin colores fijos. */
+.pt { display: grid; gap: 1.5rem; font-variant-numeric: tabular-nums; }
+.pt h1 { font-weight: 800; letter-spacing: -0.02em; font-size: clamp(1.75rem, 3vw, 2.5rem); line-height: 1.1; color: var(--sc-text); margin: 0; }
+.pt-apoyo { font-weight: 300; color: var(--sc-text-muted); margin: 0.5rem 0 0; max-width: 60ch; }
+.pt-card { background: var(--sc-surface); border: 1px solid var(--sc-border); border-radius: 18px; box-shadow: var(--sc-shadow); }
+
+/* Controles presionables */
+.pt-btn { min-height: 44px; min-width: 44px; padding: 0 1.25rem; border-radius: 9999px; border: 1.5px solid var(--sc-border-strong); background: transparent; color: var(--sc-text);
+  font: 600 0.9rem/1 inherit; font-family: inherit; cursor: pointer;
+  transition: transform var(--sc-dur-press) var(--sc-ease-out), background-color var(--sc-dur-press) var(--sc-ease-out), color var(--sc-dur-press) var(--sc-ease-out), border-color var(--sc-dur-press) var(--sc-ease-out); }
+.pt-btn:active:not(:disabled) { transform: scale(0.97); }
+.pt-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.pt-btn:focus-visible, .pt-campo:focus-visible, .pt-fila-btn:focus-visible { outline: 2px solid var(--sc-focus); outline-offset: 2px; }
+.pt-btn-primario { background: var(--sc-accent); border-color: var(--sc-accent); color: var(--sc-on-accent); }
+@media (hover: hover) and (pointer: fine) {
+  .pt-btn:hover:not(:disabled) { border-color: var(--sc-accent-ink); color: var(--sc-accent-ink); }
+  .pt-btn-primario:hover:not(:disabled) { background: var(--sc-accent); border-color: var(--sc-accent); color: var(--sc-on-accent); filter: brightness(0.94); }
+}
+
+/* Filtros */
+.pt-filtros { display: flex; flex-wrap: wrap; align-items: end; gap: 1rem 1.25rem; padding: 1.25rem; margin: 0; }
+.pt-etq { display: grid; gap: 0.375rem; font-size: 0.8125rem; font-weight: 600; color: var(--sc-text-muted); flex: 1 1 12rem; }
+.pt-campo { min-height: 44px; border: 1.5px solid var(--sc-border-strong); border-radius: 12px; background: var(--sc-bg); color: var(--sc-text); padding: 0 0.875rem; font: 400 0.9375rem inherit; font-family: inherit; width: 100%;
+  transition: border-color var(--sc-dur-press) var(--sc-ease-out), background-color var(--sc-dur-press) var(--sc-ease-out); }
+.pt-campo:focus-visible { border-color: var(--sc-accent-ink); }
+
+/* Tabla */
+.pt-tabla-caja { overflow-x: auto; }
+.pt-tabla { width: 100%; border-collapse: collapse; font-size: 0.9375rem; }
+.pt-tabla th { position: sticky; top: 0; background: var(--sc-surface-2); color: var(--sc-text-muted); font-size: 0.75rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; text-align: left; padding: 0.75rem 1rem; border-bottom: 1px solid var(--sc-border-strong); white-space: nowrap; }
+.pt-tabla td { padding: 1rem; border-bottom: 1px solid var(--sc-border); vertical-align: middle; color: var(--sc-text); }
+.pt-tabla .num { text-align: right; white-space: nowrap; }
+.pt-tabla tbody tr { position: relative; }
+.pt-tabla tbody tr:nth-child(even) td { background: color-mix(in srgb, var(--sc-surface-2) 45%, transparent); }
+.pt-tabla tbody tr:focus-within td { background: var(--sc-accent-soft); }
+.pt-fila-btn { all: unset; box-sizing: border-box; cursor: pointer; display: grid; gap: 0.125rem; }
+.pt-fila-btn::after { content: ''; position: absolute; inset: 0; }
+.pt-fila-btn:focus-visible { outline: 2px solid var(--sc-focus); outline-offset: -2px; border-radius: 4px; }
+.pt-art { font-weight: 600; }
+.pt-cod { font-size: 0.75rem; color: var(--sc-text-muted); }
+.pt-sub { color: var(--sc-text-muted); font-size: 0.8125rem; }
+@media (hover: hover) and (pointer: fine) { .pt-tabla tbody tr:hover td { background: var(--sc-accent-soft); cursor: pointer; } }
+
+/* Chip de desviacion: forma (flecha) + color suave, sin alarma */
+.pt-chip { display: inline-flex; align-items: center; gap: 0.375rem; min-height: 28px; padding: 0 0.625rem; border-radius: 9999px; font-size: 0.8125rem; font-weight: 600; white-space: nowrap; }
+.pt-chip svg { width: 12px; height: 12px; flex: none; }
+.pt-chip-sobre { background: var(--sc-accent); color: var(--sc-on-accent); }
+.pt-chip-bajo { background: var(--sc-ok-soft); color: var(--sc-text); }
+.pt-chip-bajo svg { color: var(--sc-ok); }
+.pt-chip-parcial { background: transparent; border: 1px solid var(--sc-border-strong); color: var(--sc-text-muted); font-weight: 400; font-size: 0.6875rem; min-height: 22px; padding: 0 0.5rem; margin-left: 0.5rem; }
+.pt-barra { height: 4px; border-radius: 9999px; background: var(--sc-border); margin-top: 0.5rem; min-width: 7rem; overflow: hidden; margin-left: auto; }
+.pt-barra > span { display: block; height: 100%; border-radius: inherit; background: var(--sc-accent); }
+.pt-barra-bajo > span { background: var(--sc-ok); }
+.pt-obs { color: var(--sc-text-muted); }
+
+/* Estados */
+.pt-esq { height: 14px; border-radius: 6px; background: var(--sc-surface-2); width: 60%; }
+.pt-esq-fila { display: grid; grid-template-columns: 1fr 2fr 1fr 1fr 1fr; gap: 1rem; padding: 1.1rem 1rem; border-bottom: 1px solid var(--sc-border); }
+.pt-aviso { padding: 2rem 1.5rem; display: grid; gap: 0.75rem; justify-items: start; color: var(--sc-text); }
+.pt-aviso p { margin: 0; }
+.pt-pie { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; color: var(--sc-text-muted); font-size: 0.875rem; }
+.pt-pag { display: flex; align-items: center; gap: 0.75rem; }
+.pt-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Detalle */
+.pt-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; color: var(--sc-text-muted); margin-top: 0.75rem; }
+.pt-meta strong { color: var(--sc-text); font-weight: 600; }
+.pt-cifras { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1rem; margin: 0; }
+.pt-cifra { padding: 1.5rem; animation: pt-entra 240ms var(--sc-ease-out) both; animation-delay: calc(var(--i, 0) * 40ms); }
+.pt-cifra dt { font-size: 0.8125rem; font-weight: 600; color: var(--sc-text-muted); margin: 0; }
+.pt-cifra dd { margin: 0.5rem 0 0; font-size: clamp(1.5rem, 2.4vw, 2rem); font-weight: 800; letter-spacing: -0.02em; color: var(--sc-text); white-space: nowrap; }
+.pt-cifra-destaca { background: var(--sc-accent-soft); border-color: var(--sc-accent); }
+.pt-cifra-destaca dd { font-size: clamp(1.75rem, 3vw, 2.5rem); }
+.pt-cifra .pt-chip { margin-top: 0.75rem; }
+@keyframes pt-entra { from { opacity: 0; transform: translateY(8px); } }
+.pt h2 { font-weight: 800; letter-spacing: -0.02em; font-size: 1.25rem; margin: 0 0 1rem; color: var(--sc-text); }
+.pt-linea { list-style: none; margin: 0; padding: 0 0 0 1.25rem; border-left: 2px solid var(--sc-border-strong); display: grid; gap: 1.25rem; }
+.pt-linea li { position: relative; transition: opacity var(--sc-dur-ui) var(--sc-ease-out), transform var(--sc-dur-ui) var(--sc-ease-out); }
+.pt-linea li::before { content: ''; position: absolute; left: calc(-1.25rem - 6px); top: 0.4rem; width: 10px; height: 10px; border-radius: 50%; background: var(--sc-accent); box-shadow: 0 0 0 3px var(--sc-bg); }
+@starting-style { .pt-linea li.pt-nuevo { opacity: 0; transform: translateY(8px); } }
+.pt-linea .quien { font-weight: 600; color: var(--sc-text); }
+.pt-linea .cuando { color: var(--sc-text-muted); font-size: 0.8125rem; }
+.pt-linea p { margin: 0.25rem 0 0; white-space: pre-wrap; color: var(--sc-text); }
+.pt-form { padding: 1.5rem; display: grid; gap: 0.75rem; }
+.pt-form textarea { min-height: 7rem; padding: 0.75rem 0.875rem; resize: vertical; line-height: 1.5; }
+.pt-cont { font-size: 0.8125rem; color: var(--sc-text-muted); text-align: right; }
+.pt-cont-cerca { color: var(--sc-accent-ink); font-weight: 600; }
+.pt-cont-sobre { color: var(--sc-danger); font-weight: 600; }
+.pt-err { color: var(--sc-danger); margin: 0; min-height: 1.25rem; font-size: 0.875rem; }
+.pt-ok { color: var(--sc-text); margin: 0; min-height: 1.25rem; font-size: 0.875rem; font-weight: 600; }
+.pt-form .pt-btn-primario { justify-self: start; }
+
+@media (prefers-reduced-motion: reduce) {
+  .pt-cifra { animation-name: pt-entra-suave; }
+  .pt-linea li { transform: none !important; }
+  .pt-btn:active:not(:disabled) { transform: none; }
+  @keyframes pt-entra-suave { from { opacity: 0; } }
+}

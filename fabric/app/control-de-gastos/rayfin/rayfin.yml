@@ -1,0 +1,43 @@
+id: control-de-gastos
+name: control-de-gastos
+version: 1.0.0
+services:
+  auth:
+    enabled: true
+    fabric:
+      enabled: true
+      externalEntraExchange: true
+    password:
+      enabled: false
+    allowedRedirectUris:
+      - http://localhost:5173
+      - http://127.0.0.1:5173
+      - https://fast-dew-ed0e4cb832-westus.webapp.fabricapps.net
+  data:
+    enabled: true
+    path: packages/data
+    buildCommand: npm run build
+    dialect: mssql
+  staticHosting:
+    enabled: true
+    path: packages/frontend
+    folder: dist
+    buildCommand: npm run build:fabric
+    indexDocument: index.html
+    assetAccess: protected
+    embedded:
+      only: false
+  storage:
+    enabled: false
+  functions:
+    enabled: false
+connectors:
+  - name: gastos
+    type: fabric-sqlanalytics
+    config:
+      workspaceId: 2fab3dda-136a-4701-92f1-c98355abb356
+      itemId: e2bb10f4-08f6-4b42-ae82-0835281ba27c
+    auth:
+      type: delegated
+    operations:
+      - name: read

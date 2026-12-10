@@ -1,0 +1,224 @@
+/* Tokens Solcomp (de Solcomp Design System / tokens.json). Se importa DESPUES de los
+   @theme del template en global.css para que estos valores ganen. Temas: claro y oscuro via [data-theme]. */
+@import '@fontsource/poppins/300.css';
+@import '@fontsource/poppins/400.css';
+@import '@fontsource/poppins/600.css';
+@import '@fontsource/poppins/700.css';
+@import '@fontsource/poppins/800.css';
+
+:root {
+  /* Corporativos: no se alteran ni se combinan con otros */
+  --sc-azul-oscuro: #0a2240;
+  --sc-celeste: #00a7e0;
+  --sc-celeste-claro: #b3e9f2;
+  --sc-verde: #3eb667;
+  --sc-blanco: #ffffff;
+  /* Neutros (solo UI, derivados del azul) */
+  --sc-gris-700: #3f5266;
+  --sc-gris-600: #5a6b7b;
+  --sc-gris-500: #7a8896;
+  --sc-gris-400: #98a6b4;
+  --sc-gris-300: #c6ddea;
+  --sc-gris-200: #e2eaf0;
+  --sc-gris-100: #f4f8fb;
+  /* Tintes */
+  --sc-celeste-tinte: #eaf7fb;
+  --sc-verde-tinte: #eaf9f0;
+  --sc-azul-tinte: #e4eff5;
+  /* Semanticos */
+  --sc-text-titulo: var(--sc-azul-oscuro);
+  --sc-text-cuerpo: var(--sc-gris-600);
+  --sc-text-tenue: var(--sc-gris-400);
+  --sc-borde: var(--sc-gris-200);
+  --sc-borde-fuerte: var(--sc-gris-300);
+  --sc-accion: var(--sc-celeste);
+  --sc-accion-hover: #0090c2;
+  --sc-exito: var(--sc-verde);
+  /* Forma */
+  --sc-radio-sm: 12px;
+  --sc-radio-md: 18px;
+  --sc-radio-lg: 22px;
+  --sc-radio-xl: 28px;
+  --sc-radio-pill: 999px;
+  /* Sombras azuladas, nunca negras */
+  --sc-sombra-sutil: 0 8px 24px rgba(10, 34, 64, 0.06);
+  --sc-sombra-card: 0 12px 32px rgba(10, 34, 64, 0.1);
+  --sc-sombra-elevada: 0 24px 70px rgba(10, 34, 64, 0.14);
+  /* Tipografia */
+  --sc-font: 'Poppins', system-ui, sans-serif;
+  --sc-font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --sc-interlinea-cuerpo: 1.5;
+  --sc-tracking-titulo: -0.02em;
+  --sc-tracking-etiqueta: 0.08em;
+  /* Movimiento */
+  --sc-transicion: 160ms ease;
+  --sc-degrade-marca: linear-gradient(90deg, #00a7e0, #3eb667);
+}
+
+/* Tokens semanticos --sc-* (contrato con las pantallas). Claro por defecto; oscuro con [data-theme="dark"]. */
+:root,
+[data-theme='light'] {
+  color-scheme: light;
+  --sc-bg: #f4f8fb;
+  --sc-surface: #ffffff;
+  --sc-surface-2: #eaf3f8;
+  --sc-border: #d3e2ec;
+  --sc-border-strong: #6a889f;
+  --sc-text: #0a2240;
+  --sc-text-muted: #4a5f73;
+  --sc-accent: #00a7e0;
+  --sc-accent-ink: #0a2240; /* texto de acento: azul oscuro + subrayado celeste */
+  --sc-accent-soft: #e3f5fb;
+  --sc-on-accent: #0a2240;
+  --sc-ok: #3eb667;
+  --sc-ok-soft: #e6f7ed;
+  --sc-danger: #c50f1f;
+  --sc-focus: #007aa8; /* celeste oscurecido: el celeste puro no llega a 3:1 sobre blanco */
+  --sc-shadow: 0 8px 24px rgba(10, 34, 64, 0.08);
+  --sc-circuit: 0.3;
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+  --sc-bg: #0a2240;
+  --sc-surface: rgba(255, 255, 255, 0.05);
+  --sc-surface-2: rgba(255, 255, 255, 0.09);
+  --sc-border: rgba(0, 167, 224, 0.35);
+  --sc-border-strong: rgba(0, 167, 224, 0.7);
+  --sc-text: #ffffff;
+  --sc-text-muted: #b3e9f2;
+  --sc-accent: #00a7e0;
+  --sc-accent-ink: #b3e9f2;
+  --sc-accent-soft: rgba(0, 167, 224, 0.16);
+  --sc-on-accent: #0a2240;
+  --sc-ok: #3eb667;
+  --sc-ok-soft: rgba(62, 182, 103, 0.16);
+  --sc-danger: #ff8f98;
+  --sc-focus: #00a7e0;
+  --sc-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+  --sc-circuit: 0.22;
+}
+
+:root {
+  --sc-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --sc-dur-press: 140ms;
+  --sc-dur-ui: 200ms;
+}
+
+/* Mapeo al tema del template (shadcn/tailwind): todo cambia con --sc-* */
+@theme {
+  --color-background: var(--sc-bg);
+  --color-foreground: var(--sc-text);
+  --color-card: var(--sc-surface);
+  --color-card-foreground: var(--sc-text);
+  --color-popover: var(--sc-bg);
+  --color-popover-foreground: var(--sc-text);
+  --color-primary: var(--sc-accent);
+  --color-primary-foreground: var(--sc-on-accent);
+  --color-secondary: var(--sc-surface-2);
+  --color-secondary-foreground: var(--sc-text);
+  --color-muted: var(--sc-surface-2);
+  --color-muted-foreground: var(--sc-text-muted);
+  --color-accent: var(--sc-accent-soft);
+  --color-accent-foreground: var(--sc-text);
+  --color-destructive: var(--sc-danger);
+  --color-destructive-foreground: var(--sc-bg);
+  --color-border: var(--sc-border);
+  --color-input: var(--sc-border-strong);
+  --color-ring: var(--sc-focus);
+  --color-brand: var(--sc-accent);
+  --color-brand-foreground: var(--sc-accent-ink);
+  --color-hover: var(--sc-surface-2);
+
+  --radius-sm: 12px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-xl: 22px;
+  --radius-2xl: 28px;
+  --radius: 12px;
+
+  --font-heading: var(--sc-font);
+  --font-base: var(--sc-font);
+  --font-numeric: var(--sc-font);
+  --font-weight-extrabold: 800;
+}
+
+@layer base {
+  body {
+    font-family: var(--sc-font);
+    line-height: var(--sc-interlinea-cuerpo);
+    background-color: var(--sc-bg);
+    color: var(--sc-text);
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--sc-font);
+    font-weight: 800;
+    letter-spacing: var(--sc-tracking-titulo);
+    color: var(--sc-text);
+  }
+  .tabular,
+  table {
+    font-variant-numeric: tabular-nums;
+  }
+  :focus-visible {
+    outline: 2px solid var(--sc-focus);
+    outline-offset: 2px;
+  }
+
+  /* Cambio de tema: solo color, en contenedores (no en cada celda) */
+  body,
+  .sc-header,
+  .sc-main,
+  .sc-themed {
+    transition:
+      background-color var(--sc-dur-ui) ease,
+      color var(--sc-dur-ui) ease,
+      border-color var(--sc-dur-ui) ease;
+  }
+
+  /* Presionables: solo las propiedades necesarias, sin transition: all */
+  button,
+  [role='button'],
+  a {
+    transition:
+      transform var(--sc-dur-press) var(--sc-ease-out),
+      background-color var(--sc-dur-ui) var(--sc-ease-out),
+      color var(--sc-dur-ui) var(--sc-ease-out),
+      border-color var(--sc-dur-ui) var(--sc-ease-out);
+  }
+  button:not(:disabled):active,
+  [role='button']:not([aria-disabled='true']):active {
+    transform: scale(0.97);
+  }
+  input,
+  select,
+  textarea {
+    transition:
+      background-color var(--sc-dur-ui) var(--sc-ease-out),
+      border-color var(--sc-dur-ui) var(--sc-ease-out);
+  }
+
+  /* Enlaces de acento: texto navy/celeste claro con subrayado celeste */
+  .sc-link {
+    color: var(--sc-accent-ink);
+    text-decoration: underline;
+    text-decoration-color: var(--sc-accent);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    button:not(:disabled):active,
+    [role='button']:not([aria-disabled='true']):active {
+      transform: none;
+    }
+    button,
+    [role='button'],
+    a {
+      transition-property: color, background-color, border-color, opacity;
+    }
+  }
+}
+
