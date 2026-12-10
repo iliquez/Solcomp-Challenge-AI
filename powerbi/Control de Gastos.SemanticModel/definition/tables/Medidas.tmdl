@@ -484,6 +484,88 @@ table Medidas
 		displayFolder: Gasto
 		lineageTag: 01942e9f-5321-439b-ac94-d5680fe83adc
 
+	/// Parte de la desviación absoluta total (meses completos) que aporta lo que está en contexto: una sucursal, una familia o un artículo. El total ignora los filtros de sucursal, familia y artículo (así funciona también en el tooltip) y respeta los demás, como año, región y proveedor.
+	measure 'Aporte a la desviación' =
+			VAR _total =
+			    CALCULATE(
+			        [Desviación absoluta],
+			        REMOVEFILTERS(Sucursal[Sucursal]),
+			        REMOVEFILTERS('Artículo'[Artículo]),
+			        REMOVEFILTERS('Artículo'[Familia])
+			    )
+			RETURN
+			    DIVIDE([Desviación absoluta], _total)
+		formatString: 0.0%
+		displayFolder: Desviación
+		lineageTag: 6ca5d1af-71ce-4732-a426-baabf1d25508
+
+	/// Conclusión en texto sobre cuánto aporta cada sucursal a la desviación absoluta (meses completos): quién aporta más y menos, contra el reparto parejo, y si la desviación está repartida o concentrada. Responde a los filtros y segmentadores de la página.
+	measure 'Conclusión del aporte por sucursal' =
+			VAR _t =
+			    FILTER(
+			        ADDCOLUMNS(ALLSELECTED(Sucursal[Sucursal]), "@d", [Desviación absoluta]),
+			        NOT ISBLANK([@d])
+			    )
+			VAR _total = SUMX(_t, [@d])
+			VAR _n = COUNTROWS(_t)
+			VAR _alta = TOPN(1, _t, [@d], DESC)
+			VAR _baja = TOPN(1, _t, [@d], ASC)
+			VAR _nomAlta = MAXX(_alta, Sucursal[Sucursal])
+			VAR _nomBaja = MAXX(_baja, Sucursal[Sucursal])
+			VAR _pctAlta = DIVIDE(MAXX(_alta, [@d]), _total)
+			VAR _pctBaja = DIVIDE(MAXX(_baja, [@d]), _total)
+			VAR _parejo = DIVIDE(1, _n)
+			RETURN
+			    IF(
+			        _n < 2 || _total <= 0,
+			        "Hay una sola sucursal en la selección o no hay desviación: amplía los filtros para comparar su aporte.",
+			        _nomAlta & " es la que más aporta a la desviación: " & FORMAT(_pctAlta, "0.0%") & " del total (un reparto parejo entre " & _n & " sucursales sería " & FORMAT(_parejo, "0.0%") & "). " &
+			        _nomBaja & " es la que menos aporta: " & FORMAT(_pctBaja, "0.0%") & ". " &
+			        IF(
+			            _pctAlta < _parejo * 1.15,
+			            "El aporte está repartido: ninguna sucursal explica la desviación por sí sola.",
+			            "La desviación se concentra en " & _nomAlta & ": conviene revisarla primero."
+			        )
+			    )
+		displayFolder: Desviación
+		lineageTag: 2061eeef-e515-43b9-9ec4-1d3849fd63e5
+
+	/// Conclusión corta en texto de la gráfica de desviación relativa: entre las sucursales o las familias (según el selector), el rango de la desviación relativa y cuál destaca; avisa solo si alguna no supera su presupuesto. Responde a los filtros y al selector de la página.
+	measure 'Conclusión de la desviación relativa' =
+			VAR _dim = IF(SELECTEDVALUE('Desviación por'[Desviación por Orden], 0) = 1, "Familia", "Sucursal")
+			VAR _tS =
+			    SELECTCOLUMNS(ALLSELECTED(Sucursal[Sucursal]), "@n", Sucursal[Sucursal], "@r", [Desviación relativa])
+			VAR _tF =
+			    SELECTCOLUMNS(ALLSELECTED('Artículo'[Familia]), "@n", 'Artículo'[Familia], "@r", [Desviación relativa])
+			VAR _t =
+			    FILTER(
+			        UNION(FILTER(_tS, _dim <> "Familia"), FILTER(_tF, _dim = "Familia")),
+			        NOT ISBLANK([@r])
+			    )
+			VAR _n = COUNTROWS(_t)
+			VAR _alta = TOPN(1, _t, [@r], DESC)
+			VAR _baja = TOPN(1, _t, [@r], ASC)
+			VAR _nomAlta = MAXX(_alta, [@n])
+			VAR _nomBaja = MAXX(_baja, [@n])
+			VAR _vAlta = MAXX(_alta, [@r])
+			VAR _vBaja = MAXX(_baja, [@r])
+			VAR _dif = DIVIDE(_vAlta - _vBaja, 1 + _vBaja)
+			VAR _etq = IF(_dim = "Familia", "familias", "sucursales")
+						RETURN
+			    IF(
+			        _n < 2,
+			        "Hay un solo elemento en la selección: amplía los filtros para comparar.",
+			        "De " & FORMAT(_vBaja, "0%") & " (" & _nomBaja & ") a " & FORMAT(_vAlta, "0%") & " (" & _nomAlta & "). " &
+			        IF(
+			            _dif < 0.15,
+			            "Es pareja: ninguna se separa del resto.",
+			            _nomAlta & " gasta " & FORMAT(_dif, "0%") & " más sobre su presupuesto."
+			        ) &
+			        IF(_vBaja > 0, "", "Alguna no supera su presupuesto.")
+			    )
+		displayFolder: Desviación
+		lineageTag: 879034e7-d5d3-4587-8fc8-e3396b8b13aa
+
 	column Medidas
 		isHidden
 		isNameInferred

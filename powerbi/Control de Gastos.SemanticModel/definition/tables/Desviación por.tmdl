@@ -1,0 +1,41 @@
+/// Parámetro de campos para elegir por qué dimensión se ve la desviación (sucursal o familia de artículo). Sin datos propios; se usa con un segmentador.
+table 'Desviación por'
+	lineageTag: 8db227f0-aece-460e-8a49-67bba0572178
+
+	column 'Desviación por'
+		lineageTag: beef83f4-f441-4747-8e44-ed598a5b08b9
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Desviación por Orden'
+
+		relatedColumnDetails
+			groupByColumn: 'Desviación por Campos'
+
+	column 'Desviación por Campos'
+		isHidden
+		lineageTag: 9546e5a7-8ae0-4254-891d-bd3489d8d055
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Desviación por Orden'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+	column 'Desviación por Orden'
+		isHidden
+		formatString: 0
+		lineageTag: a493725c-c494-45ac-b89f-5e3a5bb1b659
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+	partition 'Desviación por' = calculated
+		mode: import
+		source =
+				{
+				    ("Sucursal", NAMEOF('Sucursal'[Sucursal]), 0),
+				    ("Familia", NAMEOF('Artículo'[Familia]), 1)
+				}
+

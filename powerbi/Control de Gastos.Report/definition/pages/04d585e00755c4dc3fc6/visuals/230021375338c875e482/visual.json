@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "230021375338c875e482",
   "position": {
-    "x": 898.54304635761594,
-    "y": 250.91390728476824,
-    "z": 20000,
-    "height": 491.65562913907286,
-    "width": 374.6754966887417,
+    "x": 1109.3539286672028,
+    "y": 314.73789219629924,
+    "z": 21000,
+    "height": 475.99249128452664,
+    "width": 361.36572807723246,
     "tabOrder": 20000
   },
   "visual": {
@@ -28,7 +28,24 @@
               },
               "queryRef": "Sucursal.Sucursal",
               "nativeQueryRef": "Sucursal",
-              "active": true
+              "active": true,
+              "displayName": "Sucursal"
+            }
+          ],
+          "fieldParameters": [
+            {
+              "parameterExpr": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Desviación por"
+                    }
+                  },
+                  "Property": "Desviación por"
+                }
+              },
+              "index": 0,
+              "length": 1
             }
           ]
         },
@@ -61,6 +78,20 @@
               },
               "queryRef": "Medidas.Presupuesto de meses completos",
               "nativeQueryRef": "Presupuesto de meses completos"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Aporte a la desviación"
+                }
+              },
+              "queryRef": "Medidas.Aporte a la desviación",
+              "nativeQueryRef": "Aporte a la desviación"
             }
           ]
         },
@@ -123,7 +154,7 @@
             "innerPadding": {
               "expr": {
                 "Literal": {
-                  "Value": "10L"
+                  "Value": "16L"
                 }
               }
             },
@@ -131,6 +162,20 @@
               "expr": {
                 "Literal": {
                   "Value": "'Segoe UI'"
+                }
+              }
+            },
+            "outerPadding": {
+              "expr": {
+                "Literal": {
+                  "Value": "36L"
+                }
+              }
+            },
+            "maxMarginFactor": {
+              "expr": {
+                "Literal": {
+                  "Value": "30L"
                 }
               }
             }
@@ -295,7 +340,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Desviación absoluta por sucursal (meses completos)'"
+                  "Value": "'Desviación relativa (meses completos)'"
                 }
               }
             },
