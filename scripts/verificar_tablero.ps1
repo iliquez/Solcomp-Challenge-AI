@@ -6,20 +6,26 @@ Solo lee. Sale con codigo 1 si hay alguna diferencia.
 
 Requisitos: Azure CLI con `az login` en el tenant del reto y Windows PowerShell 5.1 (usa System.Data.SqlClient).
 Uso (desde la raiz del repo, en Windows PowerShell):
-  powershell -NoProfile -File .\scripts\verificar_tablero.ps1
+  powershell -NoProfile -File .\scripts\verificar_tablero.ps1              # pagina 1: Desviaciones del presupuesto
+  powershell -NoProfile -File .\scripts\verificar_tablero.ps1 -Pagina 2    # Gasto de Proveedores
+  powershell -NoProfile -File .\scripts\verificar_tablero.ps1 -Pagina 3    # Que cambio con el incremental
+  powershell -NoProfile -File .\scripts\verificar_tablero.ps1 -Pagina 4    # Observaciones
+  powershell -NoProfile -File .\scripts\verificar_tablero.ps1 -Pagina 5    # TT Tendencia (tooltip oculto)
+Las paginas se numeran en el orden del reporte sin contar Inicio, que no tiene datos. Cada una tiene su archivo DAX en
+powerbi/verificacion/paginaN.dax y su calculo SQL en fabric/sql/metricas/ (03 a 07).
 #>
 param(
     [string]$Servidor = "en5zcnxv6hme7e6qx6gjpovnmy-3i62wl3kcmaupexrzgbvlk5tky.datawarehouse.fabric.microsoft.com",
     [string]$Base = "lh_gastos",
     [string]$WorkspaceId = "2fab3dda-136a-4701-92f1-c98355abb356",
     [string]$Modelo = "Control de Gastos",
-    [ValidateSet(1, 2)][int]$Pagina = 1
+    [ValidateSet(1, 2, 3, 4, 5)][int]$Pagina = 1
 )
 $ErrorActionPreference = "Stop"
 $raiz = Join-Path $PSScriptRoot ".."
 $utf8 = [System.Text.Encoding]::UTF8
 $inv = [System.Globalization.CultureInfo]::InvariantCulture
-$archivoSql = if ($Pagina -eq 1) { "fabric\sql\metricas\03_verificacion_tablero.sql" } else { "fabric\sql\metricas\04_verificacion_pagina2.sql" }
+$archivoSql = "fabric\sql\metricas\" + @{ 1 = "03_verificacion_tablero.sql"; 2 = "04_verificacion_pagina2.sql"; 3 = "05_verificacion_pagina3.sql"; 4 = "06_verificacion_pagina4.sql"; 5 = "07_verificacion_pagina5.sql" }[$Pagina]
 $archivoDax = "powerbi\verificacion\pagina$Pagina.dax"
 
 # ---- 1. SQL ----
@@ -84,9 +90,18 @@ if ($Pagina -eq 1) {
         "Aporte y desviacion relativa por familia", "Mapa de calor familia por sucursal", "Cascada del presupuesto al gasto", "Partidas a revisar (prioridad, tendencia y razon)",
         "Conclusiones en texto")
     $claves = @(0, 2, 1, 1, 1, 1, 1, 0, 1, 1, 2, 1, 1, 0)
-} else {
+} elseif ($Pagina -eq 2) {
     $nombres = @("Indicadores de las tarjetas", "Los 15 proveedores con mas gasto", "Participacion por segmento", "Gasto por dia en 2026 y dia normal", "Curva de Pareto (100 grupos)", "Ejecucion, fecha de corte y textos de apoyo")
     $claves = @(0, 1, 1, 1, 1, 0)
+} elseif ($Pagina -eq 3) {
+    $nombres = @("Indicadores de las tarjetas", "Participacion por sucursal: meses completos contra mes parcial", "Gasto diario promedio por mes", "Gasto por dia en 2026 y dia normal", "Conclusion del incremental")
+    $claves = @(0, 1, 1, 1, 0)
+} elseif ($Pagina -eq 4) {
+    $nombres = @("Indicadores de la tarjeta", "Tabla de observaciones")
+    $claves = @(0, 6)
+} else {
+    $nombres = @("Gasto y presupuesto por mes", "Por sucursal y mes", "Por familia y mes", "Aporte a la desviacion por sucursal y por familia")
+    $claves = @(1, 2, 2, 1)
 }
 function Convertir($x) { if ($null -eq $x) { return $null } if ($x -is [string]) { return $x } return [double]$x }
 function Igual($a, $b, $tol) {
@@ -117,8 +132,13 @@ for ($i = 0; $i -lt $sqlSets.Count; $i++) {
     Write-Host ("{0}. {1}: SQL {2} filas, DAX {3} filas, valores distintos {4}, solo en SQL {5}, solo en DAX {6}, dif max {7} -> {8}" -f ($i + 1), $nombres[$i], $mapaSql.Count, $mapaDax.Count, $dif, $solo, $extra, $maxd, $estado)
 }
 
-# ---- 4. Contraste con la linea base: carga inicial (3.6) para la pagina 1; incremental (4.1 y 4.2) para la pagina 2 ----
-if ($Pagina -eq 2) { $base36 = @(
+# ---- 4. Contraste con la linea base: carga inicial (3.6) para la pagina 1; incremental (4.1 y 4.2) para las paginas 2 y 3 ----
+if ($Pagina -ge 4) { $base36 = @() }
+elseif ($Pagina -eq 3) { $base36 = @(
+    @{ n = "Lineas cargadas por el incremental (4.1)"; set = 0; clave = "fila"; col = 0; valor = 100000 },
+    @{ n = "Documentos cargados por el incremental (4.1)"; set = 0; clave = "fila"; col = 1; valor = 25000 },
+    @{ n = "Gasto vigente del incremental (4.2)"; set = 0; clave = "fila"; col = 3; valor = 125908162.45 }
+) } elseif ($Pagina -eq 2) { $base36 = @(
     @{ n = "Proveedores con gasto"; set = 0; clave = "fila"; col = 0; valor = 2000 },
     @{ n = "Lineas cargadas por el incremental (4.1)"; set = 0; clave = "fila"; col = 3; valor = 100000 },
     @{ n = "Documentos cargados por el incremental (4.1)"; set = 0; clave = "fila"; col = 4; valor = 25000 },

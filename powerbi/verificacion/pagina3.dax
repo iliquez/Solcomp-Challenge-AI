@@ -1,0 +1,41 @@
+// Pagina 3 del tablero (orden sin Inicio): "Que cambio con el incremental". Consultas DAX equivalentes a
+// fabric/sql/metricas/05_verificacion_pagina3.sql, en el mismo orden. Cada consulta empieza despues de una linea "-- ###".
+
+-- ### 1. Indicadores de las tarjetas: volumen, gasto, ritmo diario, documentos por dia y ticket promedio
+EVALUATE ROW(
+    "lineas", [Líneas cargadas del mes parcial],
+    "documentos", [Documentos cargados del mes parcial],
+    "r_tasa_anulacion", [Tasa de anulación del mes parcial],
+    "gasto_parcial", [Gasto vigente del mes parcial],
+    "gasto_diario_parcial", [Gasto diario del mes parcial],
+    "gasto_diario_normal", [Gasto diario de meses completos],
+    "r_veces_gasto", [Veces el gasto diario normal],
+    "docs_dia_parcial", [Documentos vigentes por día del mes parcial],
+    "docs_dia_normal", [Documentos vigentes por día de meses completos],
+    "r_veces_docs", [Veces los documentos por día],
+    "ticket_parcial", [Ticket promedio del mes parcial],
+    "ticket_normal", [Ticket promedio de meses completos],
+    "r_cambio_ticket", [Cambio del ticket promedio],
+    "fecha_corte", FORMAT([Fecha de corte], "yyyy-MM-dd")
+)
+
+-- ### 2. Participacion de cada sucursal en el gasto: meses completos de 2026 contra el mes parcial
+EVALUATE SUMMARIZECOLUMNS(Sucursal[Sucursal], "r_completos", [Participación del gasto en meses completos], "r_parcial", [Participación del gasto del mes parcial])
+
+-- ### 3. Gasto diario promedio por mes del calendario (todos los anios)
+EVALUATE SUMMARIZECOLUMNS(Fecha[Mes], "gasto_diario", [Gasto diario promedio])
+
+-- ### 4. Gasto vigente por dia en 2026 y dia normal (solo dias con gasto)
+EVALUATE
+SELECTCOLUMNS(
+    FILTER(
+        SUMMARIZECOLUMNS(Fecha[Fecha], TREATAS({2026}, Fecha[Año]), "gasto", [Gasto neto vigente], "normal", [Gasto diario de meses completos]),
+        NOT ISBLANK([gasto])
+    ),
+    "fecha", FORMAT(Fecha[Fecha], "yyyy-MM-dd"),
+    "gasto", [gasto],
+    "normal", [normal]
+)
+
+-- ### 5. Conclusion en texto del incremental
+EVALUATE ROW("conclusion", [Conclusión del incremental])

@@ -1,0 +1,18 @@
+// Pagina 5 del tablero (orden sin Inicio): "TT Tendencia", la pagina oculta que sirve de tooltip de las graficas de
+// sucursal y familia. Consultas DAX equivalentes a fabric/sql/metricas/07_verificacion_pagina5.sql.
+
+-- ### 1. Gasto y presupuesto de meses completos por mes del calendario (todos los anios), sin elemento en contexto
+EVALUATE SUMMARIZECOLUMNS(Fecha[Mes corto], "gasto", [Gasto neto vigente de meses completos], "presupuesto", [Presupuesto de meses completos])
+
+-- ### 2. Lo mismo con una sucursal en contexto (el tooltip al pasar sobre una barra de sucursal)
+EVALUATE SUMMARIZECOLUMNS(Sucursal[Sucursal], Fecha[Mes corto], "gasto", [Gasto neto vigente de meses completos], "presupuesto", [Presupuesto de meses completos])
+
+-- ### 3. Lo mismo con una familia en contexto, y el aporte a la desviacion de la familia (tarjeta del tooltip)
+EVALUATE SUMMARIZECOLUMNS('Artículo'[Familia], Fecha[Mes corto], "gasto", [Gasto neto vigente de meses completos], "presupuesto", [Presupuesto de meses completos])
+
+-- ### 4. Aporte a la desviacion por sucursal y por familia (tarjeta del tooltip)
+EVALUATE
+UNION(
+    SELECTCOLUMNS(SUMMARIZECOLUMNS(Sucursal[Sucursal], "a", [Aporte a la desviación]), "elemento", "Sucursal: " & Sucursal[Sucursal], "r_aporte", [a]),
+    SELECTCOLUMNS(SUMMARIZECOLUMNS('Artículo'[Familia], "a", [Aporte a la desviación]), "elemento", "Familia: " & 'Artículo'[Familia], "r_aporte", [a])
+)

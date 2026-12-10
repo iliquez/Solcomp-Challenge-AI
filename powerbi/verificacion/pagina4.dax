@@ -1,0 +1,27 @@
+// Pagina 4 del tablero (orden sin Inicio): "Observaciones". Consultas DAX equivalentes a
+// fabric/sql/metricas/06_verificacion_pagina4.sql, en el mismo orden. Cada consulta empieza despues de una linea "-- ###".
+// Las fechas se comparan al minuto, como las muestra el tablero (dd/mm/yyyy hh:nn): el modelo redondea los segundos
+// (21:51:29.91 queda en 21:51:30) y SQL los trunca, asi que a nivel de segundo difieren sin que haya un error.
+
+-- ### 1. Indicadores de la tarjeta
+EVALUATE ROW(
+    "total", [Total de observaciones],
+    "partidas", [Partidas con observación],
+    "ultima", FORMAT([Fecha de la última observación], "yyyy-MM-dd HH:mm")
+)
+
+-- ### 2. Tabla de observaciones: fecha, periodo, sucursal, articulo, texto y autor
+EVALUATE
+SELECTCOLUMNS(
+    SUMMARIZECOLUMNS(
+        Observaciones[Creada en], Observaciones[Periodo], Sucursal[Sucursal], 'Artículo'[Artículo], Observaciones[Texto], Observaciones[Nombre del autor],
+        "n", COUNTROWS(Observaciones)
+    ),
+    "creada", FORMAT(Observaciones[Creada en], "yyyy-MM-dd HH:mm"),
+    "periodo", Observaciones[Periodo],
+    "sucursal", Sucursal[Sucursal],
+    "articulo", 'Artículo'[Artículo],
+    "texto", Observaciones[Texto],
+    "autor", Observaciones[Nombre del autor],
+    "n", [n]
+)
