@@ -6,7 +6,7 @@
     "y": 135,
     "z": 4000,
     "height": 100,
-    "width": 292,
+    "width": 408,
     "tabOrder": 4000
   },
   "visual": {
@@ -28,7 +28,7 @@
               },
               "queryRef": "Medidas.Proveedores con gasto",
               "nativeQueryRef": "Proveedores con gasto",
-              "displayName": "Con gasto"
+              "displayName": "Proveedores"
             },
             {
               "field": {
@@ -183,7 +183,7 @@
             "paddingUniform": {
               "expr": {
                 "Literal": {
-                  "Value": "6L"
+                  "Value": "2L"
                 }
               }
             }

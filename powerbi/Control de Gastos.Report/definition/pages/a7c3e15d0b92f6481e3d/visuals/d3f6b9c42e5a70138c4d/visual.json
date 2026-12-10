@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "d3f6b9c42e5a70138c4d",
   "position": {
-    "x": 383,
+    "x": 499,
     "y": 135,
     "z": 7000,
     "height": 100,
-    "width": 355,
+    "width": 408,
     "tabOrder": 9000
   },
   "visual": {
@@ -183,7 +183,7 @@
             "paddingUniform": {
               "expr": {
                 "Literal": {
-                  "Value": "6L"
+                  "Value": "2L"
                 }
               }
             }

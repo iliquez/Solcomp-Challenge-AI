@@ -1,0 +1,13 @@
+/// Eje de la curva de Pareto de proveedores: porcentajes de 1 a 100. Sin datos propios; se usa con las medidas de concentración.
+table 'Pareto de proveedores'
+	lineageTag: ded04543-3feb-4b2e-9638-cd9b34928e60
+
+	column 'Porcentaje de proveedores'
+		formatString: 0"%"
+		lineageTag: dbaee1b5-249d-415d-86aa-af794ccbaa5e
+		summarizeBy: none
+		sourceColumn: [Porcentaje de proveedores]
+
+	partition 'Pareto de proveedores' = calculated
+		mode: import
+		source = SELECTCOLUMNS(GENERATESERIES(1, 100, 1), "Porcentaje de proveedores", [Value])

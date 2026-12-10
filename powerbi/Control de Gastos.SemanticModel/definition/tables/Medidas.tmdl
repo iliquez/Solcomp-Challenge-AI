@@ -575,3 +575,103 @@ table Medidas
 		mode: import
 		source = ROW("Medidas", BLANK())
 
+
+	/// Curva de Pareto: porcentaje del gasto neto vigente que suman los proveedores con más gasto, hasta el porcentaje de proveedores del eje (1% a 100%). Se usa con la tabla 'Pareto de proveedores' en el eje.
+	measure 'Gasto acumulado de proveedores' =
+			VAR _p = SELECTEDVALUE('Pareto de proveedores'[Porcentaje de proveedores])
+			VAR _k = MAX(1, ROUNDUP([Proveedores con gasto] * _p / 100, 0))
+			VAR _top =
+			    SUMX(
+			        TOPN(_k, FILTER(ALLSELECTED(Proveedor[TerceroSk]), [Gasto neto vigente] > 0), [Gasto neto vigente]),
+			        [Gasto neto vigente]
+			    )
+			RETURN
+			    IF(NOT ISBLANK(_p), DIVIDE(_top, CALCULATE([Gasto neto vigente], ALLSELECTED())))
+		formatString: 0.0%
+		displayFolder: Concentración
+		lineageTag: 48039ee9-ae8b-4d16-91d5-0d8f1839b742
+
+	/// Línea de referencia de la curva de Pareto: si todos los proveedores gastaran lo mismo, el porcentaje de proveedores sería igual al porcentaje del gasto.
+	measure 'Reparto parejo' =
+			VAR _p = SELECTEDVALUE('Pareto de proveedores'[Porcentaje de proveedores])
+			RETURN
+			    IF(NOT ISBLANK(_p), _p / 100)
+		formatString: 0.0%
+		displayFolder: Concentración
+		lineageTag: c5eb97f4-c967-4e6a-ba73-2bca5d7640a8
+
+	/// Conclusión en lenguaje sencillo de la curva de Pareto: compara la regla 80/20 con lo que pasa en la selección (qué parte del gasto explica el 20% de proveedores con más gasto y cuántos proveedores hacen falta para llegar al 80%). Responde a los filtros.
+	measure 'Conclusión de la concentración de proveedores' =
+			VAR _n = [Proveedores con gasto]
+			VAR _tab =
+			    ADDCOLUMNS(
+			        ALL('Pareto de proveedores'[Porcentaje de proveedores]),
+			        "@acum", [Gasto acumulado de proveedores]
+			    )
+			VAR _p80 = MINX(FILTER(_tab, [@acum] >= 0.8), 'Pareto de proveedores'[Porcentaje de proveedores])
+			VAR _a20 = MAXX(FILTER(_tab, 'Pareto de proveedores'[Porcentaje de proveedores] = 20), [@acum])
+			RETURN
+			    IF(
+			        _n < 10 || ISBLANK(_p80),
+			        "Hay pocos proveedores en la selección: amplía los filtros para ver la concentración.",
+			        "Regla 80/20: en muchos negocios, el 20% de los proveedores explica el 80% del gasto. " &
+			        "Aquí el 20% con más gasto explica solo el " & FORMAT(_a20, "0%") & ". " &
+			        "Para llegar al 80% del gasto hacen falta " & FORMAT(ROUNDUP(_n * _p80 / 100, 0), "#,##0") & " de " & FORMAT(_n, "#,##0") & " proveedores (el " & _p80 & "%). " &
+			        IF(
+			            _a20 >= 0.7,
+			            "Hay concentración: conviene vigilar primero a ese grupo pequeño.",
+			            "Conclusión: el gasto está repartido y ningún grupo pequeño de proveedores domina."
+			        )
+			    )
+		displayFolder: Concentración
+		lineageTag: 1e12ddb7-8ca2-4c42-9a84-e44ce58e329b
+
+	/// Barras de la curva de Pareto: gasto neto vigente, en GTQ, que suma cada grupo de proveedores (cada 1% de los proveedores, ordenados de mayor a menor gasto). Las 100 barras suman el gasto total.
+	measure 'Gasto por grupo de proveedores' =
+			VAR _p = SELECTEDVALUE('Pareto de proveedores'[Porcentaje de proveedores])
+			VAR _ant =
+			    IF(
+			        _p = 1,
+			        0,
+			        CALCULATE([Gasto acumulado de proveedores], 'Pareto de proveedores'[Porcentaje de proveedores] = _p - 1)
+			    )
+			RETURN
+			    IF(NOT ISBLANK(_p), ([Gasto acumulado de proveedores] - _ant) * CALCULATE([Gasto neto vigente], ALLSELECTED()))
+		formatString: #,##0
+		displayFolder: Concentración
+		lineageTag: e044a8bd-76bf-4d94-8bb4-b632ca5baaad
+
+	/// Color de cada barra de la curva de Pareto: azul hasta el grupo donde el gasto acumulado llega al 80% y gris después.
+	measure 'Color del grupo de proveedores' =
+			VAR _p = SELECTEDVALUE('Pareto de proveedores'[Porcentaje de proveedores])
+			VAR _ant =
+			    IF(
+			        _p = 1,
+			        0,
+			        CALCULATE([Gasto acumulado de proveedores], 'Pareto de proveedores'[Porcentaje de proveedores] = _p - 1)
+			    )
+			RETURN
+			    IF(NOT ISBLANK(_p), IF(_ant < 0.8, "#00A7E0", "#B8C4CE"))
+		displayFolder: Concentración
+		lineageTag: de2b1de3-4be5-4c3c-aaf6-58f68524f897
+
+	/// Línea de referencia constante al 80% del gasto acumulado, para la curva de Pareto.
+	measure 'Referencia del 80% del gasto' =
+			IF(NOT ISBLANK(SELECTEDVALUE('Pareto de proveedores'[Porcentaje de proveedores])), 0.8)
+		formatString: 0%
+		displayFolder: Concentración
+		lineageTag: 5a725028-117f-4cb9-aae8-eef9efd285e4
+
+	/// Barras azules de la curva de Pareto: gasto de los grupos de proveedores hasta el punto donde el acumulado llega al 80%.
+	measure 'Gasto por grupo hasta el 80%' =
+			IF([Color del grupo de proveedores] = "#00A7E0", [Gasto por grupo de proveedores])
+		formatString: #,##0
+		displayFolder: Concentración
+		lineageTag: 9f95c02f-6488-421b-b3be-596f1df5ccbb
+
+	/// Barras grises de la curva de Pareto: gasto de los grupos de proveedores después de llegar al 80% del gasto acumulado.
+	measure 'Gasto por grupo después del 80%' =
+			IF([Color del grupo de proveedores] = "#B8C4CE", [Gasto por grupo de proveedores])
+		formatString: #,##0
+		displayFolder: Concentración
+		lineageTag: 8a2e0369-d7fe-4e81-b247-419ba1fef22a

@@ -5,8 +5,8 @@
     "x": 73.8274068114776,
     "y": 258.39592384017158,
     "z": 8000,
-    "height": 242.85331187986054,
-    "width": 1012.2126039152587,
+    "height": 229.25352641458835,
+    "width": 1025.8123893805309,
     "tabOrder": 7000
   },
   "visual": {
@@ -60,11 +60,11 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Gasto neto vigente"
+                  "Property": "Gasto neto vigente de meses completos"
                 }
               },
-              "queryRef": "Medidas.Gasto neto vigente",
-              "nativeQueryRef": "Gasto neto vigente"
+              "queryRef": "Medidas.Gasto neto vigente de meses completos",
+              "nativeQueryRef": "Gasto neto vigente de meses completos"
             }
           ]
         }
@@ -184,7 +184,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Gasto neto vigente por mes y región '"
+                  "Value": "'Gasto neto vigente por mes y región, 2024–2026 (nov-2026 excluido: solo 5 días)'"
                 }
               }
             },

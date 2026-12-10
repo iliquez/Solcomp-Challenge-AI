@@ -2,7 +2,7 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "e22ca532e1426ed615d3",
   "position": {
-    "x": 1129.1125827814569,
+    "x": 1329,
     "y": 42.384105960264904,
     "z": 25000,
     "height": 60,

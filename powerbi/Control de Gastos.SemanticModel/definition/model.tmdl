@@ -26,4 +26,5 @@ ref table Gastos
 ref table Presupuesto
 ref table Medidas
 ref table 'Desviación por'
+ref table 'Pareto de proveedores'
 
