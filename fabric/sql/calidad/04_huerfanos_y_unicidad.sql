@@ -52,8 +52,10 @@ FROM (
     UNION ALL SELECT 19, 'fact_gastos_presupuesto: (FechaPresupuesto, SucursalSk, ArticuloSk) repetido', 0,
            (SELECT COUNT_BIG(*) FROM (SELECT FechaPresupuesto, SucursalSk, ArticuloSk FROM gold.fact_gastos_presupuesto
                                       GROUP BY FechaPresupuesto, SucursalSk, ArticuloSk HAVING COUNT_BIG(*) > 1) AS x)
-    -- Registros en cuarentena
-    UNION ALL SELECT 20, 'silver.dq_rechazos: registros en cuarentena', 0,
-           (SELECT COUNT_BIG(*) FROM silver.dq_rechazos)
+    -- Registros en cuarentena de los lotes de datos validos. Los de lotes de tipo Prueba (03_pruebas_controladas, tareas
+    -- 8.3 y 8.4) son esperados y no cuentan: los supervisa el agente de seguimiento (regla R6).
+    UNION ALL SELECT 20, 'silver.dq_rechazos: registros en cuarentena (sin lotes de prueba)', 0,
+           (SELECT COUNT_BIG(*) FROM silver.dq_rechazos AS r
+            WHERE NOT EXISTS (SELECT 1 FROM silver.etl_lote AS l WHERE l.LoteId = r.LoteId AND l.TipoLote = 'Prueba'))
 ) AS c
 ORDER BY orden;

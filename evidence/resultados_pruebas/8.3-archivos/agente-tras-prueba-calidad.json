@@ -1,0 +1,121 @@
+{
+    "estado_general":  "ALERTA",
+    "alertas_por_nivel":  {
+                              "critica":  0,
+                              "advertencia":  1,
+                              "informacion":  1
+                          },
+    "alertas":  [
+                    {
+                        "regla":  "R6",
+                        "nivel":  "Advertencia",
+                        "objeto":  "03_pruebas_controladas/importe_inconsistente.csv",
+                        "detalle":  "Prueba fallida (esperada): 1 registro(s) de detalle_documentos en cuarentena por la regla ImporteInconsistente. Ejemplos: linea_id=4: Importes del origen (base 497.14, impuesto 59.66, total -1.00) distintos del calculo (base 497.14, impuesto 59.66, total 556.80)",
+                        "accion_sugerida":  "Es una prueba controlada: confirmar que los registros quedaron en dq_rechazos y que la integridad de gold (R2) no cambio."
+                    },
+                    {
+                        "regla":  "R7",
+                        "nivel":  "Informacion",
+                        "objeto":  "CargaGastos de 02_incremental/detalle_documentos.csv",
+                        "detalle":  "Proceso 100,000 filas en 42.9 s (2,330 filas/s); la mediana de CargaGastos es 38,699 filas/s.",
+                        "accion_sugerida":  "Revisar el tamano de los archivos de la tabla destino (OPTIMIZE) o el plan del MERGE si la lentitud se repite."
+                    }
+                ],
+    "cargas":  [
+                   {
+                       "archivo":  "02_incremental/documentos.csv",
+                       "tipo":  "Incremental",
+                       "estado":  "Exitoso",
+                       "inicio_utc":  "2026-12-07 21:17:04",
+                       "duracion_s":  84,
+                       "filas_leidas":  25000,
+                       "filas_cargadas":  25000,
+                       "filas_rechazadas":  0,
+                       "lote_id":  "54c7f196-021c-4457-aea9-d39e8e8f0a14"
+                   },
+                   {
+                       "archivo":  "02_incremental/detalle_documentos.csv",
+                       "tipo":  "Incremental",
+                       "estado":  "Exitoso",
+                       "inicio_utc":  "2026-12-07 21:17:10",
+                       "duracion_s":  74,
+                       "filas_leidas":  100000,
+                       "filas_cargadas":  100000,
+                       "filas_rechazadas":  0,
+                       "lote_id":  "cc3b5e4a-ca22-486a-84b4-95c9873a7c87"
+                   },
+                   {
+                       "archivo":  "03_pruebas_controladas/importe_inconsistente.csv",
+                       "tipo":  "Prueba",
+                       "estado":  "Exitoso",
+                       "inicio_utc":  "2026-12-11 20:56:23",
+                       "duracion_s":  24,
+                       "filas_leidas":  1,
+                       "filas_cargadas":  0,
+                       "filas_rechazadas":  1,
+                       "lote_id":  "63c5e22e-a26c-4b13-9f4a-ba6019900577"
+                   }
+               ],
+    "ejecuciones":  [
+                        {
+                            "proceso":  "CargaBronce",
+                            "archivo":  "02_incremental/documentos.csv",
+                            "estado":  "Exitoso",
+                            "inicio_utc":  "2026-12-07 21:17:12",
+                            "duracion_s":  7.543,
+                            "filas":  25000,
+                            "error":  null
+                        },
+                        {
+                            "proceso":  "CargaBronce",
+                            "archivo":  "02_incremental/detalle_documentos.csv",
+                            "estado":  "Exitoso",
+                            "inicio_utc":  "2026-12-07 21:17:26",
+                            "duracion_s":  6.651,
+                            "filas":  100000,
+                            "error":  null
+                        },
+                        {
+                            "proceso":  "CargaGastos",
+                            "archivo":  "02_incremental/detalle_documentos.csv",
+                            "estado":  "Exitoso",
+                            "inicio_utc":  "2026-12-07 21:17:37",
+                            "duracion_s":  42.916,
+                            "filas":  100000,
+                            "error":  null
+                        },
+                        {
+                            "proceso":  "CargaPrueba",
+                            "archivo":  "03_pruebas_controladas/importe_inconsistente.csv",
+                            "estado":  "Exitoso",
+                            "inicio_utc":  "2026-12-11 20:56:23",
+                            "duracion_s":  16.116,
+                            "filas":  1,
+                            "error":  null
+                        }
+                    ],
+    "rechazos":  [
+                     {
+                         "archivo":  "03_pruebas_controladas/importe_inconsistente.csv",
+                         "tabla":  "detalle_documentos",
+                         "regla":  "ImporteInconsistente",
+                         "registros":  1,
+                         "ejemplos":  "linea_id=4: Importes del origen (base 497.14, impuesto 59.66, total -1.00) distintos del calculo (base 497.14, impuesto 59.66, total 556.80)"
+                     }
+                 ],
+    "integridad":  {
+                       "filas_fact_gastos":  5000000,
+                       "lineas_distintas":  5000000,
+                       "huella_lineaid":  12500002500000,
+                       "filas_esperadas_por_lotes":  5000000,
+                       "filas_fact_presupuesto":  50400,
+                       "filas_presupuesto_esperadas":  50400,
+                       "lineas_totales_manifiesto":  5000000
+                   },
+    "revision":  {
+                     "ventana":  "ultimos 7 dias",
+                     "lotes_revisados":  3,
+                     "leido_utc":  "2026-12-11 20:57:30",
+                     "fuente":  "endpoint SQL de lh_gastos (silver.etl_lote, silver.etl_ejecucion, silver.dq_rechazos, gold)"
+                 }
+}
