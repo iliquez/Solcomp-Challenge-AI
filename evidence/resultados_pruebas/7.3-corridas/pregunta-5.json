@@ -1,0 +1,159 @@
+{
+    "pregunta":  5,
+    "texto":  "¿Qué cambió tras la carga incremental?",
+    "consulta":  "fabric/sql/consultas/05_cambio_tras_el_incremental.sql",
+    "fuente":  "Endpoint SQL de lh_gastos (workspace Control de Gastos)",
+    "ejecutada_utc":  "2026-12-11 20:28:28",
+    "duracion_s":  2.8,
+    "resultados":  [
+                       {
+                           "resultado":  "5a. Lote inicial contra lote incremental",
+                           "columnas":  [
+                                            "lote",
+                                            "desde",
+                                            "hasta",
+                                            "dias",
+                                            "lineas",
+                                            "documentos",
+                                            "documentos_anulados",
+                                            "tasa_anulacion",
+                                            "gasto_vigente",
+                                            "gasto_anulado",
+                                            "gasto_por_dia_2026",
+                                            "documentos_por_dia_2026",
+                                            "ticket_promedio_2026",
+                                            "veces_el_presupuesto_2026"
+                                        ],
+                           "filas":  [
+                                         {
+                                             "lote":  "01_inicial",
+                                             "desde":  "2024-01-01",
+                                             "hasta":  "2026-10-31",
+                                             "dias":  1035,
+                                             "lineas":  4900000,
+                                             "documentos":  1225000,
+                                             "documentos_anulados":  24391,
+                                             "tasa_anulacion":  0.0199,
+                                             "gasto_vigente":  5287281810.78,
+                                             "gasto_anulado":  107463687.24,
+                                             "gasto_por_dia_2026":  5334188.32,
+                                             "documentos_por_dia_2026":  1160,
+                                             "ticket_promedio_2026":  4598.35,
+                                             "veces_el_presupuesto_2026":  4.64
+                                         },
+                                         {
+                                             "lote":  "02_incremental",
+                                             "desde":  "2026-11-01",
+                                             "hasta":  "2026-11-05",
+                                             "dias":  5,
+                                             "lineas":  100000,
+                                             "documentos":  25000,
+                                             "documentos_anulados":  480,
+                                             "tasa_anulacion":  0.0192,
+                                             "gasto_vigente":  125908162.45,
+                                             "gasto_anulado":  2476981.34,
+                                             "gasto_por_dia_2026":  25181632.49,
+                                             "documentos_por_dia_2026":  4904,
+                                             "ticket_promedio_2026":  5134.92,
+                                             "veces_el_presupuesto_2026":  25.44
+                                         }
+                                     ]
+                       },
+                       {
+                           "resultado":  "5b. Participacion de cada sucursal en el gasto vigente: 2026 del lote inicial contra el lote incremental",
+                           "columnas":  [
+                                            "sucursal",
+                                            "region",
+                                            "participacion_inicial_2026",
+                                            "participacion_incremental",
+                                            "cambio_puntos"
+                                        ],
+                           "filas":  [
+                                         {
+                                             "sucursal":  "Sucursal 08",
+                                             "region":  "Oriente",
+                                             "participacion_inicial_2026":  0.0832,
+                                             "participacion_incremental":  0.0866,
+                                             "cambio_puntos":  0.33
+                                         },
+                                         {
+                                             "sucursal":  "Sucursal 07",
+                                             "region":  "Sur",
+                                             "participacion_inicial_2026":  0.0834,
+                                             "participacion_incremental":  0.0804,
+                                             "cambio_puntos":  -0.3
+                                         },
+                                         {
+                                             "sucursal":  "Sucursal 12",
+                                             "region":  "Oriente",
+                                             "participacion_inicial_2026":  0.0832,
+                                             "participacion_incremental":  0.0803,
+                                             "cambio_puntos":  -0.29
+                                         },
+                                         {
+                                             "sucursal":  "Sucursal 03",
+                                             "region":  "Sur",
+                                             "participacion_inicial_2026":  0.0843,
+                                             "participacion_incremental":  0.0817,
+                                             "cambio_puntos":  -0.26
+                                         },
+                                         {
+                                             "sucursal":  "Sucursal 06",
+                                             "region":  "Occidente",
+                                             "participacion_inicial_2026":  0.0839,
+                                             "participacion_incremental":  0.086,
+                                             "cambio_puntos":  0.21
+                                         },
+                                         {
+                                             "sucursal":  "Sucursal 04",
+                                             "region":  "Oriente",
+                                             "participacion_inicial_2026":  0.0837,
+                                             "participacion_incremental":  0.0854,
+                                             "cambio_puntos":  0.17
+                                         },
+                                         {
+                                             "sucursal":  "Sucursal 11",
+                                             "region":  "Sur",
+                                             "participacion_inicial_2026":  0.0833,
+                                             "participacion_incremental":  0.0846,
+                                             "cambio_puntos":  0.12
+                                         },
+                                         {
+                                             "sucursal":  "Sucursal 09",
+                                             "region":  "Metropolitana",
+                                             "participacion_inicial_2026":  0.0827,
+                                             "participacion_incremental":  0.0839,
+                                             "cambio_puntos":  0.11
+                                         },
+                                         {
+                                             "sucursal":  "Sucursal 01",
+                                             "region":  "Metropolitana",
+                                             "participacion_inicial_2026":  0.0838,
+                                             "participacion_incremental":  0.0828,
+                                             "cambio_puntos":  -0.1
+                                         },
+                                         {
+                                             "sucursal":  "Sucursal 10",
+                                             "region":  "Occidente",
+                                             "participacion_inicial_2026":  0.0826,
+                                             "participacion_incremental":  0.082,
+                                             "cambio_puntos":  -0.05
+                                         },
+                                         {
+                                             "sucursal":  "Sucursal 05",
+                                             "region":  "Metropolitana",
+                                             "participacion_inicial_2026":  0.0828,
+                                             "participacion_incremental":  0.0832,
+                                             "cambio_puntos":  0.05
+                                         },
+                                         {
+                                             "sucursal":  "Sucursal 02",
+                                             "region":  "Occidente",
+                                             "participacion_inicial_2026":  0.0831,
+                                             "participacion_incremental":  0.0831,
+                                             "cambio_puntos":  0
+                                         }
+                                     ]
+                       }
+                   ]
+}

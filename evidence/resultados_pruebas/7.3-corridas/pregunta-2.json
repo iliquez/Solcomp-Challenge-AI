@@ -1,0 +1,375 @@
+{
+    "pregunta":  2,
+    "texto":  "¿Cómo evoluciona el gasto neto mensual por región?",
+    "consulta":  "fabric/sql/consultas/02_gasto_mensual_por_region.sql",
+    "fuente":  "Endpoint SQL de lh_gastos (workspace Control de Gastos)",
+    "ejecutada_utc":  "2026-12-11 20:28:53",
+    "duracion_s":  3.8,
+    "resultados":  [
+                       {
+                           "resultado":  "2a. Gasto vigente por mes y region, con el gasto por dia",
+                           "columnas":  [
+                                            "anio_mes",
+                                            "tipo_mes",
+                                            "metropolitana",
+                                            "occidente",
+                                            "oriente",
+                                            "sur",
+                                            "total",
+                                            "gasto_por_dia"
+                                        ],
+                           "filas":  [
+                                         {
+                                             "anio_mes":  "2024-01",
+                                             "tipo_mes":  "Completo",
+                                             "metropolitana":  36368264.28,
+                                             "occidente":  36322188.76,
+                                             "oriente":  36308667.62,
+                                             "sur":  36650553.12,
+                                             "total":  145649673.78,
+                                             "gasto_por_dia":  4698376.57
+                                         },
+                                         {
+                                             "anio_mes":  "2024-02",
+                                             "tipo_mes":  "Completo",
+                                             "metropolitana":  33582429.03,
+                                             "occidente":  33651669.35,
+                                             "oriente":  34638281.45,
+                                             "sur":  34224927.96,
+                                             "total":  136097307.79,
+                                             "gasto_por_dia":  4693010.61
+                                         },
+                                         {
+                                             "anio_mes":  "2024-03",
+                                             "tipo_mes":  "Completo",
+                                             "metropolitana":  36290053.29,
+                                             "occidente":  36426778.85,
+                                             "oriente":  36022655.53,
+                                             "sur":  36340564.72,
+                                             "total":  145080052.39,
+                                             "gasto_por_dia":  4680001.69
+                                         },
+                                         {
+                                             "anio_mes":  "2024-04",
+                                             "tipo_mes":  "Completo",
+                                             "metropolitana":  34490060.68,
+                                             "occidente":  35846308.05,
+                                             "oriente":  35451848.73,
+                                             "sur":  34971156.83,
+                                             "total":  140759374.29,
+                                             "gasto_por_dia":  4691979.14
+                                         },
+                                         {
+                                             "anio_mes":  "2024-05",
+                                             "tipo_mes":  "Completo",
+                                             "metropolitana":  36395076.34,
+                                             "occidente":  36624650.83,
+                                             "oriente":  36098322.8,
+                                             "sur":  36607796.69,
+                                             "total":  145725846.66,
+                                             "gasto_por_dia":  4700833.76
+                                         },
+                                         {
+                                             "anio_mes":  "2024-06",
+                                             "tipo_mes":  "Completo",
+                                             "metropolitana":  35261041.57,
+                                             "occidente":  35304742.04,
+                                             "oriente":  35418873.92,
+                                             "sur":  34832019,
+                                             "total":  140816676.53,
+                                             "gasto_por_dia":  4693889.22
+                                         },
+                                         {
+                                             "anio_mes":  "2024-07",
+                                             "tipo_mes":  "Completo",
+                                             "metropolitana":  36781563.2,
+                                             "occidente":  36777833.09,
+                                             "oriente":  36205692.63,
+                                             "sur":  36571340.79,
+                                             "total":  146336429.71,
+                                             "gasto_por_dia":  4720529.99
+                                         },
+                                         {
+                                             "anio_mes":  "2024-08",
+                                             "tipo_mes":  "Completo",
+                                             "metropolitana":  36870997.06,
+                                             "occidente":  35998686.04,
+                                             "oriente":  35890913.48,
+                                             "sur":  36936489.44,
+                                             "total":  145697086.02,
+                                             "gasto_por_dia":  4699906
+                                         },
+                                         {
+                                             "anio_mes":  "2024-09",
+                                             "tipo_mes":  "Completo",
+                                             "metropolitana":  34627076.14,
+                                             "occidente":  35516188.81,
+                                             "oriente":  35130592.9,
+                                             "sur":  35081572.07,
+                                             "total":  140355429.92,
+                                             "gasto_por_dia":  4678514.33
+                                         },
+                                         {
+                                             "anio_mes":  "2024-10",
+                                             "tipo_mes":  "Completo",
+                                             "metropolitana":  41769356.24,
+                                             "occidente":  42014624.29,
+                                             "oriente":  41686992.61,
+                                             "sur":  41875572.18,
+                                             "total":  167346545.32,
+                                             "gasto_por_dia":  5398275.66
+                                         },
+                                         {
+                                             "anio_mes":  "2024-11",
+                                             "tipo_mes":  "Completo",
+                                             "metropolitana":  41545025.67,
+                                             "occidente":  40165546.1,
+                                             "oriente":  40277542.18,
+                                             "sur":  40649127.52,
+                                             "total":  162637241.47,
+                                             "gasto_por_dia":  5421241.38
+                                         },
+                                         {
+                                             "anio_mes":  "2024-12",
+                                             "tipo_mes":  "Completo",
+                                             "metropolitana":  41634302.51,
+                                             "occidente":  41696213.42,
+                                             "oriente":  41932211.42,
+                                             "sur":  42062447.57,
+                                             "total":  167325174.92,
+                                             "gasto_por_dia":  5397586.29
+                                         },
+                                         {
+                                             "anio_mes":  "2025-01",
+                                             "tipo_mes":  "Completo",
+                                             "metropolitana":  38568959.05,
+                                             "occidente":  37825017.18,
+                                             "oriente":  38786595.7,
+                                             "sur":  38287012.87,
+                                             "total":  153467584.8,
+                                             "gasto_por_dia":  4950567.25
+                                         },
+                                         {
+                                             "anio_mes":  "2025-02",
+                                             "tipo_mes":  "Completo",
+                                             "metropolitana":  34965816.11,
+                                             "occidente":  35029851.93,
+                                             "oriente":  34697282.78,
+                                             "sur":  34919560.87,
+                                             "total":  139612511.69,
+                                             "gasto_por_dia":  4986161.13
+                                         },
+                                         {
+                                             "anio_mes":  "2025-03",
+                                             "tipo_mes":  "Completo",
+                                             "metropolitana":  38393102.64,
+                                             "occidente":  38850445.27,
+                                             "oriente":  39115441.84,
+                                             "sur":  38415007.05,
+                                             "total":  154773996.8,
+                                             "gasto_por_dia":  4992709.57
+                                         },
+                                         {
+                                             "anio_mes":  "2025-04",
+                                             "tipo_mes":  "Completo",
+                                             "metropolitana":  37444067.14,
+                                             "occidente":  37029284.31,
+                                             "oriente":  37462382.99,
+                                             "sur":  37458392.93,
+                                             "total":  149394127.37,
+                                             "gasto_por_dia":  4979804.25
+                                         },
+                                         {
+                                             "anio_mes":  "2025-05",
+                                             "tipo_mes":  "Completo",
+                                             "metropolitana":  38663455.53,
+                                             "occidente":  39119205.14,
+                                             "oriente":  38422175.01,
+                                             "sur":  38581686.87,
+                                             "total":  154786522.55,
+                                             "gasto_por_dia":  4993113.63
+                                         },
+                                         {
+                                             "anio_mes":  "2025-06",
+                                             "tipo_mes":  "Completo",
+                                             "metropolitana":  37330351.87,
+                                             "occidente":  37768822.55,
+                                             "oriente":  37760486.77,
+                                             "sur":  37275853.75,
+                                             "total":  150135514.94,
+                                             "gasto_por_dia":  5004517.16
+                                         },
+                                         {
+                                             "anio_mes":  "2025-07",
+                                             "tipo_mes":  "Completo",
+                                             "metropolitana":  38665533.76,
+                                             "occidente":  38996934.78,
+                                             "oriente":  38461090.35,
+                                             "sur":  38662349.1,
+                                             "total":  154785907.99,
+                                             "gasto_por_dia":  4993093.81
+                                         },
+                                         {
+                                             "anio_mes":  "2025-08",
+                                             "tipo_mes":  "Completo",
+                                             "metropolitana":  39182326.1,
+                                             "occidente":  38326110.2,
+                                             "oriente":  38620813.99,
+                                             "sur":  38164288.49,
+                                             "total":  154293538.78,
+                                             "gasto_por_dia":  4977210.93
+                                         },
+                                         {
+                                             "anio_mes":  "2025-09",
+                                             "tipo_mes":  "Completo",
+                                             "metropolitana":  37363582.6,
+                                             "occidente":  37203701.98,
+                                             "oriente":  37223664.59,
+                                             "sur":  36914368.95,
+                                             "total":  148705318.12,
+                                             "gasto_por_dia":  4956843.94
+                                         },
+                                         {
+                                             "anio_mes":  "2025-10",
+                                             "tipo_mes":  "Completo",
+                                             "metropolitana":  44157917.47,
+                                             "occidente":  43744386.05,
+                                             "oriente":  43872423.48,
+                                             "sur":  43756619.7,
+                                             "total":  175531346.7,
+                                             "gasto_por_dia":  5662301.51
+                                         },
+                                         {
+                                             "anio_mes":  "2025-11",
+                                             "tipo_mes":  "Completo",
+                                             "metropolitana":  41801353.65,
+                                             "occidente":  41454746.02,
+                                             "oriente":  42908573.82,
+                                             "sur":  44117610.1,
+                                             "total":  170282283.59,
+                                             "gasto_por_dia":  5676076.12
+                                         },
+                                         {
+                                             "anio_mes":  "2025-12",
+                                             "tipo_mes":  "Completo",
+                                             "metropolitana":  44457122.06,
+                                             "occidente":  43360772.12,
+                                             "oriente":  44204526.56,
+                                             "sur":  44070647.28,
+                                             "total":  176093068.02,
+                                             "gasto_por_dia":  5680421.55
+                                         },
+                                         {
+                                             "anio_mes":  "2026-01",
+                                             "tipo_mes":  "Completo",
+                                             "metropolitana":  41075675.16,
+                                             "occidente":  41232034.69,
+                                             "oriente":  40480685.53,
+                                             "sur":  40246069.97,
+                                             "total":  163034465.35,
+                                             "gasto_por_dia":  5259176.3
+                                         },
+                                         {
+                                             "anio_mes":  "2026-02",
+                                             "tipo_mes":  "Completo",
+                                             "metropolitana":  36639373.87,
+                                             "occidente":  37130697.23,
+                                             "oriente":  37107708.32,
+                                             "sur":  36846391.49,
+                                             "total":  147724170.91,
+                                             "gasto_por_dia":  5275863.25
+                                         },
+                                         {
+                                             "anio_mes":  "2026-03",
+                                             "tipo_mes":  "Completo",
+                                             "metropolitana":  40635222.23,
+                                             "occidente":  39875770.42,
+                                             "oriente":  41308033.85,
+                                             "sur":  41032278.34,
+                                             "total":  162851304.84,
+                                             "gasto_por_dia":  5253267.9
+                                         },
+                                         {
+                                             "anio_mes":  "2026-04",
+                                             "tipo_mes":  "Completo",
+                                             "metropolitana":  39320547.73,
+                                             "occidente":  39113947.08,
+                                             "oriente":  40001141.74,
+                                             "sur":  39312437.24,
+                                             "total":  157748073.79,
+                                             "gasto_por_dia":  5258269.13
+                                         },
+                                         {
+                                             "anio_mes":  "2026-05",
+                                             "tipo_mes":  "Completo",
+                                             "metropolitana":  41375373.91,
+                                             "occidente":  40468328.68,
+                                             "oriente":  40235343.78,
+                                             "sur":  41214700.09,
+                                             "total":  163293746.46,
+                                             "gasto_por_dia":  5267540.21
+                                         },
+                                         {
+                                             "anio_mes":  "2026-06",
+                                             "tipo_mes":  "Completo",
+                                             "metropolitana":  39434132.49,
+                                             "occidente":  39480964.04,
+                                             "oriente":  38869477.34,
+                                             "sur":  40171619.26,
+                                             "total":  157956193.13,
+                                             "gasto_por_dia":  5265206.44
+                                         },
+                                         {
+                                             "anio_mes":  "2026-07",
+                                             "tipo_mes":  "Completo",
+                                             "metropolitana":  40250630.85,
+                                             "occidente":  40592701.79,
+                                             "oriente":  41106785.22,
+                                             "sur":  41332057.6,
+                                             "total":  163282175.46,
+                                             "gasto_por_dia":  5267166.95
+                                         },
+                                         {
+                                             "anio_mes":  "2026-08",
+                                             "tipo_mes":  "Completo",
+                                             "metropolitana":  40855391.31,
+                                             "occidente":  40733114.48,
+                                             "oriente":  40417677.9,
+                                             "sur":  40806206.7,
+                                             "total":  162812390.39,
+                                             "gasto_por_dia":  5252012.59
+                                         },
+                                         {
+                                             "anio_mes":  "2026-09",
+                                             "tipo_mes":  "Completo",
+                                             "metropolitana":  39080100.95,
+                                             "occidente":  39682297.9,
+                                             "oriente":  39852197.21,
+                                             "sur":  39979488.69,
+                                             "total":  158594084.75,
+                                             "gasto_por_dia":  5286469.49
+                                         },
+                                         {
+                                             "anio_mes":  "2026-10",
+                                             "tipo_mes":  "Completo",
+                                             "metropolitana":  45512656.43,
+                                             "occidente":  46406112.99,
+                                             "oriente":  46243894.11,
+                                             "sur":  46133982.02,
+                                             "total":  184296645.55,
+                                             "gasto_por_dia":  5945053.08
+                                         },
+                                         {
+                                             "anio_mes":  "2026-11",
+                                             "tipo_mes":  "Parcial",
+                                             "metropolitana":  31461505.35,
+                                             "occidente":  31623057.49,
+                                             "oriente":  31763223.12,
+                                             "sur":  31060376.49,
+                                             "total":  125908162.45,
+                                             "gasto_por_dia":  25181632.49
+                                         }
+                                     ]
+                       }
+                   ]
+}

@@ -1,0 +1,329 @@
+{
+    "pregunta":  1,
+    "texto":  "¿Qué sucursales y conceptos explican las desviaciones del presupuesto?",
+    "consulta":  "fabric/sql/consultas/01_desviaciones_por_sucursal_y_concepto.sql",
+    "fuente":  "Endpoint SQL de lh_gastos (workspace Control de Gastos)",
+    "ejecutada_utc":  "2026-12-11 20:27:32",
+    "duracion_s":  1.7,
+    "resultados":  [
+                       {
+                           "resultado":  "1a. Por sucursal, de mayor a menor aporte",
+                           "columnas":  [
+                                            "sucursal",
+                                            "region",
+                                            "gasto",
+                                            "presupuesto",
+                                            "desviacion",
+                                            "desviacion_relativa",
+                                            "aporte"
+                                        ],
+                           "filas":  [
+                                         {
+                                             "sucursal":  "Sucursal 01",
+                                             "region":  "Metropolitana",
+                                             "gasto":  440470375.37,
+                                             "presupuesto":  56245833,
+                                             "desviacion":  384224542.37,
+                                             "desviacion_relativa":  6.8312,
+                                             "aporte":  0.0849
+                                         },
+                                         {
+                                             "sucursal":  "Sucursal 03",
+                                             "region":  "Sur",
+                                             "gasto":  442006616.12,
+                                             "presupuesto":  58920273,
+                                             "desviacion":  383086343.12,
+                                             "desviacion_relativa":  6.5018,
+                                             "aporte":  0.0847
+                                         },
+                                         {
+                                             "sucursal":  "Sucursal 02",
+                                             "region":  "Occidente",
+                                             "gasto":  440572958.6,
+                                             "presupuesto":  57583053,
+                                             "desviacion":  382989905.6,
+                                             "desviacion_relativa":  6.6511,
+                                             "aporte":  0.0847
+                                         },
+                                         {
+                                             "sucursal":  "Sucursal 04",
+                                             "region":  "Oriente",
+                                             "gasto":  441425086.83,
+                                             "presupuesto":  60257493,
+                                             "desviacion":  381167593.83,
+                                             "desviacion_relativa":  6.3256,
+                                             "aporte":  0.0843
+                                         },
+                                         {
+                                             "sucursal":  "Sucursal 05",
+                                             "region":  "Metropolitana",
+                                             "gasto":  441431436.12,
+                                             "presupuesto":  61594713,
+                                             "desviacion":  379836723.12,
+                                             "desviacion_relativa":  6.1667,
+                                             "aporte":  0.084
+                                         },
+                                         {
+                                             "sucursal":  "Sucursal 06",
+                                             "region":  "Occidente",
+                                             "gasto":  441242000.55,
+                                             "presupuesto":  62931933,
+                                             "desviacion":  378310067.55,
+                                             "desviacion_relativa":  6.0114,
+                                             "aporte":  0.0836
+                                         },
+                                         {
+                                             "sucursal":  "Sucursal 07",
+                                             "region":  "Sur",
+                                             "gasto":  440402532.9,
+                                             "presupuesto":  64269153,
+                                             "desviacion":  376133379.9,
+                                             "desviacion_relativa":  5.8525,
+                                             "aporte":  0.0831
+                                         },
+                                         {
+                                             "sucursal":  "Sucursal 08",
+                                             "region":  "Oriente",
+                                             "gasto":  439755182.22,
+                                             "presupuesto":  65606373,
+                                             "desviacion":  374148809.22,
+                                             "desviacion_relativa":  5.7029,
+                                             "aporte":  0.0827
+                                         },
+                                         {
+                                             "sucursal":  "Sucursal 11",
+                                             "region":  "Sur",
+                                             "gasto":  442093048.23,
+                                             "presupuesto":  69618033,
+                                             "desviacion":  372475015.23,
+                                             "desviacion_relativa":  5.3503,
+                                             "aporte":  0.0823
+                                         },
+                                         {
+                                             "sucursal":  "Sucursal 09",
+                                             "region":  "Metropolitana",
+                                             "gasto":  438886127.43,
+                                             "presupuesto":  66943593,
+                                             "desviacion":  371942534.43,
+                                             "desviacion_relativa":  5.5561,
+                                             "aporte":  0.0822
+                                         },
+                                         {
+                                             "sucursal":  "Sucursal 12",
+                                             "region":  "Oriente",
+                                             "gasto":  441040729.1,
+                                             "presupuesto":  70955253,
+                                             "desviacion":  370085476.1,
+                                             "desviacion_relativa":  5.2158,
+                                             "aporte":  0.0818
+                                         },
+                                         {
+                                             "sucursal":  "Sucursal 10",
+                                             "region":  "Occidente",
+                                             "gasto":  437955717.31,
+                                             "presupuesto":  68280813,
+                                             "desviacion":  369674904.31,
+                                             "desviacion_relativa":  5.414,
+                                             "aporte":  0.0817
+                                         }
+                                     ]
+                       },
+                       {
+                           "resultado":  "1b. Por familia de articulo (concepto), de mayor a menor aporte",
+                           "columnas":  [
+                                            "familia",
+                                            "gasto",
+                                            "presupuesto",
+                                            "desviacion",
+                                            "desviacion_relativa",
+                                            "aporte"
+                                        ],
+                           "filas":  [
+                                         {
+                                             "familia":  "Equipamiento",
+                                             "gasto":  618545012.4,
+                                             "presupuesto":  77675176.8,
+                                             "desviacion":  540869835.6,
+                                             "desviacion_relativa":  6.9632,
+                                             "aporte":  0.1196
+                                         },
+                                         {
+                                             "familia":  "Mantenimiento",
+                                             "gasto":  592725280.05,
+                                             "presupuesto":  75353133.6,
+                                             "desviacion":  517372146.45,
+                                             "desviacion_relativa":  6.866,
+                                             "aporte":  0.1144
+                                         },
+                                         {
+                                             "familia":  "Administracion",
+                                             "gasto":  589206525.78,
+                                             "presupuesto":  76514155.2,
+                                             "desviacion":  512692370.58,
+                                             "desviacion_relativa":  6.7006,
+                                             "aporte":  0.1133
+                                         },
+                                         {
+                                             "familia":  "Otros",
+                                             "gasto":  566791154.55,
+                                             "presupuesto":  78062184,
+                                             "desviacion":  488728970.55,
+                                             "desviacion_relativa":  6.2608,
+                                             "aporte":  0.108
+                                         },
+                                         {
+                                             "familia":  "Operacion",
+                                             "gasto":  544902143.91,
+                                             "presupuesto":  74579119.2,
+                                             "desviacion":  470323024.71,
+                                             "desviacion_relativa":  6.3064,
+                                             "aporte":  0.104
+                                         },
+                                         {
+                                             "familia":  "Logistica",
+                                             "gasto":  535608528.8,
+                                             "presupuesto":  75740140.8,
+                                             "desviacion":  459868388,
+                                             "desviacion_relativa":  6.0717,
+                                             "aporte":  0.1016
+                                         },
+                                         {
+                                             "familia":  "Insumos",
+                                             "gasto":  474396985.33,
+                                             "presupuesto":  77288169.6,
+                                             "desviacion":  397108815.73,
+                                             "desviacion_relativa":  5.138,
+                                             "aporte":  0.0878
+                                         },
+                                         {
+                                             "familia":  "Tecnologia",
+                                             "gasto":  464025458.67,
+                                             "presupuesto":  74966126.4,
+                                             "desviacion":  389059332.27,
+                                             "desviacion_relativa":  5.1898,
+                                             "aporte":  0.086
+                                         },
+                                         {
+                                             "familia":  "Comercial",
+                                             "gasto":  461607618.03,
+                                             "presupuesto":  76901162.4,
+                                             "desviacion":  384706455.63,
+                                             "desviacion_relativa":  5.0026,
+                                             "aporte":  0.085
+                                         },
+                                         {
+                                             "familia":  "Servicios",
+                                             "gasto":  439473103.26,
+                                             "presupuesto":  76127148,
+                                             "desviacion":  363345955.26,
+                                             "desviacion_relativa":  4.7729,
+                                             "aporte":  0.0803
+                                         }
+                                     ]
+                       },
+                       {
+                           "resultado":  "1c. Los 10 articulos con mayor desviacion absoluta",
+                           "columnas":  [
+                                            "articulo",
+                                            "familia",
+                                            "gasto",
+                                            "presupuesto",
+                                            "desviacion",
+                                            "desviacion_relativa",
+                                            "aporte"
+                                        ],
+                           "filas":  [
+                                         {
+                                             "articulo":  "Concepto sintetico 0029",
+                                             "familia":  "Equipamiento",
+                                             "gasto":  84027538.59,
+                                             "presupuesto":  5344160.4,
+                                             "desviacion":  78683378.19,
+                                             "desviacion_relativa":  14.7232,
+                                             "aporte":  0.0174
+                                         },
+                                         {
+                                             "articulo":  "Concepto sintetico 0072",
+                                             "familia":  "Tecnologia",
+                                             "gasto":  83946238.71,
+                                             "presupuesto":  6730936.2,
+                                             "desviacion":  77215302.51,
+                                             "desviacion_relativa":  11.4717,
+                                             "aporte":  0.0171
+                                         },
+                                         {
+                                             "articulo":  "Concepto sintetico 0034",
+                                             "familia":  "Logistica",
+                                             "gasto":  81347076.67,
+                                             "presupuesto":  5505413.4,
+                                             "desviacion":  75841663.27,
+                                             "desviacion_relativa":  13.7758,
+                                             "aporte":  0.0168
+                                         },
+                                         {
+                                             "articulo":  "Concepto sintetico 0056",
+                                             "familia":  "Administracion",
+                                             "gasto":  81341569.34,
+                                             "presupuesto":  6214926.6,
+                                             "desviacion":  75126642.74,
+                                             "desviacion_relativa":  12.0881,
+                                             "aporte":  0.0166
+                                         },
+                                         {
+                                             "articulo":  "Concepto sintetico 0093",
+                                             "familia":  "Mantenimiento",
+                                             "gasto":  81971994.4,
+                                             "presupuesto":  7408198.8,
+                                             "desviacion":  74563795.6,
+                                             "desviacion_relativa":  10.065,
+                                             "aporte":  0.0165
+                                         },
+                                         {
+                                             "articulo":  "Concepto sintetico 0046",
+                                             "familia":  "Administracion",
+                                             "gasto":  79950414.24,
+                                             "presupuesto":  5892420.6,
+                                             "desviacion":  74057993.64,
+                                             "desviacion_relativa":  12.5683,
+                                             "aporte":  0.0164
+                                         },
+                                         {
+                                             "articulo":  "Concepto sintetico 0079",
+                                             "familia":  "Equipamiento",
+                                             "gasto":  79662461.26,
+                                             "presupuesto":  6956690.4,
+                                             "desviacion":  72705770.86,
+                                             "desviacion_relativa":  10.4512,
+                                             "aporte":  0.0161
+                                         },
+                                         {
+                                             "articulo":  "Concepto sintetico 0116",
+                                             "familia":  "Administracion",
+                                             "gasto":  78160289.87,
+                                             "presupuesto":  8149962.6,
+                                             "desviacion":  70010327.27,
+                                             "desviacion_relativa":  8.5903,
+                                             "aporte":  0.0155
+                                         },
+                                         {
+                                             "articulo":  "Concepto sintetico 0086",
+                                             "familia":  "Administracion",
+                                             "gasto":  75307812.44,
+                                             "presupuesto":  7182444.6,
+                                             "desviacion":  68125367.84,
+                                             "desviacion_relativa":  9.485,
+                                             "aporte":  0.0151
+                                         },
+                                         {
+                                             "articulo":  "Concepto sintetico 0007",
+                                             "familia":  "Comercial",
+                                             "gasto":  72729936.22,
+                                             "presupuesto":  4634647.2,
+                                             "desviacion":  68095289.02,
+                                             "desviacion_relativa":  14.6927,
+                                             "aporte":  0.0151
+                                         }
+                                     ]
+                       }
+                   ]
+}

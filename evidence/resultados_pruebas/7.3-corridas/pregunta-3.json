@@ -1,0 +1,135 @@
+{
+    "pregunta":  3,
+    "texto":  "¿Qué proveedores concentran el gasto?",
+    "consulta":  "fabric/sql/consultas/03_concentracion_de_proveedores.sql",
+    "fuente":  "Endpoint SQL de lh_gastos (workspace Control de Gastos)",
+    "ejecutada_utc":  "2026-12-11 20:27:50",
+    "duracion_s":  2.2,
+    "resultados":  [
+                       {
+                           "resultado":  "3a. Resumen de concentracion",
+                           "columnas":  [
+                                            "proveedores",
+                                            "gasto_total",
+                                            "participacion_top_10",
+                                            "participacion_top_100",
+                                            "participacion_20_por_ciento",
+                                            "proveedores_para_80_por_ciento",
+                                            "gasto_maximo",
+                                            "gasto_minimo"
+                                        ],
+                           "filas":  [
+                                         {
+                                             "proveedores":  2000,
+                                             "gasto_total":  5413189973.23,
+                                             "participacion_top_10":  0.0057,
+                                             "participacion_top_100":  0.0546,
+                                             "participacion_20_por_ciento":  0.2123,
+                                             "proveedores_para_80_por_ciento":  1575,
+                                             "gasto_maximo":  3124209.54,
+                                             "gasto_minimo":  2338467.88
+                                         }
+                                     ]
+                       },
+                       {
+                           "resultado":  "3b. Participacion por segmento del proveedor",
+                           "columnas":  [
+                                            "segmento",
+                                            "proveedores",
+                                            "gasto",
+                                            "participacion"
+                                        ],
+                           "filas":  [
+                                         {
+                                             "segmento":  "Pequeno",
+                                             "proveedores":  990,
+                                             "gasto":  2677071755.35,
+                                             "participacion":  0.4945
+                                         },
+                                         {
+                                             "segmento":  "Mediano",
+                                             "proveedores":  724,
+                                             "gasto":  1959308260.57,
+                                             "participacion":  0.362
+                                         },
+                                         {
+                                             "segmento":  "Corporativo",
+                                             "proveedores":  286,
+                                             "gasto":  776809957.31,
+                                             "participacion":  0.1435
+                                         }
+                                     ]
+                       },
+                       {
+                           "resultado":  "3c. Los 10 proveedores con mas gasto",
+                           "columnas":  [
+                                            "proveedor",
+                                            "segmento",
+                                            "gasto",
+                                            "participacion"
+                                        ],
+                           "filas":  [
+                                         {
+                                             "proveedor":  "Proveedor Sintetico 1646",
+                                             "segmento":  "Mediano",
+                                             "gasto":  3124209.54,
+                                             "participacion":  0.000577
+                                         },
+                                         {
+                                             "proveedor":  "Proveedor Sintetico 1954",
+                                             "segmento":  "Pequeno",
+                                             "gasto":  3095932.64,
+                                             "participacion":  0.000571
+                                         },
+                                         {
+                                             "proveedor":  "Proveedor Sintetico 1218",
+                                             "segmento":  "Pequeno",
+                                             "gasto":  3093035.1,
+                                             "participacion":  0.000571
+                                         },
+                                         {
+                                             "proveedor":  "Proveedor Sintetico 0006",
+                                             "segmento":  "Pequeno",
+                                             "gasto":  3062658.33,
+                                             "participacion":  0.000565
+                                         },
+                                         {
+                                             "proveedor":  "Proveedor Sintetico 1316",
+                                             "segmento":  "Pequeno",
+                                             "gasto":  3055461.67,
+                                             "participacion":  0.000564
+                                         },
+                                         {
+                                             "proveedor":  "Proveedor Sintetico 0924",
+                                             "segmento":  "Corporativo",
+                                             "gasto":  3051970.05,
+                                             "participacion":  0.000563
+                                         },
+                                         {
+                                             "proveedor":  "Proveedor Sintetico 1158",
+                                             "segmento":  "Pequeno",
+                                             "gasto":  3050946.67,
+                                             "participacion":  0.000563
+                                         },
+                                         {
+                                             "proveedor":  "Proveedor Sintetico 0863",
+                                             "segmento":  "Mediano",
+                                             "gasto":  3031032.59,
+                                             "participacion":  0.000559
+                                         },
+                                         {
+                                             "proveedor":  "Proveedor Sintetico 0613",
+                                             "segmento":  "Pequeno",
+                                             "gasto":  3026309.86,
+                                             "participacion":  0.000559
+                                         },
+                                         {
+                                             "proveedor":  "Proveedor Sintetico 0090",
+                                             "segmento":  "Mediano",
+                                             "gasto":  3024608.9,
+                                             "participacion":  0.000558
+                                         }
+                                     ]
+                       }
+                   ]
+}

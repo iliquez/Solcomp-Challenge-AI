@@ -1,0 +1,114 @@
+{
+    "pregunta":  4,
+    "texto":  "¿Qué partidas deben revisarse primero y por qué?",
+    "consulta":  "fabric/sql/consultas/04_partidas_a_revisar.sql",
+    "fuente":  "Endpoint SQL de lh_gastos (workspace Control de Gastos)",
+    "ejecutada_utc":  "2026-12-11 20:29:04",
+    "duracion_s":  4.1,
+    "resultados":  [
+                       {
+                           "resultado":  "4a. Las 10 partidas a revisar primero, con su razon",
+                           "columnas":  [
+                                            "prioridad",
+                                            "articulo",
+                                            "familia",
+                                            "desviacion",
+                                            "desviacion_relativa",
+                                            "tendencia_pp",
+                                            "por_que"
+                                        ],
+                           "filas":  [
+                                         {
+                                             "prioridad":  1,
+                                             "articulo":  "Concepto sintetico 0056",
+                                             "familia":  "Administracion",
+                                             "desviacion":  75126642.74,
+                                             "desviacion_relativa":  12.0881,
+                                             "tendencia_pp":  -423.8,
+                                             "por_que":  "Destaca por monto (#4 de 120); gasta 13.1 veces su presupuesto; mejora 424 pp."
+                                         },
+                                         {
+                                             "prioridad":  2,
+                                             "articulo":  "Concepto sintetico 0072",
+                                             "familia":  "Tecnologia",
+                                             "desviacion":  77215302.51,
+                                             "desviacion_relativa":  11.4717,
+                                             "tendencia_pp":  -437.5,
+                                             "por_que":  "Destaca por monto (#2 de 120); gasta 12.5 veces su presupuesto; mejora 438 pp."
+                                         },
+                                         {
+                                             "prioridad":  3,
+                                             "articulo":  "Concepto sintetico 0029",
+                                             "familia":  "Equipamiento",
+                                             "desviacion":  78683378.19,
+                                             "desviacion_relativa":  14.7232,
+                                             "tendencia_pp":  -541,
+                                             "por_que":  "Destaca por monto (#1 de 120); gasta 15.7 veces su presupuesto; mejora 541 pp."
+                                         },
+                                         {
+                                             "prioridad":  4,
+                                             "articulo":  "Concepto sintetico 0034",
+                                             "familia":  "Logistica",
+                                             "desviacion":  75841663.27,
+                                             "desviacion_relativa":  13.7758,
+                                             "tendencia_pp":  -507.5,
+                                             "por_que":  "Destaca por monto (#3 de 120); gasta 14.8 veces su presupuesto; mejora 507 pp."
+                                         },
+                                         {
+                                             "prioridad":  5,
+                                             "articulo":  "Concepto sintetico 0093",
+                                             "familia":  "Mantenimiento",
+                                             "desviacion":  74563795.6,
+                                             "desviacion_relativa":  10.065,
+                                             "tendencia_pp":  -391.6,
+                                             "por_que":  "Destaca por monto (#5 de 120); gasta 11.1 veces su presupuesto; mejora 392 pp."
+                                         },
+                                         {
+                                             "prioridad":  6,
+                                             "articulo":  "Concepto sintetico 0116",
+                                             "familia":  "Administracion",
+                                             "desviacion":  70010327.27,
+                                             "desviacion_relativa":  8.5903,
+                                             "tendencia_pp":  -331.3,
+                                             "por_que":  "Destaca por monto (#8 de 120); gasta 9.6 veces su presupuesto; mejora 331 pp."
+                                         },
+                                         {
+                                             "prioridad":  7,
+                                             "articulo":  "Concepto sintetico 0079",
+                                             "familia":  "Equipamiento",
+                                             "desviacion":  72705770.86,
+                                             "desviacion_relativa":  10.4512,
+                                             "tendencia_pp":  -408.3,
+                                             "por_que":  "Destaca por monto (#7 de 120); gasta 11.5 veces su presupuesto; mejora 408 pp."
+                                         },
+                                         {
+                                             "prioridad":  7,
+                                             "articulo":  "Concepto sintetico 0030",
+                                             "familia":  "Otros",
+                                             "desviacion":  67834032.58,
+                                             "desviacion_relativa":  12.617,
+                                             "tendencia_pp":  -463.9,
+                                             "por_que":  "Destaca por porcentaje (#6 de 120); gasta 13.6 veces su presupuesto; mejora 464 pp."
+                                         },
+                                         {
+                                             "prioridad":  7,
+                                             "articulo":  "Concepto sintetico 0111",
+                                             "familia":  "Operacion",
+                                             "desviacion":  66849784.75,
+                                             "desviacion_relativa":  8.368,
+                                             "tendencia_pp":  -314.7,
+                                             "por_que":  "Destaca por monto (#14 de 120); gasta 9.4 veces su presupuesto; mejora 315 pp."
+                                         },
+                                         {
+                                             "prioridad":  10,
+                                             "articulo":  "Concepto sintetico 0046",
+                                             "familia":  "Administracion",
+                                             "desviacion":  74057993.64,
+                                             "desviacion_relativa":  12.5683,
+                                             "tendencia_pp":  -491.4,
+                                             "por_que":  "Destaca por monto (#6 de 120); gasta 13.6 veces su presupuesto; mejora 491 pp."
+                                         }
+                                     ]
+                       }
+                   ]
+}

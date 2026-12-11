@@ -11,6 +11,7 @@ DECLARE @corte DATE = (SELECT MAX(FechaDocumento) FROM gold.fact_gastos);
 DECLARE @ini DATE = CASE WHEN @corte < EOMONTH(@corte) THEN DATEFROMPARTS(YEAR(@corte), MONTH(@corte), 1)
                          ELSE DATEADD(DAY, 1, EOMONTH(@corte)) END;   -- primer dia del mes parcial (criterio 4.4)
 
+-- 2a. Gasto vigente por mes y region, con el gasto por dia
 WITH f AS (
     SELECT DATEFROMPARTS(YEAR(f.FechaDocumento), MONTH(f.FechaDocumento), 1) AS mes, s.Region AS region, f.FechaDocumento, f.BaseNeta
     FROM gold.fact_gastos AS f

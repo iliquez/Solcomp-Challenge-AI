@@ -12,6 +12,7 @@ DECLARE @corte DATE = (SELECT MAX(FechaDocumento) FROM gold.fact_gastos);
 DECLARE @ini DATE = CASE WHEN @corte < EOMONTH(@corte) THEN DATEFROMPARTS(YEAR(@corte), MONTH(@corte), 1)
                          ELSE DATEADD(DAY, 1, EOMONTH(@corte)) END;   -- primer dia del mes parcial (criterio 4.4)
 
+-- 4a. Las 10 partidas a revisar primero, con su razon
 WITH g AS (
     SELECT f.SucursalSk, f.ArticuloSk, DATEFROMPARTS(YEAR(f.FechaDocumento), MONTH(f.FechaDocumento), 1) AS mes, SUM(f.BaseNeta) AS gasto
     FROM gold.fact_gastos AS f JOIN gold.dim_estado_documento AS e ON e.EstadoDocumentoSk = f.EstadoDocumentoSk
