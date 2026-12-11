@@ -36,7 +36,7 @@ ORDER BY gasto DESC;
 
 -- 3c. Los 10 proveedores con mas gasto
 SELECT TOP 10 t.Nombre AS proveedor, t.Segmento AS segmento, SUM(f.BaseNeta) AS gasto,
-       CAST(SUM(f.BaseNeta) / (SELECT SUM(f2.BaseNeta) FROM gold.fact_gastos AS f2
+       CAST(CAST(SUM(f.BaseNeta) AS FLOAT) / (SELECT CAST(SUM(f2.BaseNeta) AS FLOAT) FROM gold.fact_gastos AS f2
                                  JOIN gold.dim_estado_documento AS e2 ON e2.EstadoDocumentoSk = f2.EstadoDocumentoSk
                                 WHERE e2.EstadoCodigo = 'Vigente') AS DECIMAL(10, 6)) AS participacion
 FROM gold.fact_gastos AS f

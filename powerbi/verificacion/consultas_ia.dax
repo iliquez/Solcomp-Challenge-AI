@@ -1,0 +1,100 @@
+// Tarea 7.4 - Calculo independiente, con las medidas del modelo semantico publicado, de lo que devuelven las 5 consultas
+// agregadas de la consulta con IA (fabric/sql/consultas/0N_*.sql). Cada bloque empieza con "-- ### Na" y corresponde al
+// resultado Na de la consulta N. La primera columna es la llave; las demas columnas se llaman igual que en el SQL.
+// scripts/verificar_consulta_ia.ps1 compara columna por columna las que existen en los dos lados.
+
+-- ### 1a
+EVALUATE SELECTCOLUMNS(
+    SUMMARIZECOLUMNS(Sucursal[Sucursal], "g", [Gasto neto vigente de meses completos], "p", [Presupuesto de meses completos], "d", [Desviación absoluta], "r", [Desviación relativa], "a", [Aporte a la desviación]),
+    "sucursal", Sucursal[Sucursal], "gasto", [g], "presupuesto", [p], "desviacion", [d], "desviacion_relativa", [r], "aporte", [a])
+
+-- ### 1b
+EVALUATE SELECTCOLUMNS(
+    SUMMARIZECOLUMNS('Artículo'[Familia], "g", [Gasto neto vigente de meses completos], "p", [Presupuesto de meses completos], "d", [Desviación absoluta], "r", [Desviación relativa], "a", [Aporte a la desviación]),
+    "familia", 'Artículo'[Familia], "gasto", [g], "presupuesto", [p], "desviacion", [d], "desviacion_relativa", [r], "aporte", [a])
+
+-- ### 1c
+EVALUATE SELECTCOLUMNS(
+    TOPN(10, SUMMARIZECOLUMNS('Artículo'[Artículo], "g", [Gasto neto vigente de meses completos], "p", [Presupuesto de meses completos], "d", [Desviación absoluta], "r", [Desviación relativa], "a", [Aporte a la desviación]), [d], DESC),
+    "articulo", 'Artículo'[Artículo], "gasto", [g], "presupuesto", [p], "desviacion", [d], "desviacion_relativa", [r], "aporte", [a])
+
+-- ### 2a
+EVALUATE SELECTCOLUMNS(
+    SUMMARIZECOLUMNS(Fecha[Año-Mes],
+        "m", CALCULATE([Gasto neto vigente], Sucursal[Región] = "Metropolitana"),
+        "oc", CALCULATE([Gasto neto vigente], Sucursal[Región] = "Occidente"),
+        "or", CALCULATE([Gasto neto vigente], Sucursal[Región] = "Oriente"),
+        "s", CALCULATE([Gasto neto vigente], Sucursal[Región] = "Sur"),
+        "t", [Gasto neto vigente],
+        "d", [Gasto diario promedio]),
+    "anio_mes", Fecha[Año-Mes], "metropolitana", [m], "occidente", [oc], "oriente", [or], "sur", [s], "total", [t], "gasto_por_dia", [d])
+
+-- ### 3a
+EVALUATE
+VAR _t = ADDCOLUMNS(FILTER(VALUES(Proveedor[TerceroSk]), [Gasto neto vigente] > 0), "@g", [Gasto neto vigente])
+VAR _total = SUMX(_t, [@g])
+VAR _acum = ADDCOLUMNS(_t, "@n", RANKX(_t, [@g], , DESC), "@acum", VAR _gi = [@g] RETURN SUMX(FILTER(_t, [@g] >= _gi), [@g]))
+RETURN ROW(
+    "fila", "fila",
+    "proveedores", [Proveedores con gasto],
+    "gasto_total", [Gasto neto vigente],
+    "participacion_top_10", [Participación de los 10 mayores proveedores],
+    "participacion_top_100", [Participación de los 100 mayores proveedores],
+    "participacion_20_por_ciento", CALCULATE([Gasto acumulado de proveedores], 'Pareto de proveedores'[Porcentaje de proveedores] = 20),
+    "proveedores_para_80_por_ciento", MINX(FILTER(_acum, [@acum] >= 0.8 * _total), [@n]),
+    "gasto_maximo", MAXX(_t, [@g]),
+    "gasto_minimo", MINX(_t, [@g]))
+
+-- ### 3b
+EVALUATE SELECTCOLUMNS(
+    SUMMARIZECOLUMNS(Proveedor[Segmento], "n", [Proveedores con gasto], "g", [Gasto neto vigente], "p", [Participación del gasto]),
+    "segmento", Proveedor[Segmento], "proveedores", [n], "gasto", [g], "participacion", [p])
+
+-- ### 3c
+EVALUATE SELECTCOLUMNS(
+    TOPN(10, SUMMARIZECOLUMNS(Proveedor[Proveedor], Proveedor[Segmento], "g", [Gasto neto vigente], "p", [Participación del gasto]), [g], DESC),
+    "proveedor", Proveedor[Proveedor], "segmento", Proveedor[Segmento], "gasto", [g], "participacion", [p])
+
+-- ### 4a
+// Sin la familia en el agrupamiento: la prioridad se calcula entre las partidas de la seleccion, y si se agrupa tambien por
+// familia, ALLSELECTED limita la comparacion a los articulos de esa familia (asi la muestra la tabla del tablero, solo por articulo).
+EVALUATE SELECTCOLUMNS(
+    TOPN(10, SUMMARIZECOLUMNS('Artículo'[Artículo],
+        "pr", [Prioridad de revisión], "d", [Desviación absoluta], "r", [Desviación relativa], "t", [Tendencia reciente de la desviación], "q", [Por qué revisarla]), [pr], ASC, [d], DESC),
+    "articulo", 'Artículo'[Artículo], "prioridad", [pr], "desviacion", [d], "desviacion_relativa", [r], "tendencia_pp", [t], "por_que", [q])
+
+-- ### 5a
+EVALUATE
+VAR _mp = [Mes parcial]
+VAR _ini = CALCULATETABLE(
+    ROW(
+        "lote", "01_inicial",
+        "lineas", COUNTROWS(Gastos),
+        "documentos", DISTINCTCOUNT(Gastos[DocumentoId]),
+        "documentos_anulados", [Documentos anulados],
+        "tasa_anulacion", DIVIDE([Documentos anulados], DISTINCTCOUNT(Gastos[DocumentoId])),
+        "gasto_vigente", [Gasto neto vigente],
+        "gasto_anulado", [Gasto neto anulado],
+        "gasto_por_dia_2026", [Gasto diario de meses completos],
+        "documentos_por_dia_2026", [Documentos vigentes por día de meses completos],
+        "ticket_promedio_2026", [Ticket promedio de meses completos],
+        "veces_el_presupuesto_2026", CALCULATE([Ejecución del presupuesto], Fecha[Año] = 2026)),
+    Fecha[Año-Mes] <> _mp)
+VAR _inc = ROW(
+        "lote", "02_incremental",
+        "lineas", [Líneas cargadas del mes parcial],
+        "documentos", [Documentos cargados del mes parcial],
+        "documentos_anulados", CALCULATE([Documentos anulados], Fecha[Año-Mes] = _mp),
+        "tasa_anulacion", [Tasa de anulación del mes parcial],
+        "gasto_vigente", [Gasto vigente del mes parcial],
+        "gasto_anulado", CALCULATE([Gasto neto anulado], Fecha[Año-Mes] = _mp),
+        "gasto_por_dia_2026", [Gasto diario del mes parcial],
+        "documentos_por_dia_2026", [Documentos vigentes por día del mes parcial],
+        "ticket_promedio_2026", [Ticket promedio del mes parcial],
+        "veces_el_presupuesto_2026", DIVIDE([Gasto vigente del mes parcial], [Presupuesto prorrateado del mes parcial]))
+RETURN UNION(_ini, _inc)
+
+-- ### 5b
+EVALUATE SELECTCOLUMNS(
+    SUMMARIZECOLUMNS(Sucursal[Sucursal], "a", [Participación del gasto en meses completos], "b", [Participación del gasto del mes parcial]),
+    "sucursal", Sucursal[Sucursal], "participacion_inicial_2026", [a], "participacion_incremental", [b], "cambio_puntos", ([b] - [a]) * 100)
