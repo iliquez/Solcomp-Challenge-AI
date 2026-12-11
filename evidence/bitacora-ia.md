@@ -104,6 +104,14 @@ Filas de Antonio (6.3); las de Ismael (6.1 y 6.2) y Mirna (6.4) se agregan con s
 |---|---|---|---|---|---|
 | 6.3 Observaciones en el tablero | Antonio | CC | "Vamos con la 6.3, cómo hacemos para que la app exponga la BD"; crear el acceso directo; publicar el modelo; "agrega la tabla de observaciones pero en una nueva página, con iconos de navegación" | La base de la app ya se replica a OneLake: acceso directo `observaciones` en `lh_gastos`, tabla y 5 medidas en el modelo, página "Observaciones" con su icono de navegación, verificada con la observación real de Ismael | `resultados_pruebas/6.3-observaciones-en-el-tablero.md` |
 
+## Fase 8 — Agente y pruebas controladas
+
+Filas de Antonio (8.4); las de Gerson (8.1 a 8.3) están en su evidencia y se agregan con sus prompts.
+
+| Tarea | Quién | Herramienta | Prompt / instrucción (resumen) | Resultado | Evidencia |
+|---|---|---|---|---|---|
+| 8.4 Pruebas controladas de error | Antonio | CC | "Sí, haz pull primero luego empieza con la 8.4" | Los 4 archivos de `03_pruebas_controladas` inyectados uno por uno con `nb_carga_prueba`; cada uno en cuarentena con su regla, gold sin cambios (5,000,000 líneas), controles 3.5 sin fallas y 4 alertas R6 del agente | `resultados_pruebas/8.4-pruebas-controladas.md` y `8.4-archivos/` |
+
 ## Aprendizajes
 
 - Con el contexto común pegado al inicio de cada prompt, cada tarea lee del repo la salida de la anterior y el equipo no depende de copiar y pegar entre chats.

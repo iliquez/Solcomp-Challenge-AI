@@ -41,7 +41,7 @@ Las grabaciones viven en esa carpeta. Falta anotar abajo la fecha y el nombre ex
 | Tablero: rediseño, ajustes y validación (portada, panel de navegación, filtros plegables, tooltip, subKPIs de año anterior, diseño Solcomp) | `powerbi/Control de Gastos.Report`, 13 medidas nuevas en `Medidas.tmdl`, `scripts/publicar_modelo.ps1`, `evidence/resultados_pruebas/5.7-redisenio-del-tablero.md`, `evidence/capturas/5.7-*.jpg` | 5 | Completa (modelo y reporte publicados; revisado en el servicio) |
 | Tablero: respuestas a las 5 preguntas de negocio (selector sucursal/familia, mapa de calor, evolución por región, Pareto de proveedores, prioridad de partidas, página "Qué cambió con el incremental") | `powerbi/Control de Gastos.Report` (5 páginas), 79 medidas y 2 tablas calculadas en el modelo, `fabric/sql/metricas/05_verificacion_mapa_calor.sql`, `evidence/resultados_pruebas/5.8-respuestas-a-las-5-preguntas.md`, `evidence/capturas/5.8-*.jpg` | 5 | Completa (modelo y reporte publicados; cifras verificadas contra consultas independientes) |
 | Observaciones en el tablero (6.3): acceso directo `observaciones` en `lh_gastos`, tabla y 5 medidas en el modelo, página "Observaciones" con icono de navegación | `powerbi/Control de Gastos.Report` (página `c7a2d9e4f1b83506a2d7`), `powerbi/Control de Gastos.SemanticModel/definition/tables/Observaciones.tmdl`, `evidence/resultados_pruebas/6.3-observaciones-en-el-tablero.md`, `evidence/capturas/6.3-observaciones.jpg` | 6 | Completa (modelo y reporte publicados; verificada con la observación real de la app) |
-| Pruebas controladas, observaciones, consulta IA y agente | — | 4–8 | Sin iniciar |
+| Pruebas controladas de error (8.4, prueba 4): duplicado, referencia inexistente, cantidad faltante e importe inconsistente, uno por vez | `nb_carga_prueba` (`notebooks/carga_prueba.py`), `evidence/resultados_pruebas/8.4-pruebas-controladas.md` y `8.4-archivos/` | 8 | Completa (4 casos en cuarentena con su regla; gold sin cambios; controles 3.5 sin fallas) |
 
 ## 3. Cierre por fase
 
@@ -83,5 +83,6 @@ Las grabaciones viven en esa carpeta. Falta anotar abajo la fecha y el nombre ex
 | Publicación del reporte con la página del incremental (5.8) | 119 partes, `Succeeded` | `scripts/publicar_reporte.ps1` (2026-12-10) |
 | Observaciones del tablero (6.3): consulta por partida de 122 artículos con Año = 2026 | 0.8 s | `executeQueries` sobre el modelo publicado (2026-12-10) |
 | Publicación del reporte con la página de observaciones (6.3) | 152 partes, `Succeeded` | `scripts/publicar_reporte.ps1` (2026-12-10) |
+| Pruebas controladas 8.4: ejecución `CargaPrueba` por archivo | 22.5 s (duplicado), 16.5 s (referencia inexistente) y 23.6 s (cantidad faltante); de 57 a 72 s cada notebook | `silver.etl_ejecucion` y la API de trabajos de Fabric (2026-12-11) |
 
 Entorno de las mediciones de carga: capacidad de prueba de Fabric (FTL64), Starter Pool y Fabric Runtime 2.0. Los tiempos de procesamiento salen de `silver.etl_ejecucion` (columna `DuracionSegundos`); el total del notebook incluye el arranque de la sesión de Spark, el cálculo del SHA-256 de los archivos y las verificaciones finales de conteo.
