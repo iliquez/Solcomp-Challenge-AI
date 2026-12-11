@@ -1,0 +1,266 @@
+{
+    "estado_general":  "OK con observaciones",
+    "alertas_por_nivel":  {
+                              "critica":  0,
+                              "advertencia":  0,
+                              "informacion":  1
+                          },
+    "alertas":  [
+                    {
+                        "regla":  "R7",
+                        "nivel":  "Informacion",
+                        "objeto":  "CargaGastos de 02_incremental/detalle_documentos.csv",
+                        "detalle":  "Proceso 100,000 filas en 42.9 s (2,330 filas/s); la mediana de CargaGastos es 38,699 filas/s.",
+                        "accion_sugerida":  "Revisar el tamano de los archivos de la tabla destino (OPTIMIZE) o el plan del MERGE si la lentitud se repite."
+                    }
+                ],
+    "cargas":  [
+                   {
+                       "archivo":  "01_inicial/familias.csv",
+                       "tipo":  "Inicial",
+                       "estado":  "Exitoso",
+                       "inicio_utc":  "2026-12-01 21:52:33",
+                       "duracion_s":  10,
+                       "filas_leidas":  10,
+                       "filas_cargadas":  10,
+                       "filas_rechazadas":  0,
+                       "lote_id":  "3c8bf818-ed2c-4df9-8d64-d8ba5b26a4dc"
+                   },
+                   {
+                       "archivo":  "01_inicial/sucursales.csv",
+                       "tipo":  "Inicial",
+                       "estado":  "Exitoso",
+                       "inicio_utc":  "2026-12-01 21:52:50",
+                       "duracion_s":  11,
+                       "filas_leidas":  12,
+                       "filas_cargadas":  12,
+                       "filas_rechazadas":  0,
+                       "lote_id":  "45654d9f-4553-4392-a1d6-c2fb5b54a16f"
+                   },
+                   {
+                       "archivo":  "01_inicial/operadores.csv",
+                       "tipo":  "Inicial",
+                       "estado":  "Exitoso",
+                       "inicio_utc":  "2026-12-01 21:53:06",
+                       "duracion_s":  9,
+                       "filas_leidas":  120,
+                       "filas_cargadas":  120,
+                       "filas_rechazadas":  0,
+                       "lote_id":  "64f43299-7d59-42f8-a67c-4587722f254a"
+                   },
+                   {
+                       "archivo":  "01_inicial/terceros.csv",
+                       "tipo":  "Inicial",
+                       "estado":  "Exitoso",
+                       "inicio_utc":  "2026-12-01 21:53:20",
+                       "duracion_s":  8,
+                       "filas_leidas":  2000,
+                       "filas_cargadas":  2000,
+                       "filas_rechazadas":  0,
+                       "lote_id":  "39184f54-d04f-495c-b857-cca5c4898cf0"
+                   },
+                   {
+                       "archivo":  "01_inicial/articulos.csv",
+                       "tipo":  "Inicial",
+                       "estado":  "Exitoso",
+                       "inicio_utc":  "2026-12-01 21:53:33",
+                       "duracion_s":  9,
+                       "filas_leidas":  120,
+                       "filas_cargadas":  120,
+                       "filas_rechazadas":  0,
+                       "lote_id":  "c35863dd-b51a-4229-acff-b4ce1611b3ca"
+                   },
+                   {
+                       "archivo":  "01_inicial/documentos.csv",
+                       "tipo":  "Inicial",
+                       "estado":  "Exitoso",
+                       "inicio_utc":  "2026-12-03 21:24:48",
+                       "duracion_s":  139,
+                       "filas_leidas":  1225000,
+                       "filas_cargadas":  1225000,
+                       "filas_rechazadas":  0,
+                       "lote_id":  "f836ffcd-addc-41a9-99f5-4555bfad5c3f"
+                   },
+                   {
+                       "archivo":  "01_inicial/detalle_documentos.csv",
+                       "tipo":  "Inicial",
+                       "estado":  "Exitoso",
+                       "inicio_utc":  "2026-12-03 21:24:54",
+                       "duracion_s":  128,
+                       "filas_leidas":  4900000,
+                       "filas_cargadas":  4900000,
+                       "filas_rechazadas":  0,
+                       "lote_id":  "b194553d-d545-42ab-9670-478e6472a1b4"
+                   },
+                   {
+                       "archivo":  "01_inicial/presupuestos.csv",
+                       "tipo":  "Inicial",
+                       "estado":  "Exitoso",
+                       "inicio_utc":  "2026-12-03 21:24:56",
+                       "duracion_s":  157,
+                       "filas_leidas":  50400,
+                       "filas_cargadas":  50400,
+                       "filas_rechazadas":  0,
+                       "lote_id":  "121d9c90-c277-4b9e-9f97-42e30f789294"
+                   },
+                   {
+                       "archivo":  "02_incremental/documentos.csv",
+                       "tipo":  "Incremental",
+                       "estado":  "Exitoso",
+                       "inicio_utc":  "2026-12-07 21:17:04",
+                       "duracion_s":  84,
+                       "filas_leidas":  25000,
+                       "filas_cargadas":  25000,
+                       "filas_rechazadas":  0,
+                       "lote_id":  "54c7f196-021c-4457-aea9-d39e8e8f0a14"
+                   },
+                   {
+                       "archivo":  "02_incremental/detalle_documentos.csv",
+                       "tipo":  "Incremental",
+                       "estado":  "Exitoso",
+                       "inicio_utc":  "2026-12-07 21:17:10",
+                       "duracion_s":  74,
+                       "filas_leidas":  100000,
+                       "filas_cargadas":  100000,
+                       "filas_rechazadas":  0,
+                       "lote_id":  "cc3b5e4a-ca22-486a-84b4-95c9873a7c87"
+                   }
+               ],
+    "ejecuciones":  [
+                        {
+                            "proceso":  "CargaCatalogos",
+                            "archivo":  "01_inicial/familias.csv",
+                            "estado":  "Exitoso",
+                            "inicio_utc":  "2026-12-01 21:52:33",
+                            "duracion_s":  9.722,
+                            "filas":  10,
+                            "error":  null
+                        },
+                        {
+                            "proceso":  "CargaCatalogos",
+                            "archivo":  "01_inicial/sucursales.csv",
+                            "estado":  "Exitoso",
+                            "inicio_utc":  "2026-12-01 21:52:50",
+                            "duracion_s":  10.938,
+                            "filas":  12,
+                            "error":  null
+                        },
+                        {
+                            "proceso":  "CargaCatalogos",
+                            "archivo":  "01_inicial/operadores.csv",
+                            "estado":  "Exitoso",
+                            "inicio_utc":  "2026-12-01 21:53:06",
+                            "duracion_s":  9.204,
+                            "filas":  120,
+                            "error":  null
+                        },
+                        {
+                            "proceso":  "CargaCatalogos",
+                            "archivo":  "01_inicial/terceros.csv",
+                            "estado":  "Exitoso",
+                            "inicio_utc":  "2026-12-01 21:53:20",
+                            "duracion_s":  8.666,
+                            "filas":  2000,
+                            "error":  null
+                        },
+                        {
+                            "proceso":  "CargaCatalogos",
+                            "archivo":  "01_inicial/articulos.csv",
+                            "estado":  "Exitoso",
+                            "inicio_utc":  "2026-12-01 21:53:33",
+                            "duracion_s":  9.051,
+                            "filas":  120,
+                            "error":  null
+                        },
+                        {
+                            "proceso":  "CargaBronce",
+                            "archivo":  "01_inicial/documentos.csv",
+                            "estado":  "Exitoso",
+                            "inicio_utc":  "2026-12-03 21:24:58",
+                            "duracion_s":  13.937,
+                            "filas":  1225000,
+                            "error":  null
+                        },
+                        {
+                            "proceso":  "CargaBronce",
+                            "archivo":  "01_inicial/detalle_documentos.csv",
+                            "estado":  "Exitoso",
+                            "inicio_utc":  "2026-12-03 21:25:18",
+                            "duracion_s":  14.018,
+                            "filas":  4900000,
+                            "error":  null
+                        },
+                        {
+                            "proceso":  "CargaBronce",
+                            "archivo":  "01_inicial/presupuestos.csv",
+                            "estado":  "Exitoso",
+                            "inicio_utc":  "2026-12-03 21:25:36",
+                            "duracion_s":  12.222,
+                            "filas":  50400,
+                            "error":  null
+                        },
+                        {
+                            "proceso":  "CargaGastos",
+                            "archivo":  "01_inicial/detalle_documentos.csv",
+                            "estado":  "Exitoso",
+                            "inicio_utc":  "2026-12-03 21:25:52",
+                            "duracion_s":  65.274,
+                            "filas":  4900000,
+                            "error":  null
+                        },
+                        {
+                            "proceso":  "CargaPresupuesto",
+                            "archivo":  "01_inicial/presupuestos.csv",
+                            "estado":  "Exitoso",
+                            "inicio_utc":  "2026-12-03 21:27:14",
+                            "duracion_s":  14.528,
+                            "filas":  50400,
+                            "error":  null
+                        },
+                        {
+                            "proceso":  "CargaBronce",
+                            "archivo":  "02_incremental/documentos.csv",
+                            "estado":  "Exitoso",
+                            "inicio_utc":  "2026-12-07 21:17:12",
+                            "duracion_s":  7.543,
+                            "filas":  25000,
+                            "error":  null
+                        },
+                        {
+                            "proceso":  "CargaBronce",
+                            "archivo":  "02_incremental/detalle_documentos.csv",
+                            "estado":  "Exitoso",
+                            "inicio_utc":  "2026-12-07 21:17:26",
+                            "duracion_s":  6.651,
+                            "filas":  100000,
+                            "error":  null
+                        },
+                        {
+                            "proceso":  "CargaGastos",
+                            "archivo":  "02_incremental/detalle_documentos.csv",
+                            "estado":  "Exitoso",
+                            "inicio_utc":  "2026-12-07 21:17:37",
+                            "duracion_s":  42.916,
+                            "filas":  100000,
+                            "error":  null
+                        }
+                    ],
+    "rechazos":  [
+
+                 ],
+    "integridad":  {
+                       "filas_fact_gastos":  5000000,
+                       "lineas_distintas":  5000000,
+                       "huella_lineaid":  12500002500000,
+                       "filas_esperadas_por_lotes":  5000000,
+                       "filas_fact_presupuesto":  50400,
+                       "filas_presupuesto_esperadas":  50400,
+                       "lineas_totales_manifiesto":  5000000
+                   },
+    "revision":  {
+                     "ventana":  "todos los lotes",
+                     "lotes_revisados":  10,
+                     "leido_utc":  "2026-12-11 20:50:54",
+                     "fuente":  "endpoint SQL de lh_gastos (silver.etl_lote, silver.etl_ejecucion, silver.dq_rechazos, gold)"
+                 }
+}

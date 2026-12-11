@@ -44,7 +44,7 @@ Por defecto revisa los lotes de los últimos 7 días. Con el parámetro `-Todos`
 | R4 | Filas que no cuadran | Advertencia | En un lote exitoso, `FilasLeidas` ≠ `FilasCargadas` + `FilasRechazadas` |
 | R5 | Distinto del manifiesto | Advertencia | Un lote de `01_inicial` o `02_incremental` leyó un número de filas distinto al de `MANIFIESTO.json` |
 | R6 | Registros en cuarentena | Advertencia | El lote tiene filas en `dq_rechazos`. En un lote de tipo `Prueba` es lo esperado, y la alerta lo dice: es la "prueba fallida" que el reto pide detectar |
-| R7 | Carga lenta | Información | Una ejecución procesó menos de un tercio de las filas por segundo de la mediana de su mismo proceso, por ejemplo el `MERGE` incremental frente a la carga inicial |
+| R7 | Carga lenta | Información | Una ejecución de 30 s o más procesó menos de un tercio de las filas por segundo de la mediana de su mismo proceso, por ejemplo el `MERGE` incremental frente a la carga inicial. El mínimo de 30 s evita marcar las cargas a bronce de archivos chicos, que son casi todo arranque |
 
 El estado general es **ALERTA** si hay alguna regla crítica o de advertencia. Si solo hay información, es **OK con observaciones**, y si no hay hallazgos, **OK**.
 

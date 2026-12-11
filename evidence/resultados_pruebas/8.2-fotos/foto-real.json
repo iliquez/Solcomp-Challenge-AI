@@ -1,0 +1,279 @@
+{
+    "lotes":  [
+                  {
+                      "LoteId":  "3c8bf818-ed2c-4df9-8d64-d8ba5b26a4dc",
+                      "Archivo":  "01_inicial/familias.csv",
+                      "TipoLote":  "Inicial",
+                      "FilasLeidas":  10,
+                      "FilasCargadas":  10,
+                      "FilasRechazadas":  0,
+                      "WatermarkFechaActualizacion":  null,
+                      "Estado":  "Exitoso",
+                      "FechaInicio":  "2026-12-01 21:52:33",
+                      "FechaFin":  "2026-12-01 21:52:43"
+                  },
+                  {
+                      "LoteId":  "45654d9f-4553-4392-a1d6-c2fb5b54a16f",
+                      "Archivo":  "01_inicial/sucursales.csv",
+                      "TipoLote":  "Inicial",
+                      "FilasLeidas":  12,
+                      "FilasCargadas":  12,
+                      "FilasRechazadas":  0,
+                      "WatermarkFechaActualizacion":  null,
+                      "Estado":  "Exitoso",
+                      "FechaInicio":  "2026-12-01 21:52:50",
+                      "FechaFin":  "2026-12-01 21:53:01"
+                  },
+                  {
+                      "LoteId":  "64f43299-7d59-42f8-a67c-4587722f254a",
+                      "Archivo":  "01_inicial/operadores.csv",
+                      "TipoLote":  "Inicial",
+                      "FilasLeidas":  120,
+                      "FilasCargadas":  120,
+                      "FilasRechazadas":  0,
+                      "WatermarkFechaActualizacion":  null,
+                      "Estado":  "Exitoso",
+                      "FechaInicio":  "2026-12-01 21:53:06",
+                      "FechaFin":  "2026-12-01 21:53:15"
+                  },
+                  {
+                      "LoteId":  "39184f54-d04f-495c-b857-cca5c4898cf0",
+                      "Archivo":  "01_inicial/terceros.csv",
+                      "TipoLote":  "Inicial",
+                      "FilasLeidas":  2000,
+                      "FilasCargadas":  2000,
+                      "FilasRechazadas":  0,
+                      "WatermarkFechaActualizacion":  null,
+                      "Estado":  "Exitoso",
+                      "FechaInicio":  "2026-12-01 21:53:20",
+                      "FechaFin":  "2026-12-01 21:53:28"
+                  },
+                  {
+                      "LoteId":  "c35863dd-b51a-4229-acff-b4ce1611b3ca",
+                      "Archivo":  "01_inicial/articulos.csv",
+                      "TipoLote":  "Inicial",
+                      "FilasLeidas":  120,
+                      "FilasCargadas":  120,
+                      "FilasRechazadas":  0,
+                      "WatermarkFechaActualizacion":  null,
+                      "Estado":  "Exitoso",
+                      "FechaInicio":  "2026-12-01 21:53:33",
+                      "FechaFin":  "2026-12-01 21:53:42"
+                  },
+                  {
+                      "LoteId":  "f836ffcd-addc-41a9-99f5-4555bfad5c3f",
+                      "Archivo":  "01_inicial/documentos.csv",
+                      "TipoLote":  "Inicial",
+                      "FilasLeidas":  1225000,
+                      "FilasCargadas":  1225000,
+                      "FilasRechazadas":  0,
+                      "WatermarkFechaActualizacion":  "2026-10-31 23:59:59",
+                      "Estado":  "Exitoso",
+                      "FechaInicio":  "2026-12-03 21:24:48",
+                      "FechaFin":  "2026-12-03 21:27:07"
+                  },
+                  {
+                      "LoteId":  "b194553d-d545-42ab-9670-478e6472a1b4",
+                      "Archivo":  "01_inicial/detalle_documentos.csv",
+                      "TipoLote":  "Inicial",
+                      "FilasLeidas":  4900000,
+                      "FilasCargadas":  4900000,
+                      "FilasRechazadas":  0,
+                      "WatermarkFechaActualizacion":  "2026-10-31 23:59:59",
+                      "Estado":  "Exitoso",
+                      "FechaInicio":  "2026-12-03 21:24:54",
+                      "FechaFin":  "2026-12-03 21:27:02"
+                  },
+                  {
+                      "LoteId":  "121d9c90-c277-4b9e-9f97-42e30f789294",
+                      "Archivo":  "01_inicial/presupuestos.csv",
+                      "TipoLote":  "Inicial",
+                      "FilasLeidas":  50400,
+                      "FilasCargadas":  50400,
+                      "FilasRechazadas":  0,
+                      "WatermarkFechaActualizacion":  null,
+                      "Estado":  "Exitoso",
+                      "FechaInicio":  "2026-12-03 21:24:56",
+                      "FechaFin":  "2026-12-03 21:27:33"
+                  },
+                  {
+                      "LoteId":  "54c7f196-021c-4457-aea9-d39e8e8f0a14",
+                      "Archivo":  "02_incremental/documentos.csv",
+                      "TipoLote":  "Incremental",
+                      "FilasLeidas":  25000,
+                      "FilasCargadas":  25000,
+                      "FilasRechazadas":  0,
+                      "WatermarkFechaActualizacion":  "2026-11-05 23:59:59",
+                      "Estado":  "Exitoso",
+                      "FechaInicio":  "2026-12-07 21:17:04",
+                      "FechaFin":  "2026-12-07 21:18:28"
+                  },
+                  {
+                      "LoteId":  "cc3b5e4a-ca22-486a-84b4-95c9873a7c87",
+                      "Archivo":  "02_incremental/detalle_documentos.csv",
+                      "TipoLote":  "Incremental",
+                      "FilasLeidas":  100000,
+                      "FilasCargadas":  100000,
+                      "FilasRechazadas":  0,
+                      "WatermarkFechaActualizacion":  "2026-11-05 23:59:59",
+                      "Estado":  "Exitoso",
+                      "FechaInicio":  "2026-12-07 21:17:10",
+                      "FechaFin":  "2026-12-07 21:18:24"
+                  }
+              ],
+    "ejecuciones":  [
+                        {
+                            "EjecucionId":  "a71e86da-8b2a-40de-94ef-a211350f183e",
+                            "LoteId":  "3c8bf818-ed2c-4df9-8d64-d8ba5b26a4dc",
+                            "Proceso":  "CargaCatalogos",
+                            "Estado":  "Exitoso",
+                            "FechaInicio":  "2026-12-01 21:52:33",
+                            "FechaFin":  "2026-12-01 21:52:43",
+                            "DuracionSegundos":  9.722,
+                            "FilasProcesadas":  10,
+                            "MensajeError":  null
+                        },
+                        {
+                            "EjecucionId":  "e2e55b20-fd2c-4c17-9e31-9553e6b996f4",
+                            "LoteId":  "45654d9f-4553-4392-a1d6-c2fb5b54a16f",
+                            "Proceso":  "CargaCatalogos",
+                            "Estado":  "Exitoso",
+                            "FechaInicio":  "2026-12-01 21:52:50",
+                            "FechaFin":  "2026-12-01 21:53:01",
+                            "DuracionSegundos":  10.938,
+                            "FilasProcesadas":  12,
+                            "MensajeError":  null
+                        },
+                        {
+                            "EjecucionId":  "a0ba7751-6a98-4e69-ae4b-c1d49bebdf06",
+                            "LoteId":  "64f43299-7d59-42f8-a67c-4587722f254a",
+                            "Proceso":  "CargaCatalogos",
+                            "Estado":  "Exitoso",
+                            "FechaInicio":  "2026-12-01 21:53:06",
+                            "FechaFin":  "2026-12-01 21:53:15",
+                            "DuracionSegundos":  9.204,
+                            "FilasProcesadas":  120,
+                            "MensajeError":  null
+                        },
+                        {
+                            "EjecucionId":  "55196000-3c1c-47a2-9c81-f75f75f0b247",
+                            "LoteId":  "39184f54-d04f-495c-b857-cca5c4898cf0",
+                            "Proceso":  "CargaCatalogos",
+                            "Estado":  "Exitoso",
+                            "FechaInicio":  "2026-12-01 21:53:20",
+                            "FechaFin":  "2026-12-01 21:53:28",
+                            "DuracionSegundos":  8.666,
+                            "FilasProcesadas":  2000,
+                            "MensajeError":  null
+                        },
+                        {
+                            "EjecucionId":  "4cf81a96-b690-4bcc-b320-66d70e520480",
+                            "LoteId":  "c35863dd-b51a-4229-acff-b4ce1611b3ca",
+                            "Proceso":  "CargaCatalogos",
+                            "Estado":  "Exitoso",
+                            "FechaInicio":  "2026-12-01 21:53:33",
+                            "FechaFin":  "2026-12-01 21:53:42",
+                            "DuracionSegundos":  9.051,
+                            "FilasProcesadas":  120,
+                            "MensajeError":  null
+                        },
+                        {
+                            "EjecucionId":  "a4e54fdf-2670-465d-b828-35c03b90da52",
+                            "LoteId":  "f836ffcd-addc-41a9-99f5-4555bfad5c3f",
+                            "Proceso":  "CargaBronce",
+                            "Estado":  "Exitoso",
+                            "FechaInicio":  "2026-12-03 21:24:58",
+                            "FechaFin":  "2026-12-03 21:25:12",
+                            "DuracionSegundos":  13.937,
+                            "FilasProcesadas":  1225000,
+                            "MensajeError":  null
+                        },
+                        {
+                            "EjecucionId":  "760f0a2c-62ee-4a23-9dd7-832d2a14fb73",
+                            "LoteId":  "b194553d-d545-42ab-9670-478e6472a1b4",
+                            "Proceso":  "CargaBronce",
+                            "Estado":  "Exitoso",
+                            "FechaInicio":  "2026-12-03 21:25:18",
+                            "FechaFin":  "2026-12-03 21:25:32",
+                            "DuracionSegundos":  14.018,
+                            "FilasProcesadas":  4900000,
+                            "MensajeError":  null
+                        },
+                        {
+                            "EjecucionId":  "7076cc46-8dcb-4156-bb23-01f03b9172f7",
+                            "LoteId":  "121d9c90-c277-4b9e-9f97-42e30f789294",
+                            "Proceso":  "CargaBronce",
+                            "Estado":  "Exitoso",
+                            "FechaInicio":  "2026-12-03 21:25:36",
+                            "FechaFin":  "2026-12-03 21:25:49",
+                            "DuracionSegundos":  12.222,
+                            "FilasProcesadas":  50400,
+                            "MensajeError":  null
+                        },
+                        {
+                            "EjecucionId":  "764caac4-5dc6-4bf1-9b50-cf5996f6bd90",
+                            "LoteId":  "b194553d-d545-42ab-9670-478e6472a1b4",
+                            "Proceso":  "CargaGastos",
+                            "Estado":  "Exitoso",
+                            "FechaInicio":  "2026-12-03 21:25:52",
+                            "FechaFin":  "2026-12-03 21:26:58",
+                            "DuracionSegundos":  65.274,
+                            "FilasProcesadas":  4900000,
+                            "MensajeError":  null
+                        },
+                        {
+                            "EjecucionId":  "3d0f3f96-628d-4656-b3e3-b8dbb173b131",
+                            "LoteId":  "121d9c90-c277-4b9e-9f97-42e30f789294",
+                            "Proceso":  "CargaPresupuesto",
+                            "Estado":  "Exitoso",
+                            "FechaInicio":  "2026-12-03 21:27:14",
+                            "FechaFin":  "2026-12-03 21:27:29",
+                            "DuracionSegundos":  14.528,
+                            "FilasProcesadas":  50400,
+                            "MensajeError":  null
+                        },
+                        {
+                            "EjecucionId":  "fda34d9c-210e-4012-a484-1facb55441b9",
+                            "LoteId":  "54c7f196-021c-4457-aea9-d39e8e8f0a14",
+                            "Proceso":  "CargaBronce",
+                            "Estado":  "Exitoso",
+                            "FechaInicio":  "2026-12-07 21:17:12",
+                            "FechaFin":  "2026-12-07 21:17:20",
+                            "DuracionSegundos":  7.543,
+                            "FilasProcesadas":  25000,
+                            "MensajeError":  null
+                        },
+                        {
+                            "EjecucionId":  "f62da89f-f7be-46e2-a750-14828f612b37",
+                            "LoteId":  "cc3b5e4a-ca22-486a-84b4-95c9873a7c87",
+                            "Proceso":  "CargaBronce",
+                            "Estado":  "Exitoso",
+                            "FechaInicio":  "2026-12-07 21:17:26",
+                            "FechaFin":  "2026-12-07 21:17:33",
+                            "DuracionSegundos":  6.651,
+                            "FilasProcesadas":  100000,
+                            "MensajeError":  null
+                        },
+                        {
+                            "EjecucionId":  "21d8e9cf-5025-496c-ad8e-efb9f9585932",
+                            "LoteId":  "cc3b5e4a-ca22-486a-84b4-95c9873a7c87",
+                            "Proceso":  "CargaGastos",
+                            "Estado":  "Exitoso",
+                            "FechaInicio":  "2026-12-07 21:17:37",
+                            "FechaFin":  "2026-12-07 21:18:20",
+                            "DuracionSegundos":  42.916,
+                            "FilasProcesadas":  100000,
+                            "MensajeError":  null
+                        }
+                    ],
+    "rechazos":  [
+
+                 ],
+    "gold":  {
+                 "FilasGastos":  5000000,
+                 "LineasDistintas":  5000000,
+                 "HuellaLineaId":  12500002500000,
+                 "FilasPresupuesto":  50400,
+                 "LeidoUtc":  "2026-12-11 20:49:23"
+             }
+}
