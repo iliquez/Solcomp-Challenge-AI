@@ -1,0 +1,6 @@
+.nv-tabs { display: flex; gap: 0.25rem; }
+.nv-tab { flex: 1 1 0; min-width: 0; min-height: 44px; padding: 0 0.5rem; border: 0; border-bottom: 3px solid transparent; background: transparent; color: var(--sc-text-muted); font: inherit; font-size: 0.9375rem; font-weight: 600; cursor: pointer; white-space: nowrap; }
+@media (min-width: 640px) { .nv-tab { flex: 0 0 auto; padding: 0 1.25rem; } }
+.nv-tab[aria-selected='true'] { color: var(--sc-accent-ink); border-bottom-color: var(--sc-accent); }
+.nv-tab:focus-visible { outline: 2px solid var(--sc-focus); outline-offset: -2px; border-radius: 8px; }
+@media (hover: hover) { .nv-tab:hover { color: var(--sc-text); } }

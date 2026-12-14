@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { listarDesviaciones, listarFiltros, type ClaveDesviacion, type OpcionesFiltros, type PaginaDesviaciones } from '@/lib/datos';
 import { porcentaje, quetzales } from '@/lib/formato';
+import { Connector } from '@/components/solcomp/Connector';
 import '../pantallas.css';
 
 const TAMANO = 25;
@@ -53,6 +54,7 @@ export function Desviaciones({ onAbrir }: { onAbrir: (c: ClaveDesviacion) => voi
   return (
     <section aria-labelledby="t-desv" className="pt">
       <div>
+        <Connector className="pt-firma" />
         <h1 id="t-desv">Desviaciones</h1>
         <p className="pt-apoyo">Gasto vigente contra presupuesto, de mayor a menor diferencia absoluta. Una desviación hacia arriba es gasto por encima de lo presupuestado.</p>
       </div>
@@ -116,6 +118,27 @@ export function Desviaciones({ onAbrir }: { onAbrir: (c: ClaveDesviacion) => voi
             </tbody>
           </table>
         </div>
+      )}
+      {!cargando && !error && datos && datos.filas.length > 0 && (
+        <ul className="pt-tarjetas" aria-label="Desviaciones de gasto contra presupuesto">
+          {datos.filas.map((d) => (
+            <li key={`${d.periodo}|${d.sucursalId}|${d.articuloId}`}>
+              <button type="button" className="pt-tarjeta" onClick={() => onAbrir(d)}>
+                <span className="pt-art">{d.articuloDescripcion}</span>
+                <span className="pt-cod">{d.articuloCodigo}</span>
+                <span className="pt-t-desv"><ChipDesviacion valor={d.desviacion} pct={d.desviacionPct} /></span>
+                <span className={`pt-barra ${d.desviacion < 0 ? 'pt-barra-bajo' : ''}`} aria-hidden="true"><span style={{ width: `${(Math.abs(d.desviacion) / maximo) * 100}%` }} /></span>
+                <span className="pt-t-ctx">{d.periodo}{d.mesParcial && <span className="pt-chip pt-chip-parcial" title={MOTIVO_PARCIAL}>Mes parcial<span className="pt-sr">. {MOTIVO_PARCIAL}</span></span>}</span>
+                <span className="pt-sub">{d.sucursalNombre}, {d.region}</span>
+                <span className="pt-t-cifras">
+                  <span><span className="pt-sub">Gasto vigente</span><span className="pt-t-v">{quetzales(d.gastoVigente)}</span></span>
+                  <span><span className="pt-sub">Presupuesto</span><span className="pt-t-v">{quetzales(d.presupuesto)}</span></span>
+                  <span><span className="pt-sub">Observaciones</span><span className="pt-t-v">{d.observaciones}</span></span>
+                </span>
+              </button>
+            </li>
+          ))}
+        </ul>
       )}
       <div className="pt-pie">
         <span>{datos?.total != null ? `${datos.total.toLocaleString('es-GT')} desviaciones` : ''}</span>

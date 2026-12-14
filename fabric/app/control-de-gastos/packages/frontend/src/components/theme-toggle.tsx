@@ -28,7 +28,7 @@ export function ThemeToggle() {
             aria-pressed={activo}
             title={etiqueta}
             onClick={() => setPreference(valor)}
-            className={`inline-flex size-9 items-center justify-center rounded-full ${
+            className={`inline-flex size-11 items-center justify-center rounded-full ${
               activo
                 ? 'bg-[var(--sc-accent)] text-[var(--sc-on-accent)]'
                 : 'text-[var(--sc-text-muted)] [@media(hover:hover)_and_(pointer:fine)]:hover:bg-[var(--sc-surface-2)] [@media(hover:hover)_and_(pointer:fine)]:hover:text-[var(--sc-text)]'

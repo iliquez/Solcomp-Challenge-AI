@@ -1,12 +1,13 @@
 /* Pantallas Desviaciones y Detalle. Solo tokens --sc-*; sin colores fijos. */
 .pt { display: grid; gap: 1.5rem; font-variant-numeric: tabular-nums; }
 .pt h1 { font-weight: 800; letter-spacing: -0.02em; font-size: clamp(1.75rem, 3vw, 2.5rem); line-height: 1.1; color: var(--sc-text); margin: 0; }
+.pt-firma { margin-bottom: 1rem; }
 .pt-apoyo { font-weight: 300; color: var(--sc-text-muted); margin: 0.5rem 0 0; max-width: 60ch; }
 .pt-card { background: var(--sc-surface); border: 1px solid var(--sc-border); border-radius: 18px; box-shadow: var(--sc-shadow); }
 
 /* Controles presionables */
 .pt-btn { min-height: 44px; min-width: 44px; padding: 0 1.25rem; border-radius: 9999px; border: 1.5px solid var(--sc-border-strong); background: transparent; color: var(--sc-text);
-  font: 600 0.9rem/1 inherit; font-family: inherit; cursor: pointer;
+  font-family: inherit; font-size: 0.9375rem; font-weight: 600; line-height: 1; cursor: pointer;
   transition: transform var(--sc-dur-press) var(--sc-ease-out), background-color var(--sc-dur-press) var(--sc-ease-out), color var(--sc-dur-press) var(--sc-ease-out), border-color var(--sc-dur-press) var(--sc-ease-out); }
 .pt-btn:active:not(:disabled) { transform: scale(0.97); }
 .pt-btn:disabled { opacity: 0.5; cursor: not-allowed; }
@@ -20,12 +21,13 @@
 /* Filtros */
 .pt-filtros { display: flex; flex-wrap: wrap; align-items: end; gap: 1rem 1.25rem; padding: 1.25rem; margin: 0; }
 .pt-etq { display: grid; gap: 0.375rem; font-size: 0.8125rem; font-weight: 600; color: var(--sc-text-muted); flex: 1 1 12rem; }
-.pt-campo { min-height: 44px; border: 1.5px solid var(--sc-border-strong); border-radius: 12px; background: var(--sc-bg); color: var(--sc-text); padding: 0 0.875rem; font: 400 0.9375rem inherit; font-family: inherit; width: 100%;
+.pt-campo { min-height: 44px; border: 1.5px solid var(--sc-border-strong); border-radius: 12px; background: var(--sc-bg); color: var(--sc-text); padding: 0 0.875rem; font-family: inherit; font-size: 1rem; width: 100%;
   transition: border-color var(--sc-dur-press) var(--sc-ease-out), background-color var(--sc-dur-press) var(--sc-ease-out); }
 .pt-campo:focus-visible { border-color: var(--sc-accent-ink); }
 
 /* Tabla */
-.pt-tabla-caja { overflow-x: auto; }
+.pt-tabla-caja { overflow-x: auto; display: none; }
+@media (min-width: 768px) { .pt-tabla-caja { display: block; } }
 .pt-tabla { width: 100%; border-collapse: collapse; font-size: 0.9375rem; }
 .pt-tabla th { position: sticky; top: 0; background: var(--sc-surface-2); color: var(--sc-text-muted); font-size: 0.75rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; text-align: left; padding: 0.75rem 1rem; border-bottom: 1px solid var(--sc-border-strong); white-space: nowrap; }
 .pt-tabla td { padding: 1rem; border-bottom: 1px solid var(--sc-border); vertical-align: middle; color: var(--sc-text); }
@@ -96,3 +98,44 @@
   .pt-btn:active:not(:disabled) { transform: none; }
   @keyframes pt-entra-suave { from { opacity: 0; } }
 }
+
+/* Movil: tarjetas en lugar de tabla (< 768 px), reutilizan los mismos datos y el mismo handler */
+.pt-tarjetas { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.75rem; }
+.pt-tarjeta { display: grid; gap: 0.25rem; justify-items: start; width: 100%; min-height: 44px; box-sizing: border-box; padding: 1rem; text-align: left; cursor: pointer;
+  font-family: inherit; font-size: 0.9375rem; line-height: 1.4; color: var(--sc-text); background: var(--sc-surface); border: 1px solid var(--sc-border); border-radius: 18px; box-shadow: var(--sc-shadow); }
+.pt-tarjeta .pt-art { font-size: 1.0625rem; overflow-wrap: anywhere; }
+.pt-t-desv { margin-top: 0.5rem; max-width: 100%; }
+.pt-tarjeta .pt-barra { margin: 0.25rem 0 0.5rem; width: 100%; min-width: 0; }
+.pt-t-ctx { margin-top: 0.25rem; font-weight: 600; }
+.pt-t-cifras { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; width: 100%; margin-top: 0.5rem; padding-top: 0.75rem; border-top: 1px solid var(--sc-border); }
+.pt-t-cifras > span { display: grid; gap: 0.125rem; align-content: start; }
+.pt-t-v { font-weight: 600; overflow-wrap: anywhere; }
+.pt-tarjeta:focus-visible { outline: 2px solid var(--sc-focus); outline-offset: 2px; }
+@media (hover: hover) and (pointer: fine) { .pt-tarjeta:hover { background: var(--sc-accent-soft); } }
+@media (min-width: 768px) { .pt-tarjetas { display: none; } }
+@media (max-width: 479px) { .pt-t-cifras { grid-template-columns: 1fr 1fr; } .pt-t-cifras > span:first-child { grid-column: 1 / -1; } }
+
+@media (max-width: 767px) {
+  .pt { gap: 1.25rem; }
+  .pt-filtros { flex-direction: column; align-items: stretch; flex-wrap: nowrap; gap: 0.75rem; padding: 1rem; }
+  .pt-etq { flex: none; }
+  .pt-esq-fila { grid-template-columns: 1fr 1fr; }
+  .pt-esq-fila .pt-esq:nth-child(n+3) { display: none; }
+  .pt-pie { flex-direction: column; align-items: stretch; text-align: center; }
+  .pt-pag { display: grid; grid-template-columns: 1fr auto 1fr; gap: 0.5rem; }
+  .pt-pag .pt-btn { min-height: 48px; width: 100%; }
+  .pt-aviso .pt-btn { width: 100%; }
+  /* Detalle */
+  .pt-volver { position: sticky; top: 0; z-index: 5; padding-block: 0.5rem; margin-block: -0.5rem; background: var(--sc-bg); }
+  .pt-volver .pt-btn { min-height: 48px; }
+  .pt h1 { overflow-wrap: anywhere; hyphens: auto; }
+  .pt-cifras { grid-template-columns: 1fr; gap: 0.75rem; }
+  .pt-cifra { padding: 1rem 1.25rem; }
+  .pt-cifra-destaca { order: -1; }
+  .pt-cifra dd { white-space: normal; overflow-wrap: anywhere; }
+  .pt-form { padding: 1rem; }
+  .pt-form textarea { min-height: 9rem; scroll-margin-bottom: 8rem; }
+  .pt-form .pt-btn-primario { justify-self: stretch; min-height: 48px; }
+  .pt-linea p { overflow-wrap: anywhere; }
+}
+@media (min-width: 768px) { .pt-volver { position: static; } }

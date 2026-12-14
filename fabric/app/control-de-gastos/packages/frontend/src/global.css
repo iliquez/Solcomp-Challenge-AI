@@ -156,6 +156,44 @@ body,
   height: 100%;
 }
 
+/* Movil: sin scroll horizontal, sin zoom por texto chico en inputs, safe-area y teclado virtual */
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-block: 5rem 8rem;
+}
+body {
+  overflow-x: clip;
+}
+.sc-header {
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left);
+}
+.sc-main {
+  padding-left: max(1rem, env(safe-area-inset-left));
+  padding-right: max(1rem, env(safe-area-inset-right));
+  padding-bottom: max(1.5rem, env(safe-area-inset-bottom));
+}
+@media (min-width: 640px) {
+  .sc-main {
+    padding-left: max(2.5rem, env(safe-area-inset-left));
+    padding-right: max(2.5rem, env(safe-area-inset-right));
+    padding-bottom: max(3.5rem, env(safe-area-inset-bottom));
+  }
+}
+button,
+a,
+select,
+input,
+textarea,
+[role='button'] {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+input,
+select,
+textarea {
+  font-size: max(16px, 1em);
+}
+
 /* Identidad Solcomp: al final para que sus @theme sobrescriban los del template. */
 @import './styles/solcomp-tokens.css';
 

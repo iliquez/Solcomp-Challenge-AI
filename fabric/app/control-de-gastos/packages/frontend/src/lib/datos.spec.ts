@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { crearClienteFalso } from './datos.fixtures';
-import { crearObservacion, listarDesviaciones, listarFiltros, listarObservaciones, obtenerDesviacion, rangoMeses } from './datos';
+import { calcularMotivos, UMBRALES, serieHistorica, matrizCalor, listarPrioridades, crearObservacion, listarDesviaciones, listarFiltros, listarObservaciones, obtenerDesviacion, rangoMeses } from './datos';
 import { porcentaje, quetzales, validarTexto } from './formato';
 
 let falso = crearClienteFalso();
@@ -82,5 +82,64 @@ describe('validación y formato', () => {
     expect(porcentaje(1)).toBe('+100.00 %');
     expect(porcentaje(-0.255)).toBe('-25.50 %');
     expect(porcentaje(null)).toBe('-');
+  });
+});
+
+describe('serie, prioridades y calor (demo)', () => {
+  beforeEach(async () => {
+    const { generarModeloDemo } = await import('./datos.fixtures');
+    const m = generarModeloDemo();
+    falso = crearClienteFalso(undefined, m.desviaciones, [], { VwCalorSucursalMes: m.calor, VwPrioridades: m.prioridades });
+  });
+  it('serieHistorica: 35 meses ascendentes con noviembre parcial', async () => {
+    const s = await serieHistorica(3, 10);
+    expect(s).toHaveLength(35);
+    expect(s[0].periodo).toBe('2024-01');
+    expect(s.at(-1)).toMatchObject({ periodo: '2026-11', mesParcial: true });
+    expect(s.map((x) => x.periodo)).toEqual([...s.map((x) => x.periodo)].sort());
+  });
+  it('matrizCalor: 420 celdas ordenadas, un % nulo, cuadra con la serie', async () => {
+    const c = await matrizCalor();
+    expect(c).toHaveLength(420);
+    expect(c[0].periodo).toBe('2024-01');
+    expect(c.slice(0, 12).map((x) => x.sucursalId)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]);
+    expect(c.every((x) => x.desviacionPct !== null)).toBe(true); // la suma de 20 artículos siempre tiene presupuesto
+    const suma = (await Promise.all(Array.from({ length: 20 }, (_, i) => serieHistorica(1, 10 + i * 10)))).reduce((s, x) => s + x[0].gasto, 0);
+    expect(c[0].gastoVigente).toBeCloseTo(suma, 1);
+  });
+  it('listarPrioridades: descendente por puntaje, con motivos coherentes', async () => {
+    const p = await listarPrioridades();
+    expect(p.length).toBeGreaterThan(80);
+    expect(p.length).toBeLessThanOrEqual(2000);
+    expect(p.map((x) => x.puntaje)).toEqual([...p.map((x) => x.puntaje)].sort((a, b) => b - a));
+    expect(p.every((x) => x.desviacion > 0 && x.periodo === '2026-10')).toBe(true);
+    expect(p.filter((x) => x.motivos.some((m) => m.codigo === 'monto')).length).toBeGreaterThanOrEqual(10);
+    expect(new Set(p.flatMap((x) => x.motivos.map((m) => m.codigo))).size).toBeGreaterThanOrEqual(3);
+  });
+});
+
+describe('calcularMotivos', () => {
+  const base = { periodo: '2026-10', sucursalId: 1, sucursalNombre: 'a', region: 'r', articuloId: 1, articuloCodigo: 'A', articuloDescripcion: 'd', familiaNombre: 'f',
+    gastoVigente: 0, presupuesto: 0, desviacion: 100, mesesConsecutivosSobre: 1, desviacionAcum12m: 0, proveedorTopNombre: null as string | null, proveedorTopParticipacion: null as number | null, desviacionPct: 0.1 as number | null, puntaje: 0 };
+  const codigos = (o: Partial<typeof base>, top?: number) => calcularMotivos({ ...base, ...o }, top).map((m) => m.codigo);
+  it('sin motivos bajo los umbrales', () => expect(codigos({})).toEqual([]));
+  it('límites inclusivos', () => {
+    expect(codigos({ desviacion: UMBRALES.montoQ })).toEqual(['monto']);
+    expect(codigos({ desviacion: UMBRALES.montoQ - 0.01 })).toEqual([]);
+    expect(codigos({ desviacionPct: 0.25 })).toEqual(['porcentaje']);
+    expect(codigos({ desviacionPct: 0.2499 })).toEqual([]);
+    expect(codigos({ mesesConsecutivosSobre: 3 })).toEqual(['recurrencia']);
+    expect(codigos({ mesesConsecutivosSobre: 2 })).toEqual([]);
+    expect(codigos({ proveedorTopParticipacion: 0.5 })).toEqual(['proveedor']);
+    expect(codigos({ proveedorTopParticipacion: 0.49 })).toEqual([]);
+  });
+  it('top 10 y % nulo', () => {
+    expect(codigos({ desviacion: 300 }, 300)).toEqual(['monto']);
+    expect(codigos({ desviacion: 299 }, 300)).toEqual([]);
+    expect(codigos({ desviacionPct: null })).toEqual([]);
+  });
+  it('textos con cifras formateadas', () => {
+    const t = calcularMotivos({ ...base, desviacion: 6000, desviacionPct: 0.3, mesesConsecutivosSobre: 4, proveedorTopParticipacion: 0.62 }).map((m) => m.texto);
+    expect(t).toEqual(['Mayor desviación en quetzales (Q 6,000.00)', 'Se pasó 25 % o más del presupuesto (+30.00 %)', '4 meses seguidos por encima del presupuesto', 'Un proveedor concentra 62 % del gasto']);
   });
 });

@@ -1,6 +1,9 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { crearObservacion, listarObservaciones, obtenerDesviacion, type ClaveDesviacion, type DesviacionConConteo, type Observacion } from '@/lib/datos';
+import { crearObservacion, listarObservaciones, obtenerDesviacion, type ClaveDesviacion, type DesviacionConConteo, type Observacion, type PuntoSerie, serieHistorica } from '@/lib/datos';
+import { SerieHistorica } from './SerieHistorica';
+import '../serie.css';
 import { ChipDesviacion } from '@/features/desviaciones/Desviaciones';
+import { Connector } from '@/components/solcomp/Connector';
 import '../pantallas.css';
 import { fechaHora, fechaRelativa, MAX_TEXTO, quetzales, validarTexto } from '@/lib/formato';
 
@@ -27,6 +30,16 @@ export function Detalle({ clave, onVolver }: { clave: ClaveDesviacion; onVolver:
       .catch(() => { if (vigente) setFalloCarga(true); });
     return () => { vigente = false; };
   }, [clave, intento]);
+
+  const [serie, setSerie] = useState<PuntoSerie[] | null | 'error'>(null);
+  const [intentoSerie, setIntentoSerie] = useState(0);
+  const sid = desv?.sucursalId, aid = desv?.articuloId;
+  useEffect(() => {
+    if (sid === undefined || aid === undefined) return;
+    let vigente = true;
+    serieHistorica(sid, aid).then((r) => { if (vigente) setSerie(r); }).catch(() => { if (vigente) setSerie('error'); });
+    return () => { vigente = false; };
+  }, [sid, aid, intentoSerie]);
 
   async function guardar(e: React.FormEvent) {
     e.preventDefault();
@@ -59,9 +72,10 @@ export function Detalle({ clave, onVolver }: { clave: ClaveDesviacion; onVolver:
 
   return (
     <section aria-labelledby="t-det" className="pt">
+      <div className="pt-volver"><button type="button" className="pt-btn" onClick={onVolver}>Volver</button></div>
       <div>
-        <button type="button" className="pt-btn" onClick={onVolver}>Volver</button>
-        <p className="pt-meta" style={{ marginTop: '1.5rem' }}>
+        <Connector className="pt-firma" />
+        <p className="pt-meta">
           <strong>{desv.periodo}</strong>
           {desv.mesParcial && <span className="pt-chip pt-chip-parcial" style={{ marginLeft: 0 }}>Mes parcial</span>}
           <span>{desv.sucursalNombre}, {desv.region}</span><span>{desv.familiaNombre}</span>
@@ -74,6 +88,15 @@ export function Detalle({ clave, onVolver }: { clave: ClaveDesviacion; onVolver:
         <div className="pt-card pt-cifra pt-cifra-destaca" style={{ '--i': 2 } as React.CSSProperties}>
           <dt>Desviación</dt><dd>{quetzales(desv.desviacion)}</dd><ChipDesviacion valor={desv.desviacion} pct={desv.desviacionPct} /></div>
       </dl>
+
+      <div>
+        <h2>Historia de 35 meses</h2>
+        {serie === null ? <div className="sh-esq" role="status" aria-label="Cargando la historia" />
+          : serie === 'error' ? <div role="alert" className="pt-card pt-aviso"><p>No pudimos cargar la historia de este artículo.</p>
+              <button type="button" className="pt-btn" onClick={() => { setSerie(null); setIntentoSerie(intentoSerie + 1); }}>Reintentar</button></div>
+          : serie.length === 0 ? <p className="pt-apoyo" style={{ marginTop: 0 }}>Todavía no hay historia de gasto ni presupuesto para esta combinación de sucursal y artículo.</p>
+          : <SerieHistorica serie={serie} periodo={desv.periodo} nombre={`${desv.articuloDescripcion} en ${desv.sucursalNombre}`} />}
+      </div>
 
       <div>
         <h2>Historial de observaciones</h2>

@@ -2,6 +2,7 @@
 // Contratos: gold.vw_desviaciones (conector `gastos`, solo lectura) y entidad Observacion (client.data, propia de la app).
 import { validarNuevaObservacion, type NuevaObservacion, type Observacion } from '@rayfin-app/shared';
 import { getRayfinClient as getClienteReal } from './rayfin-client';
+import { porcentaje, quetzales } from './formato';
 
 export type { NuevaObservacion, Observacion };
 
@@ -153,4 +154,97 @@ export function rangoMeses(desde: string, hasta: string): string[] {
     if (--m === 0) { m = 12; y--; }
   }
   return out;
+}
+
+// ---- Serie histórica, prioridades y mapa de calor ----
+
+/** Nombres de entidad del conector `gastos`: único lugar a ajustar si A2 los llama distinto. */
+const ENTIDADES = { desviaciones: 'VwDesviaciones', calor: 'VwCalorSucursalMes', prioridades: 'VwPrioridades' } as const;
+const TOPE_FILAS = 2000;
+const PAGINA = 500;
+
+type Fila = Record<string, unknown>;
+interface ConsultaPaginable { after(c: string): ConsultaPaginable; executePaginated(): Promise<{ items: Fila[]; hasNextPage: boolean; endCursor?: string | null }> }
+interface Fuente { select(cols: readonly string[]): { where(f: object): { orderBy(o: object): { first(n: number): ConsultaPaginable } }; orderBy(o: object): { first(n: number): ConsultaPaginable } } }
+
+/** Concatena páginas por cursor hasta agotar o llegar a TOPE_FILAS. */
+async function leerTodo(armar: () => ConsultaPaginable): Promise<Fila[]> {
+  const filas: Fila[] = [];
+  let cursor: string | undefined;
+  while (filas.length < TOPE_FILAS) {
+    const base = armar();
+    const r = await (cursor ? base.after(cursor) : base).executePaginated();
+    filas.push(...r.items);
+    if (!r.hasNextPage || !r.endCursor) break;
+    cursor = r.endCursor;
+  }
+  return filas.slice(0, TOPE_FILAS);
+}
+const fuente = async (nombre: string): Promise<Fuente> => ((await getRayfinClient()).connectors.gastos as unknown as Record<string, Fuente>)[nombre];
+
+export type PuntoSerie = { periodo: string; gasto: number; presupuesto: number; desviacion: number; mesParcial: boolean };
+
+/** Todos los meses de una sucursal + artículo, del más antiguo al más reciente (35 filas). */
+export async function serieHistorica(sucursalId: number, articuloId: number): Promise<PuntoSerie[]> {
+  const v = await fuente(ENTIDADES.desviaciones);
+  const filas = await leerTodo(() => v.select(COLS).where({ sucursalId: { eq: sucursalId }, articuloId: { eq: articuloId } }).orderBy({ periodo: 'asc' }).first(PAGINA));
+  return filas.map(aDesviacion).map((d) => ({ periodo: d.periodo, gasto: d.gastoVigente, presupuesto: d.presupuesto, desviacion: d.desviacion, mesParcial: d.mesParcial }));
+}
+
+export type Motivo = { codigo: 'monto' | 'porcentaje' | 'recurrencia' | 'proveedor'; texto: string };
+export type Prioridad = {
+  periodo: string; sucursalId: number; sucursalNombre: string; region: string;
+  articuloId: number; articuloCodigo: string; articuloDescripcion: string; familiaNombre: string;
+  gastoVigente: number; presupuesto: number; desviacion: number; desviacionPct: number | null;
+  mesesConsecutivosSobre: number; desviacionAcum12m: number;
+  proveedorTopNombre: string | null; proveedorTopParticipacion: number | null; puntaje: number; motivos: Motivo[];
+};
+
+export const UMBRALES = { porcentaje: 0.25, meses: 3, proveedor: 0.5, montoQ: 5000, montoTop: 10 } as const;
+
+/**
+ * Motivos por los que una partida se revisa primero. `minTop` es la desviación de la décima mayor del conjunto
+ * (listarPrioridades la calcula); sin él solo cuenta el umbral en quetzales.
+ */
+export function calcularMotivos(p: Omit<Prioridad, 'motivos'>, minTop = Infinity): Motivo[] {
+  const m: Motivo[] = [];
+  if (p.desviacion >= UMBRALES.montoQ || p.desviacion >= minTop) m.push({ codigo: 'monto', texto: `Mayor desviación en quetzales (${quetzales(p.desviacion)})` });
+  if (p.desviacionPct !== null && p.desviacionPct >= UMBRALES.porcentaje) m.push({ codigo: 'porcentaje', texto: `Se pasó ${UMBRALES.porcentaje * 100} % o más del presupuesto (${porcentaje(p.desviacionPct)})` });
+  if (p.mesesConsecutivosSobre >= UMBRALES.meses) m.push({ codigo: 'recurrencia', texto: `${p.mesesConsecutivosSobre} meses seguidos por encima del presupuesto` });
+  if (p.proveedorTopParticipacion !== null && p.proveedorTopParticipacion >= UMBRALES.proveedor) m.push({ codigo: 'proveedor', texto: `Un proveedor concentra ${Math.round(p.proveedorTopParticipacion * 100)} % del gasto` });
+  return m;
+}
+
+const nulable = (x: unknown) => (x === null || x === undefined ? null : Number(x));
+
+/** Partidas sobre presupuesto del último mes completo, de mayor a menor puntaje. */
+export async function listarPrioridades(): Promise<Prioridad[]> {
+  const v = await fuente(ENTIDADES.prioridades);
+  const cols = ['periodo', 'sucursalId', 'sucursalNombre', 'region', 'articuloId', 'articuloCodigo', 'articuloDescripcion', 'familiaNombre', 'gastoVigente', 'presupuesto', 'desviacion', 'desviacionPct',
+    'mesesConsecutivosSobre', 'desviacionAcum12m', 'proveedorTopNombre', 'proveedorTopParticipacion', 'puntaje'];
+  const filas = await leerTodo(() => v.select(cols).orderBy({ puntaje: 'desc', sucursalId: 'asc', articuloId: 'asc' }).first(PAGINA));
+  const base = filas.map((r) => ({
+    periodo: String(r.periodo), sucursalId: Number(r.sucursalId), sucursalNombre: String(r.sucursalNombre), region: String(r.region),
+    articuloId: Number(r.articuloId), articuloCodigo: String(r.articuloCodigo), articuloDescripcion: String(r.articuloDescripcion), familiaNombre: String(r.familiaNombre ?? ''),
+    gastoVigente: Number(r.gastoVigente), presupuesto: Number(r.presupuesto), desviacion: Number(r.desviacion), desviacionPct: nulable(r.desviacionPct),
+    mesesConsecutivosSobre: Number(r.mesesConsecutivosSobre), desviacionAcum12m: Number(r.desviacionAcum12m),
+    proveedorTopNombre: r.proveedorTopNombre == null ? null : String(r.proveedorTopNombre), proveedorTopParticipacion: nulable(r.proveedorTopParticipacion), puntaje: Number(r.puntaje),
+  }));
+  const orden = base.map((p) => p.desviacion).sort((a, b) => b - a);
+  const minTop = orden.length ? orden[Math.min(UMBRALES.montoTop, orden.length) - 1] : Infinity;
+  return base.map((p) => ({ ...p, motivos: calcularMotivos(p, minTop) })).sort((a, b) => b.puntaje - a.puntaje);
+}
+
+export type CeldaCalor = { periodo: string; sucursalId: number; sucursalNombre: string; region: string; gastoVigente: number; presupuesto: number; desviacion: number; desviacionPct: number | null; mesParcial: boolean };
+
+/** Sucursal x mes (12 x 35 = 420), por periodo y sucursal. */
+export async function matrizCalor(): Promise<CeldaCalor[]> {
+  const v = await fuente(ENTIDADES.calor);
+  const cols = ['periodo', 'sucursalId', 'sucursalNombre', 'region', 'gastoVigente', 'presupuesto', 'desviacion', 'desviacionPct', 'mesParcial'];
+  const filas = await leerTodo(() => v.select(cols).orderBy({ periodo: 'asc', sucursalId: 'asc' }).first(PAGINA));
+  return filas.map((r) => ({
+    periodo: String(r.periodo), sucursalId: Number(r.sucursalId), sucursalNombre: String(r.sucursalNombre), region: String(r.region),
+    gastoVigente: Number(r.gastoVigente), presupuesto: Number(r.presupuesto), desviacion: Number(r.desviacion), desviacionPct: nulable(r.desviacionPct),
+    mesParcial: r.mesParcial === true || r.mesParcial === 'true' || r.mesParcial === 1,
+  }));
 }
