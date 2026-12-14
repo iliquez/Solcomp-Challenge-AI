@@ -4486,3 +4486,328 @@ Mi recomendación es hacer la 8.4 ahora, porque no depende de nadie y deja evide
 ## Antonio
 
 actualiza mis prompts de lo realizado de hoy el archivo de prompts-tono.md
+
+## Claude
+
+Actualicé [evidence/prompt-tono.md](evidence/prompt-tono.md) con todo lo de hoy, desde el último pedido de exportación hasta tu mensaje de ahora. Sigue sin commit ni push, solo está guardado en el disco.
+
+**Qué agregué**
+- **Mensajes:** 91 tuyos y 91 de Claude, con el mismo formato de antes: el encabezado `## Antonio` seguido de tu texto, y `## Claude` seguido de todo lo que escribí entre dos mensajes tuyos.
+- **Alcance del día:** la revisión de las dos páginas contra las cinco preguntas, el selector, el mapa de calor, las conclusiones dinámicas, el Pareto, la tabla de prioridad, la página del incremental, los subindicadores de proveedores, la cascada por familia, y tus consultas sobre pendientes.
+- **Tamaño:** el archivo pasó de unos 170 KB a 284 KB, con 213 mensajes tuyos y 211 míos en total.
+
+**Qué dejé fuera**, igual que antes: las llamadas a herramientas y sus resultados, mi razonamiento interno, los recordatorios del sistema, las capturas de pantalla y el resumen automático que se generó al compactar la sesión.
+
+**Comprobaciones:** busqué contraseñas, tokens y claves en lo agregado y no hay ninguno (la única coincidencia es la frase de una respuesta anterior que dice que no los hay). El archivo tampoco tiene caracteres dañados por la codificación.
+
+El archivo termina en tu mensaje de este pedido, igual que el anterior terminaba en su propia petición de exportar.
+
+¿Lo subo con commit y push?
+
+## Antonio
+
+Sí, sube el archivo con commit y push
+
+## Claude
+
+Subí el historial actualizado a `main` con el commit `17c4c0d`. El `pull --rebase` no trajo cambios del resto del equipo, el push salió bien y `main` quedó igual que `origin/main`.
+
+El commit contiene solo `evidence/prompt-tono.md`, con tus prompts y mis respuestas de hoy hasta tu último pedido. El árbol quedó limpio, salvo los dos CSV grandes de `01_inicial` que siguen sin versionar a propósito.
+
+Sigue pendiente tu tarea 8.4, las pruebas controladas de error, que no depende de nadie.
+
+¿Empiezo con la 8.4?
+
+## Antonio
+
+pull
+
+## Claude
+
+Hice el `pull` y bajó trabajo nuevo de Ismael y de Gerson. Quedas al día con `origin/main`, sin conflictos.
+
+**Lo que llegó**
+- **Ismael (6.1 y 6.2):**
+  - Un plan de la Fabric App "Control de Gastos", donde se registran y consultan las observaciones sobre desviaciones.
+  - Una vista `gold.vw_desviaciones` para que la app lea las desviaciones.
+  - El proyecto de la app en `fabric/app/control-de-gastos`, con tema Solcomp claro y oscuro.
+  - Un documento de hallazgos de despliegue.
+- **Gerson:** la verificación de la página de proveedores se amplió a sus 15 medidas, incluidos el Pareto y los textos.
+
+**Qué significa para ti**
+La 6.3, mostrar la observación en el tablero, ya no está bloqueada del todo, pero no se puede hacer aún. El propio documento de Ismael avisa de que Power BI quizá no pueda leer las observaciones si la base de datos de la app no se expone, y eso solo se sabe después del primer despliegue de la app. El plan además dice "no se implementó nada" en la parte de despliegue, y el despliegue real todavía no se ejecutó.
+
+La 8.4, las pruebas controladas de error, sigue sin depender de nadie, así que es lo que puedo hacer ya.
+
+¿Empiezo con la 8.4?
+
+## Antonio
+
+vamos con la 6.3 como hacemos para que la app exponga la bd
+
+## Claude
+
+No hay que lograr que la app exponga la base de datos, porque ya está expuesta. Lo comprobé en tu workspace con consultas de solo lectura.
+
+**Qué encontré**
+- **La app ya está desplegada** en "Control de Gastos": hay un elemento `control-de-gastos` de tipo AppBackend, su base de datos SQL, una API GraphQL y un punto de conexión SQL espejo.
+- **Las observaciones viven en `dbo.Observacions`**, dentro de esa base de datos SQL, con las columnas `id`, `periodo`, `sucursalId`, `articuloId`, `texto`, `autor`, `autorNombre` y `creadaEn`. Ahora tiene 0 filas.
+- **La base ya se replica a OneLake como tabla Delta:** existe `Tables/dbo/Observacions`. Es justo la duda que el documento de Ismael dejaba abierta. Resuelta: Power BI sí puede leerla, y no hace falta ninguna prueba nueva.
+
+**Cómo hacemos la 6.3**
+1. **Acceso directo en `lh_gastos`:** crear en el Lakehouse un acceso directo `observaciones` que apunte a esa tabla de OneLake. Así el modelo Direct Lake la ve como una tabla más del Lakehouse, sin mezclar fuentes.
+2. **Modelo:** agregar la tabla al modelo y medidas que, para cada partida (periodo, sucursal y artículo), cuenten las observaciones y muestren la más reciente con su autor y fecha.
+3. **Tablero:** una columna "Observación" en la tabla de partidas a revisar, y una tarjeta con las últimas observaciones registradas.
+4. **Prueba:** registrar una observación de prueba desde la app, verla en el tablero y borrarla después.
+
+Dos advertencias: el espejo puede tardar unos minutos en reflejar una observación nueva, y la 6.3 solo se podrá probar de punta a punta cuando la app tenga al menos una observación guardada. Crear el acceso directo modifica el Lakehouse, y se puede borrar sin tocar datos.
+
+¿Creo el acceso directo en `lh_gastos` hacia las observaciones?
+
+## Antonio
+
+Sí, crearlo
+
+## Claude
+
+Creé el acceso directo y dejé armado en el modelo y en el tablero lo necesario para mostrar las observaciones. Falta publicar.
+
+**Acceso directo (ya hecho en Fabric)**
+- `observaciones` en `lh_gastos` apunta a la tabla de la app. Aparece en el punto de conexión SQL como `dbo.observaciones`, con sus 8 columnas y 0 filas.
+
+**Lo que dejé listo en los archivos locales**
+- **Tabla `Observaciones` en el modelo:** Direct Lake sobre ese acceso directo, con periodo, texto, autor, nombre del autor y fecha de creación. Los identificadores quedan ocultos.
+- **Dos relaciones:** hacia Sucursal y hacia Artículo, por sus claves de negocio. Comprobé que son únicas: 13 sucursales y 121 artículos, cada uno con un identificador distinto. Con eso, filtrar por sucursal o artículo filtra también sus observaciones.
+- **Dos medidas:** "Observaciones registradas" y "Última observación", que muestra el texto, el autor y la fecha de la más reciente de la selección.
+- **Tabla de partidas:** dos columnas nuevas al final, "Obs." y "Última observación". Para dar espacio reduje "Por qué" de 560 a 420 px. La validación sigue en los dos errores conocidos.
+
+Con 0 observaciones las columnas saldrán vacías; no se puede comprobar el contenido hasta que haya al menos una. Para probar, haría falta registrar una observación de prueba desde la app, y la borraría después.
+
+Hay que publicar el modelo, que lo reemplaza en Fabric con una tabla y relaciones nuevas, y después reabrir Desktop.
+
+¿Publico el modelo con la tabla de observaciones?
+
+## Antonio
+
+Sí, publica el modelo
+
+## Claude
+
+Publiqué el modelo con la tabla de observaciones, y ya lee la base de datos de la app. En el camino hubo un tropiezo que resolví.
+
+**Qué pasó**
+- **Primer intento:** el modelo se publicó, pero la tabla no cargaba. El acceso directo estaba en la raíz de `Tables` y el modelo la busca dentro del esquema `dbo`. Fabric lo reportó como "no podemos acceder a la tabla Delta de origen".
+- **Corrección:** borré ese acceso directo y lo recreé dentro de `Tables/dbo`. Fabric pidió esperar unos minutos por un cambio de seguridad de OneLake, lo reintenté y el refresco del modelo terminó en `Completed`.
+
+**Resultado, ya verificado**
+- **Tabla `Observaciones` disponible:** las consultas sobre ella funcionan.
+- **Medidas listas:** "Observaciones registradas" y "Última observación" se ejecutan sin error. Salen vacías porque la tabla tiene 0 filas.
+
+**Lo que falta para probar de punta a punta**
+1. **Una observación de prueba** hecha en la app, para ver la fila llegar al tablero. No la hice yo porque escribiría en la base de tu app, y la app no ofrece borrar. Regístrala con el texto "[Prueba 6.3]", por ejemplo para 2026-10, Sucursal 01 y el artículo 0029, y dime cuando esté.
+2. **Reabrir Desktop**, porque la tabla y las relaciones son nuevas. Si tiene cambios sin guardar, guárdalos antes.
+
+Con eso reviso que la tabla de partidas muestre el conteo y la última observación junto a la partida correspondiente. El espejo puede tardar unos minutos en reflejarla. Todo lo de esta tarea sigue sin commit: la tabla, las relaciones, las medidas y las dos columnas nuevas de la tabla de partidas.
+
+¿Registras la observación de prueba en la app y reabres Desktop, o prefieres que la haga yo?
+
+## Antonio
+
+ok antes de hacer una observacion en la app, ya tengo el pbip abierto en desktop vas hacer alguna visualizcion en algun lado para ver reflejado las observaciones¨?
+
+## Claude
+
+Sí, ya hice una parte, pero propongo agregar otra.
+
+**Lo que ya está hecho (en los archivos, todavía no lo ves en Desktop)**
+En la tabla de partidas a revisar de la página 1 agregué dos columnas al final:
+- **Obs.:** cuántas observaciones hay para esa partida con los meses visibles.
+- **Última observación:** el texto de la más reciente, con su autor y fecha.
+
+Esto responde al texto de la tarea 6.3, que pide mostrar la observación junto a cada desviación. Como cada observación es de un periodo, una sucursal y un artículo, aparece en la fila del artículo y también en su sucursal al expandir.
+
+**Lo que propongo agregar**
+Una tabla "Observaciones registradas" al final de la página 1, con una fila por observación: periodo, sucursal, artículo, texto, autor y fecha, las más recientes primero. Sirve para ver todas las observaciones de un vistazo, sin depender de que la partida salga entre las primeras de la tabla de prioridad. Sin ella, una observación sobre una partida de baja prioridad se vería solo si buscas esa fila. Iría en una fila nueva debajo de la cascada y haría crecer la página unos 300 px.
+
+**Qué tienes que hacer para verlo en Desktop**
+Como el proyecto ya está abierto, la tabla `Observaciones` y las relaciones nuevas no aparecen hasta que lo cierres y lo reabras, o le des Actualizar. Mientras no lo hagas, las dos columnas nuevas mostrarán `Missing_References`. Si tiene cambios sin guardar, guárdalos antes.
+
+¿Agrego la tabla "Observaciones registradas" en una fila nueva al final de la página 1?
+
+## Antonio
+
+Sí, agrega la tabla de observaciones pero en una nueva pagina en el reporte, agrega iconos de navegacion hacia esta pagina
+
+## Claude
+
+Ya está la estructura de la página nueva y el sexto icono en todas las páginas. Ahora agrego el contenido: los indicadores y la tabla de observaciones.
+
+Dejé armada la página "Observaciones" y el sexto icono de navegación en todas las páginas. La validación sigue con los dos errores conocidos de siempre.
+
+**Descubrimiento: ya hay una observación real**
+Al probar las medidas nuevas vi que la tabla ya tiene una fila: la registró `iliquez@solcomp.com` hoy a las 21:51 UTC (la hora de Guatemala es seis horas menos) para el periodo 2026-10, Sucursal 10 y el artículo 0029, con el texto "La desviacion se debe a una mala planificacion". No hace falta que registres una de prueba: ya puedo comprobar con esa.
+
+**Lo que contiene la página nueva**
+- **Tarjeta de tres indicadores:** observaciones registradas, partidas (artículos) con observación y fecha de la última.
+- **Tabla de observaciones:** una fila por observación, las más recientes primero, con fecha, periodo, sucursal, artículo, el texto y el autor.
+- **Menú:** un icono nuevo, un globo de diálogo con renglones, al final de la barra lateral en las seis páginas con menú, activo en turquesa en la página nueva. Copié también el panel de filtros con sus marcadores.
+
+**Ajuste de un detalle**
+La columna "Última observación" de la tabla de partidas mostraba el identificador interno del autor. Ahora usa el correo.
+
+Hay que publicar el modelo, porque son tres medidas nuevas y el ajuste del autor, y después reabrir Desktop. Hasta entonces la página nueva mostrará error. Tampoco hay commit de nada de esta tarea todavía.
+
+¿Publico el modelo con las medidas de la página de observaciones?
+
+## Antonio
+
+Sí, publica el modelo
+
+## Claude
+
+Publiqué el modelo y probé las medidas con la observación que ya existe; funcionan. Terminó en `Succeeded`.
+
+**Qué devuelve el modelo ahora**
+- **Total de observaciones:** 1.
+- **Partidas con observación:** 1.
+- **Fecha de la última:** 10/12/2026, 21:51 UTC.
+- **Texto de la última observación:** "La desviacion se debe a una mala planificacion (iliquez@solcomp.com, 10/12/2026)". Ya sale el correo del autor y no el identificador interno.
+- **Por partida:** con Año = 2026, solo el artículo 0029 muestra la observación, con conteo 1.
+
+Como la tabla `Observaciones` y las medidas son nuevas para tu Desktop, hay que cerrarlo y reabrirlo. Si tiene cambios sin guardar, guárdalos antes. Cuando me avises recargo y reviso la página nueva, el icono en el menú de todas las páginas, y las dos columnas nuevas de la tabla de partidas, donde el artículo 0029 debe mostrar "1" y el texto.
+
+¿Ya reabriste Desktop para que recargue?
+
+## Antonio
+
+Ya reabrí Desktop, recarga. que sigue? no se si ya esta completa la 6.3
+
+## Claude
+
+La página "Observaciones" ya funciona y se ve bien, pero la 6.3 todavía no está completa: al recargar vi que las dos columnas de observaciones de la tabla de partidas habían desaparecido. Ya las restauré.
+
+**Qué vi al recargar**
+- **Página "Observaciones":** muestra la tarjeta con 1 observación registrada, 1 partida con observación y la última del 10/12/2026 21:51, más la tabla con la fila de Ismael: periodo 2026-10, Sucursal 10, artículo 0029, "La desviacion se debe a una mala planificacion", iliquez@solcomp.com.
+- **Icono nuevo:** sale en el menú de las seis páginas con menú, activo en turquesa en la página nueva.
+- **Problema en la página 1:** a la tabla de partidas le faltaban "Obs." y "Última observación". Desktop las quitó al guardar la primera vez, cuando el modelo todavía no tenía la tabla `Observaciones` y esas medidas aparecían con error. Las volví a agregar en el archivo.
+- **Detalle de la página nueva:** el logo y la fecha de carga no se veían porque el ancho de la página no coincidía con el del encabezado; la ensanché a 1700 px, igual que la del incremental, y estiré la tarjeta y la tabla.
+
+**Qué falta para dar la 6.3 por completa**
+1. Que recargue Desktop y confirme que el artículo 0029 muestra "1" y el texto en la tabla de partidas. Desktop reporta cambios sin guardar solo si los hay; guarda antes si los tienes.
+2. Publicar el reporte, y hacer commit y push de la tabla de observaciones, las relaciones, las medidas, la página nueva, los iconos y las columnas.
+3. Dejar la evidencia: un documento 6.3 con las cifras, la captura y la lección del acceso directo, que debe ir dentro del esquema `dbo`.
+
+¿Recargo Desktop para confirmar las columnas de la tabla de partidas?
+
+## Antonio
+
+yo habia quitado intencionalmente esas 2 columnas de observaciones en la matriz en la primera pestaña. Las volvi a quitar asi dejalo. publica el tablero a fabric, haz commit y push. deja la evidencia y marca la tarea como hecha
+
+## Claude
+
+Escribí el documento de evidencia de la 6.3. Ahora registro la tarea en la hoja de evidencia y la bitácora, y subo todo al repositorio.
+
+Marqué la 6.3 como **Hecha** en la hoja de tareas (pestaña Antonio, fila de la 6.3). Publiqué el reporte, y todo quedó subido a `main` con el commit `4150ab8`, con la evidencia incluida.
+
+**Lo que dejé según tu indicación**
+- **Tabla de partidas:** sin las columnas "Obs." y "Última observación", como las dejaste. Restauré "Por qué" a 560 px, que era el ancho de antes de esas columnas.
+- **Las medidas siguen en el modelo,** por si las quieres usar más adelante. Las observaciones se ven en la página nueva "Observaciones".
+
+**Publicación y respaldo**
+- **Reporte en Fabric:** 152 partes, `Succeeded`. El modelo ya estaba publicado.
+- **Commit y push:** el árbol quedó limpio y `main` igual que `origin/main`, salvo los dos CSV grandes que siguen sin versionar.
+- **Evidencia:** [6.3-observaciones-en-el-tablero.md](evidence/resultados_pruebas/6.3-observaciones-en-el-tablero.md), con captura de la página nueva, cómo se resolvió la lectura de la base de la app, las lecciones y los límites. También agregué una fila en la hoja de evidencia, dos de tiempos (0.8 s la consulta de observaciones) y una sección "Fase 6" en la bitácora.
+
+**Una cosa para que sepas:** en la hoja, la 6.3 figuraba con "Ismael" en la columna "Con"; la marqué como tuya porque la hiciste tú, pero no cambié esa columna.
+
+Te queda ahora la **8.4**, las pruebas controladas de error, que sigue pendiente en la hoja. ¿La empiezo?
+
+## Antonio
+
+pull
+
+## Claude
+
+Hice el `pull`: estás al día con `origin/main`, sin conflictos. Bajó trabajo nuevo de Gerson, que verificó el tablero y corrigió dos medidas tuyas.
+
+**Lo que llegó**
+- **Gerson amplió la verificación de la página 1** y corrigió la tendencia y la prioridad de las partidas a revisar. En `Medidas.tmdl`, la tendencia ahora toma solo los meses completos que tienen presupuesto, y la prioridad ignora artículos sin desviación. Ya lo había cambiado en el modelo; es un ajuste a medidas que yo escribí, y no lo revisé a fondo.
+- **Verificó las páginas 3 a 5** (incremental, observaciones y tooltip) contra consultas independientes y dice "sin diferencias". Eso incluye tu página de observaciones y el nuevo icono.
+- **Archivos nuevos de verificación:** consultas SQL y DAX por página, el script `verificar_tablero.ps1` ampliado y dos documentos en `evidence/resultados_pruebas/`.
+
+**Lo que tienes sin subir:** solo dos cambios triviales que Desktop escribió al guardar, y no vale la pena subirlos:
+- `pages.json`: la página activa pasó de Desviaciones a Inicio.
+- La tabla de partidas: un redondeo de un decimal en la posición `x`.
+
+Sigue pendiente tu **8.4**, las pruebas controladas de error, que no depende de nadie.
+
+¿Empiezo con la 8.4?
+
+## Antonio
+
+Sí, haz pull primero luego empieza con la 8.4
+
+## Claude
+
+Dejé la evidencia escrita; el commit lo hago solo si me lo pides. Actualizo ahora la hoja de evidencia y la bitácora sin subir nada.
+
+Hice el pull y ejecuté la 8.4 en Fabric: cada uno de los cuatro archivos de prueba quedó en cuarentena con su regla, y los datos válidos no cambiaron.
+
+**Qué encontré al hacer el pull:** Gerson subió la consulta con IA (7.1 a 7.4), el agente de seguimiento (8.1 y 8.2) y el fallo controlado (8.3). En la 8.3 dejó listo `nb_carga_prueba`, un notebook aislado que nunca escribe en bronce ni en gold, y ya probó con él el archivo de importe inconsistente. Usé ese notebook para los otros tres archivos.
+
+**Resultado**
+
+| Archivo | Leídas | En cuarentena | Regla |
+|---|---|---|---|
+| `duplicado.csv` | 2 | 1 | Duplicado (la línea 1 viene dos veces) |
+| `referencia_inexistente.csv` | 1 | 1 | ReferenciaInexistente (artículo 999999) |
+| `cantidad_faltante.csv` | 1 | 1 | CampoObligatorio |
+| `importe_inconsistente.csv` (de la 8.3) | 1 | 1 | ImporteInconsistente (total −1.00 contra 556.80) |
+
+- **Gold sin cambios:** 5,000,000 líneas, todas distintas, con la misma huella de antes. Bronce sigue en 5,000,000.
+- **Controles de calidad de la 3.5:** "Sin fallas", con 39 controles en OK.
+- **Agente:** marcó una advertencia de "prueba fallida (esperada)" por cada uno de los cuatro archivos. Las dos alertas críticas que también muestra son del fallo de carga que Gerson provocó en la 8.3, no de estas pruebas.
+
+Las corridas de referencia inexistente y cantidad faltante se solaparon unos 27 s, porque se me cortó la conexión mientras esperaba la primera y lancé la segunda antes de que terminara. Cada una tiene su propio lote y sus resultados no se mezclaron; lo dejé anotado en la evidencia.
+
+**Evidencia, escrita pero sin commit**
+- [8.4-pruebas-controladas.md](evidence/resultados_pruebas/8.4-pruebas-controladas.md), con la salida del agente en `8.4-archivos/`.
+- Una fila nueva en la hoja de evidencia, que reemplaza la de "Pruebas controladas… Sin iniciar", y otra con los tiempos.
+- Una sección "Fase 8" en la bitácora.
+
+Intenté hacer commit y push junto con la evidencia, pero el sistema lo bloqueó porque no me lo habías pedido en este mensaje. Tampoco marqué la 8.4 en la hoja de tareas.
+
+¿Hago commit y push de la evidencia y marco la 8.4 como hecha en la hoja?
+
+## Antonio
+
+Sí, sube y marca
+
+## Claude
+
+Subí la evidencia de la 8.4 a `main` con el commit `7d53fff` y marqué la tarea como **Hecha** en tu pestaña de la hoja de tareas.
+
+**Lo que subió el commit:** el documento de resultados de la 8.4, la salida del agente en `8.4-archivos/`, la fila nueva y la de tiempos en la hoja de evidencia, y la sección "Fase 8" de la bitácora. El `pull --rebase` no trajo cambios del equipo y `main` quedó igual que `origin/main`.
+
+**Lo que sigue sin subir, a propósito:** los dos cambios que guardó Desktop. Son la página activa en `pages.json` y un redondeo de la posición de la tabla de partidas.
+
+Con esto ya no te queda ninguna tarea pendiente en tu pestaña: la 6.3 y la 8.4 están hechas. Lo único pendiente que aparece en ella es la 8.6, la propuesta y presentación finales, y ahí figuras como apoyo de Mirna.
+
+## Antonio
+
+haz pull
+
+## Claude
+
+Hice el pull y ya estás al día con `origin/main`, sin conflictos. La sincronización automática al reabrir la sesión ya había traído el único cambio nuevo.
+
+**Lo que bajó**
+- **Gerson (`9eb8d11`):** actualizó sus prompts, la bitácora, la hoja de evidencia y el historial de su sesión hasta la Fase 8. Son solo archivos de evidencia: no toca el modelo, el reporte ni tus documentos de la 6.3 y la 8.4.
+
+**Lo que tienes sin subir:** solo los dos cambios que guardó Desktop, la página activa en `pages.json` y un redondeo de la posición de la tabla de partidas. Siguen sin valer la pena subirlos.
+
+Tus tareas de la hoja siguen completas: la 6.3 y la 8.4 están marcadas como hechas.
+
+## Antonio
+
+actualiza mis prompts en prompt-tono.md
