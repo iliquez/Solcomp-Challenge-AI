@@ -1,6 +1,6 @@
 # Prompts de Gerson Cifuentes por tarea
 
-Complementa la [bitácora de IA](bitacora-ia.md) y la [hoja de evidencia](hoja-evidencia.md). Rol: ingeniería de datos (líder). Herramienta: **CC** = Claude Code (desktop); **Chrome** = Claude in Chrome en Edge. Sesiones del 2026-11-19 al 2026-12-09.
+Complementa la [bitácora de IA](bitacora-ia.md) y la [hoja de evidencia](hoja-evidencia.md). Rol: ingeniería de datos (líder). Herramienta: **CC** = Claude Code (desktop); **Chrome** = Claude in Chrome en Edge. Sesiones del 2026-11-19 al 2026-12-14.
 
 Los textos van **tal como se escribieron** (con sus erratas). El enlace privado del proyecto de claude.ai se omitió. Los prompts largos que se pegaron desde [`docs/plan/prompts-fase-2.md`](../docs/plan/prompts-fase-2.md) se indican por referencia, sin copiarlos otra vez. Las instrucciones de control (`pull`, `push`, `commit`) están al final.
 
@@ -74,6 +74,49 @@ Los textos van **tal como se escribieron** (con sus erratas). El enlace privado 
 | 39 | 5.4 Cierre | CC | "marca la 5.4 como hecha" | 5.4 marcada en las pestañas de Antonio (responsable) y Gerson (apoyo) | Hoja de tareas |
 | 40 | Bitácora y evidencia | CC | "Puedes agregar el listado de prompts que he usado en cada etapa del proyecto, indicando cada tarea, esto para la bitacora y la evidencia." | Filas 26 a 40 de este documento y filas de Gerson de las Fases 4 y 5 en la bitácora | `evidence/prompts-gerson.md`, `evidence/bitacora-ia.md` |
 
+## Historial y verificación del tablero (2026-12-09 y 2026-12-10)
+
+| # | Tarea | Herramienta | Prompt | Resultado | Evidencia |
+|---|---|---|---|---|---|
+| 41 | Historial de la sesión | CC | Texto pegado: "Quiero que puedas extraer el historial de chats de esta sesion en un archivo .md / El formato debe de ser el siguiente / mis mensajes llevaran como encabezado mi nombre seguido del mensaje que hice / tus mensajes llevaran como encabezado Claude seguido de tu respuesta / Remplaza el archivo que esta en evidencias". Después, a la pregunta de en qué archivo: "Nuevo prompt-gerson.md" | Historial exportado sin tocar el de Antonio | `evidence/prompt-gerson.md` (46f84a9) |
+| 42 | Verificación de la página 2 | CC | "verifica la pagina 2 con verificar_tablero" | Sin diferencias, pero cubría 5 de las 15 medidas de la página rediseñada "Gasto de Proveedores" | — |
+| 43 | Ampliación de la página 2 | CC | "Sí, ampliarla" | Curva de Pareto y textos de apoyo agregados: 429 filas, 0 diferencias; la prueba de control detectó 101 | `5.4-pagina-2-tablero.md`, `pagina2.dax` (b012764) |
+| 44 | Verificación de la página 1 | CC | "verifica la pagina 1 con verificar_tablero" | Sin diferencias, pero cubría 5 de las 22 medidas de "Desviaciones del presupuesto" | — |
+| 45 | Ampliación de la página 1 | CC | "Sí, ampliarla" | 13 de 14 comparaciones OK; FALLA en "Partidas a revisar": la tendencia usaba 2 meses y la prioridad contaba 122 partidas | `5.8-verificacion-ampliada-pagina-1.md` |
+| 46 | Corrección de las medidas de prioridad | CC | "Sí, aplicarla" | 3 medidas corregidas en el modelo publicado; páginas 1 y 2 sin diferencias | `5.8-verificacion-ampliada-pagina-1.md`, `Medidas.tmdl` (68605df) |
+| 47 | Verificación de las páginas 3 a 5 | CC | "verifica la pagina 3, 4 y 5 del tablero" | "Qué cambió con el incremental", "Observaciones" y el tooltip: 635 filas, 0 diferencias | `5.8-verificacion-paginas-3-a-5.md` (3402e73) |
+| 48 | Seguimiento | CC | "que esta pendiente?" | Pendientes por responsable: Fases 7 y 8 y consolidaciones | Hoja de tareas |
+
+## Fase 7: Consulta con IA (2026-12-11)
+
+| # | Tarea | Herramienta | Prompt | Resultado | Evidencia |
+|---|---|---|---|---|---|
+| 49 | 7.1 Capacidad de Fabric | CC | "Sí, la 7.1" | La capacidad de prueba no admite Copilot ni Data agent; `solcomp` es F8 e inactiva | — |
+| 50 | 7.1 Aclaración | CC | "no entiendo el punto 71., todo el proyecto se trabajo en un Trial de Fabric, todo se realizo con Claude y un repositorio en Github, cual es el fin de la tarea 7.1?" | Explicación: la tarea venía del plan original con la IA de Fabric; se recomendó cerrarla con una decisión de una línea | — |
+| 51 | 7.1 Cierre | CC | "sí, redúcelo y marca la 7.1 como hecha" | Decisión: la consulta con IA se hace con Claude sobre consultas agregadas | `docs/arquitectura/capacidad-consulta-ia.md` (b408463) |
+| 52 | Seguimiento | CC | "que esta pendiente de la fase 7?" | 7.2 a 7.4 y 7.E pendientes | Hoja de tareas |
+| 53 | Reasignación | CC | "voy a tomar como responsable las tareas de la 7.2 a la 7.4" | Gerson responsable de la 7.2 a la 7.4; Marcela e Ismael como apoyo | Hoja de tareas |
+| 54 | 7.2 Consultas agregadas | CC | "Sí, la 7.2" | 5 consultas T-SQL, una por pregunta, que coinciden con el tablero | `fabric/sql/consultas/` (e403593) |
+| 55 | 7.3 Consulta con IA | CC | "Quiero continuar con la tarea 7.3" | Herramienta `consultar_ia.ps1`, skill `consulta-gastos` y las 5 preguntas respondidas con su fuente | `7.3-consulta-ia.md` (6a7f30d) |
+| 56 | 7.3 Alcance | CC | "Nos recomiendas hacer una aplicación, para poder usar esta skill, para tener un agente como se planteaba originalmente en la 7.1?" y después "Sí, cerrar la 7.3" | Recomendación: no hacer una aplicación aparte; la skill cumple lo que pide el reto | — |
+| 57 | 7.4 Verificación de la IA | CC | "Sí, la 7.4" | 10 de 10 resultados iguales al modelo y 43 de 43 cifras citadas correctas | `7.4-verificacion-consulta-ia.md` (6431d55) |
+
+## Fase 8: Agente de seguimiento y prueba 5 (2026-12-11)
+
+| # | Tarea | Herramienta | Prompt | Resultado | Evidencia |
+|---|---|---|---|---|---|
+| 58 | Reasignación | CC | "quiero tomar la responsabilidad de las tareas 8.1, 8.2 y 8.3" | Gerson responsable de la 8.1 a la 8.3; Marcela e Ismael como apoyo | Hoja de tareas |
+| 59 | 8.1 Diseño del agente | CC | "Sí, la 8.1" | Herramienta de solo lectura con 7 reglas de alerta y skill para el resumen | `docs/arquitectura/agente-seguimiento.md` (a4b2d43) |
+| 60 | 8.2 Agente de seguimiento | CC | "Sí, la 8.2" | `agente_cargas.ps1` y skill `agente-cargas`; las 7 reglas probadas con una foto simulada | `8.2-agente-seguimiento.md` (a73e68c) |
+| 61 | 8.3 Fallo controlado (prueba 5) | CC | "Sí, la 8.3" | Alertas R6 (prueba de calidad) y R1 (carga fallida) en Fabric; gold y bronce sin cambios; notebook aislado `nb_carga_prueba` | `8.3-fallo-controlado.md` (bde57db) |
+
+## Seguimiento final (2026-12-14)
+
+| # | Tarea | Herramienta | Prompt | Resultado | Evidencia |
+|---|---|---|---|---|---|
+| 62 | Seguimiento | CC | "que esta pendiente?" | Quedan 8.5, 8.7 y las consolidaciones 4.E a 8.E; inconsistencias en la hoja | Hoja de tareas |
+| 63 | Bitácora y evidencia | CC | "Sí, actualizar" (a la propuesta de actualizar los prompts y el historial) | Prompts 41 a 63, filas de Gerson de las Fases 5 a 8 en la bitácora e historial regenerado | `evidence/prompts-gerson.md`, `evidence/bitacora-ia.md`, `evidence/prompt-gerson.md` |
+
 ## Instrucciones de control (git y revisión)
 
 Se repitieron varias veces durante el proyecto; no producen un entregable propio.
@@ -84,3 +127,4 @@ Se repitieron varias veces durante el proyecto; no producen un entregable propio
 | "Confirma los cambios del árbol de trabajo con un mensaje razonable.", "Haz commit de los cambios de la 3.1", "Haz commit de los cambios del árbol de trabajo con un mensaje adecuado." | Commits `ae10630`, `f197ffe`, `d9a8c93`, `4b7205d` y `16e3e39` |
 | "Sí, push" | Subir cada commit a `origin/main` |
 | "Sí, cúsbelos", "Sí, commit y push" (botones de cierre de cada tarea) | Commits `7f0ea5f`, `0532d4b`, `f66f5a3`, `35d6531`, `fed8f26`, `147a478`, `7841f9f` y `bbf264c`, cada uno subido a `origin/main` |
+| "Sí, commit y push", "Sí, ambas" (commit, push y marcar la tarea como hecha en la hoja) | Commits `118bdb2`, `46f84a9`, `b012764`, `68605df`, `3402e73`, `b408463`, `e403593`, `6a7f30d`, `6431d55`, `a4b2d43`, `a73e68c` y `bde57db`, cada uno subido a `origin/main` |

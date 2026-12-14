@@ -27,8 +27,8 @@ Las grabaciones viven en esa carpeta. Falta anotar abajo la fecha y el nombre ex
 | Carga inicial y reglas de cálculo | `notebooks/carga_inicial.py`, `notebooks/reglas_calculo.py`, `tests/test_reglas_calculo.py` | 3 | Completa (tiempos en la sección 4) |
 | Controles de calidad (carga inicial) | `fabric/sql/calidad/`, `evidence/resultados_pruebas/3.5-controles-de-calidad.md` | 3 | Completa para `01_inicial`; tras el incremental (4.1) salen sin fallas |
 | Métricas de referencia (línea base de `01_inicial`) | `fabric/sql/metricas/`, `evidence/resultados_pruebas/3.6-metricas-de-referencia.md` | 3 | Completa |
-| Prompts de Gerson por tarea | `evidence/prompts-gerson.md` (40 prompts textuales de las Fases 0 a 5, 2026-11-19 a 2026-12-09) | 0–5 | Completa |
-| Historial de la sesión de Gerson con Claude | `evidence/prompt-gerson.md` (82 mensajes de Gerson y las respuestas de Claude, 2026-11-19 a 2026-12-09, sin llamadas a herramientas) | 0–5 | Completa |
+| Prompts de Gerson por tarea | `evidence/prompts-gerson.md` (63 prompts textuales de las Fases 0 a 8, 2026-11-19 a 2026-12-14) | 0–8 | Completa |
+| Historial de la sesión de Gerson con Claude | `evidence/prompt-gerson.md` (119 mensajes de Gerson y las respuestas de Claude, 2026-11-19 a 2026-12-14, sin llamadas a herramientas) | 0–8 | Completa |
 | Consulta con IA: decisión (7.1) | `docs/arquitectura/capacidad-consulta-ia.md`: se hace con Claude sobre consultas agregadas; la capacidad de prueba no admite Copilot ni Data agent | 7 | Completa |
 | Consultas agregadas para la IA (7.2) | `fabric/sql/consultas/` (5 consultas y `LEEME.md` con cálculo, fuente y resultados) | 7 | Completa: corren en 26 s y coinciden con el tablero |
 | Consulta con IA (7.3) | `scripts/consultar_ia.ps1`, `.claude/skills/consulta-gastos/SKILL.md`, `evidence/resultados_pruebas/7.3-consulta-ia.md` y `7.3-corridas/` (las 5 preguntas respondidas por Claude con su fuente) | 7 | Completa: de 1.7 a 4.1 s por pregunta |

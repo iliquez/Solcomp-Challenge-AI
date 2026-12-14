@@ -7,7 +7,7 @@ Cómo mantenerla: al terminar una tarea, agregar una fila con el prompt (resumid
 
 Herramientas: **CC** = Claude Code (desktop o terminal) · **Web** = claude.ai (proyecto "Solcomp Challenge") · **Chrome** = Claude in Chrome.
 
-Los prompts de Gerson Cifuentes, textuales y por tarea (Fases 0 a 5), están en [`prompts-gerson.md`](prompts-gerson.md); las filas de Gerson de esta bitácora los resumen.
+Los prompts de Gerson Cifuentes, textuales y por tarea (Fases 0 a 8), están en [`prompts-gerson.md`](prompts-gerson.md); las filas de Gerson de esta bitácora los resumen.
 
 ## Fase 0 — Preparación
 
@@ -90,6 +90,8 @@ Filas de Gerson (prompts 36 a 40 de [`prompts-gerson.md`](prompts-gerson.md)); l
 | 5.4 Página 2 del tablero | Gerson (apoyo; responsable Antonio) | CC | Continuar con la 5.4; aprobar la propuesta de diseño y construir | 9 medidas nuevas y página "Proveedores y cambio tras el incremental" publicada; DAX contra SQL sin diferencias | `resultados_pruebas/5.4-pagina-2-tablero.md` (7841f9f); prompts 36 y 37 |
 | 5.4 Validación PBIR | Gerson | CC | Validar la página 2 con la CLI de reportes ya instalada | 0 errores y 0 advertencias | `resultados_pruebas/5.4-pagina-2-tablero.md` (bbf264c); prompt 38 |
 | 0.8 Prompts de Gerson (Fases 4 y 5) | Gerson | CC | Agregar el listado de prompts por etapa y tarea a la bitácora y la evidencia | Prompts 26 a 40 y estas filas | `evidence/prompts-gerson.md`; prompt 40 |
+| 5.5 y 5.8 Verificación ampliada del tablero | Gerson | CC | Verificar cada página con `verificar_tablero` y ampliar la verificación a todas sus medidas; aplicar la corrección propuesta | Las 5 páginas con todas sus medidas verificadas contra SQL; se encontraron y corrigieron 2 errores en las medidas de prioridad (tendencia de 2 meses y 122 partidas) | `5.8-verificacion-ampliada-pagina-1.md`, `5.8-verificacion-paginas-3-a-5.md`, `5.4-pagina-2-tablero.md` (b012764, 68605df, 3402e73); prompts 42 a 47 |
+| 0.8 Historial de la sesión | Gerson | CC | Exportar el historial de la sesión con Claude en Markdown, con encabezados por autor | Historial completo de Gerson, junto al de Antonio | `evidence/prompt-gerson.md` (46f84a9); prompt 41 |
 | 5.8 Revisión del tablero contra las 5 preguntas | Antonio | CC | Analizar las páginas "Desviaciones del presupuesto" y "Gasto de proveedores" con `finance:variance-analysis` contra las 5 preguntas del documento de requerimientos y dar sugerencias; después, "vámonos punto por punto" | Tabla de cobertura por pregunta y lista de mejoras que se hicieron una por una | `resultados_pruebas/5.8-respuestas-a-las-5-preguntas.md` (90b3456, 0d99300, 0d6cfec) |
 | 5.8 Preguntas 1 y 2 | Antonio | CC | Selector sucursal/familia en celeste; medida de aporte a la desviación y mapa de calor (validado contra T-SQL, dos decimales, degradado más fuerte); tarjetas de conclusión dinámica; evolución 2024–2026 por región | Parámetro de campos, medida de aporte, mapa de calor con 0.0005 pp de diferencia máxima, dos conclusiones y gráfica por región | `5.8-respuestas-a-las-5-preguntas.md`; `fabric/sql/metricas/05_verificacion_mapa_calor.sql` (ffd292b, 90b3456) |
 | 5.8 Pregunta 3 | Antonio | CC | Evaluar la página de proveedores; Top 15 desde cero; "el Pareto no se ve como un Pareto normal"; barras en quetzales; línea y color al 80 %; conclusión en lenguaje sencillo; textos de apoyo en los indicadores con el formato de la primera pestaña | Pareto de 100 grupos de proveedores con línea del 80 %, conclusión dinámica e indicadores contra un reparto parejo | `5.8-respuestas-a-las-5-preguntas.md` (90b3456, 0d6cfec) |
@@ -104,12 +106,26 @@ Filas de Antonio (6.3); las de Ismael (6.1 y 6.2) y Mirna (6.4) se agregan con s
 |---|---|---|---|---|---|
 | 6.3 Observaciones en el tablero | Antonio | CC | "Vamos con la 6.3, cómo hacemos para que la app exponga la BD"; crear el acceso directo; publicar el modelo; "agrega la tabla de observaciones pero en una nueva página, con iconos de navegación" | La base de la app ya se replica a OneLake: acceso directo `observaciones` en `lh_gastos`, tabla y 5 medidas en el modelo, página "Observaciones" con su icono de navegación, verificada con la observación real de Ismael | `resultados_pruebas/6.3-observaciones-en-el-tablero.md` |
 
-## Fase 8 — Agente y pruebas controladas
+## Fase 7 — Consulta con IA
 
-Filas de Antonio (8.4); las de Gerson (8.1 a 8.3) están en su evidencia y se agregan con sus prompts.
+Gerson tomó como responsable la 7.2 a la 7.4 el 2026-12-11 (antes Marcela e Ismael). Prompts 49 a 57 de [`prompts-gerson.md`](prompts-gerson.md).
 
 | Tarea | Quién | Herramienta | Prompt / instrucción (resumen) | Resultado | Evidencia |
 |---|---|---|---|---|---|
+| 7.1 Capacidad y decisión | Gerson | CC | Revisar si Fabric admite Copilot o Data agent; aclarar el objetivo de la tarea y cerrarla con una decisión corta | La capacidad de prueba no los admite; la consulta con IA se hace con Claude sobre consultas agregadas | `docs/arquitectura/capacidad-consulta-ia.md` (b408463) |
+| 7.2 Consultas agregadas | Gerson | CC | Definir las 5 consultas, una por pregunta, con su cálculo y su fuente | 5 consultas T-SQL de hasta 35 filas cada una, que coinciden con el tablero | `fabric/sql/consultas/` (e403593) |
+| 7.3 Consulta con IA | Gerson | CC | Construir la experiencia de consulta; evaluar si hacía falta una aplicación aparte | Herramienta `consultar_ia.ps1` y skill `consulta-gastos`; 5 preguntas respondidas con su fuente; sin aplicación aparte | `7.3-consulta-ia.md` (6a7f30d) |
+| 7.4 Verificación de la IA | Gerson | CC | Verificar las respuestas contra SQL y el modelo | 10 de 10 resultados iguales al modelo y 43 de 43 cifras citadas correctas; se corrigió un truncamiento en la consulta 3 | `7.4-verificacion-consulta-ia.md` (6431d55) |
+
+## Fase 8 — Agente y pruebas controladas
+
+Filas de Gerson (8.1 a 8.3, prompts 58 a 61 de [`prompts-gerson.md`](prompts-gerson.md); responsable desde el 2026-12-11, antes Marcela e Ismael) y de Antonio (8.4).
+
+| Tarea | Quién | Herramienta | Prompt / instrucción (resumen) | Resultado | Evidencia |
+|---|---|---|---|---|---|
+| 8.1 Diseño del agente | Gerson | CC | Diseñar qué lee el agente, cuándo alerta y qué resumen emite | Herramienta de solo lectura con 7 reglas (R1 a R7) y skill para el resumen | `docs/arquitectura/agente-seguimiento.md` (a4b2d43) |
+| 8.2 Agente de seguimiento | Gerson | CC | Construir el agente según el diseño | `agente_cargas.ps1` y skill `agente-cargas`; las 7 reglas probadas con una foto simulada; con los datos reales, OK con observaciones | `8.2-agente-seguimiento.md` (a73e68c) |
+| 8.3 Fallo controlado (prueba 5) | Gerson | CC | Provocar un fallo controlado y demostrar la alerta sin perder integridad | Notebook aislado `nb_carga_prueba`; alertas R6 (calidad) y R1 (carga fallida); gold y bronce sin cambios; ajuste al control 20 de la 3.5 | `8.3-fallo-controlado.md` (bde57db) |
 | 8.4 Pruebas controladas de error | Antonio | CC | "Sí, haz pull primero luego empieza con la 8.4" | Los 4 archivos de `03_pruebas_controladas` inyectados uno por uno con `nb_carga_prueba`; cada uno en cuarentena con su regla, gold sin cambios (5,000,000 líneas), controles 3.5 sin fallas y 4 alertas R6 del agente | `resultados_pruebas/8.4-pruebas-controladas.md` y `8.4-archivos/` |
 
 ## Aprendizajes

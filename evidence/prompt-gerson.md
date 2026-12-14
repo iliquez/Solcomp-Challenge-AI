@@ -1,6 +1,6 @@
 # Historial de la sesión (Gerson y Claude)
 
-Exportado de la sesión de Claude Code del proyecto Solcomp Challenge AI, del 2026-11-19 al 2026-12-09. Los mensajes de Gerson y las respuestas de Claude van en el orden en que ocurrieron. No se incluyen las llamadas a herramientas, sus resultados ni el razonamiento interno, ni los avisos automáticos del sistema y los comandos locales (por ejemplo `/model`). Las respuestas de Gerson a preguntas de opción múltiple se marcan como tales.
+Exportado de la sesión de Claude Code del proyecto Solcomp Challenge AI, del 2026-11-19 al 2026-12-14. Los mensajes de Gerson y las respuestas de Claude van en el orden en que ocurrieron. No se incluyen las llamadas a herramientas, sus resultados ni el razonamiento interno, ni los avisos automáticos del sistema y los comandos locales (por ejemplo `/model`). Las respuestas de Gerson a preguntas de opción múltiple se marcan como tales.
 
 ---
 
@@ -2084,3 +2084,809 @@ tus mensajes llevaran como encabezado Claude seguido de tu respuesta
 ## Claude
 
 Extraje el historial de la sesión; estoy limpiando las notificaciones del sistema y agregando tus respuestas a mis preguntas de opción.
+
+Exporté el historial completo de la sesión a [evidence/prompt-gerson.md](evidence/prompt-gerson.md), con el mismo formato que el de Antonio. No toqué su archivo `prompt-tono.md`. Nada está en git todavía.
+
+- **Formato:**
+  - Cada mensaje tuyo va bajo el encabezado `## Gerson Cifuentes` y cada respuesta mía bajo `## Claude`, en el orden en que ocurrieron.
+  - Son 82 mensajes tuyos del 2026-11-19 al 2026-12-09, en 2,086 líneas.
+- **Lo que no incluye:** las llamadas a herramientas y sus resultados, el razonamiento interno, los avisos automáticos del sistema y los comandos como `/model`.
+- **Respuestas de opción múltiple:** las tres que diste (PascalCase, «SucursalSk» y «Solo dominios») aparecen como mensajes tuyos, marcadas como respuesta a la pregunta.
+- **Datos personales:** el archivo contiene tu correo `gcifuentes@solcomp.com`, en la tabla con los datos de la suscripción de Azure, y el enlace al proyecto de claude.ai. No hay tokens ni claves.
+- **Hoja de evidencia:** agregué una fila que apunta al historial.
+
+## Gerson Cifuentes
+
+Sí, commit y push
+
+## Claude
+
+Hice commit y push a `main` (`46f84a9`, rango `72aa293..46f84a9`). El error de PowerShell que apareció es solo el aviso de progreso de git; el push terminó bien.
+
+El historial de tu sesión ya está en GitHub en `evidence/prompt-gerson.md`, junto al de Antonio (`prompt-tono.md`), y la hoja de evidencia apunta a él.
+
+## Gerson Cifuentes
+
+pull
+
+## Claude
+
+El repositorio ya está al día en `8a91c6d`; el pull automático al abrir la sesión trajo los cambios y no quedan archivos tuyos pendientes. Desde tu último push (`46f84a9`) llegaron 7 commits del equipo, todos del tablero (tareas 5.7 y 5.8):
+
+- `ffd292b`: mapa de calor, selector entre sucursal y familia, conclusiones dinámicas y una medida de aporte a la desviación.
+- `90b3456`: Pareto de proveedores con conclusión dinámica, rediseño de la página Gasto de Proveedores y evolución por región de 2024 a 2026.
+- `0d99300`: tabla de partidas a revisar con prioridad, tendencia y razón (pregunta 4).
+- `0d6cfec`: página nueva «Qué cambió con el incremental» y quinto icono de navegación (pregunta 5).
+- `b88a135`: evidencia de las respuestas a las 5 preguntas en el tablero (5.8).
+- `6480d9a`: «Partidas sobre presupuesto» sustituye a «Recurrencia» en la tarjeta de desviaciones.
+- `8a91c6d`: cascada del presupuesto al gasto por familia, con su conclusión dinámica (pregunta 1).
+
+Estos cambios agregan medidas y visuales nuevos al tablero; no corrí `verificar_tablero.ps1` sobre ellos.
+
+## Gerson Cifuentes
+
+verifica la pagina 2 con verificar_tablero
+
+## Claude
+
+La verificación de la página 2 salió **sin diferencias**, pero hoy cubre solo una parte de esa página.
+
+**Resultado de `verificar_tablero.ps1 -Pagina 2`** (SQL 11.9 s, DAX 5.4 s, código de salida 0):
+
+| Comprobación | Filas | Diferencias |
+|---|---|---|
+| Indicadores de las tarjetas | 1 | 0 |
+| Los 15 proveedores con más gasto | 15 | 0 |
+| Participación por segmento | 3 | 0 |
+| Gasto por día en 2026 y día normal | 309 | 0 |
+| Línea base: 2,000 proveedores, 100,000 líneas, 25,000 documentos, 125,908,162.45 de gasto | 4 | 0 |
+
+**Qué no cubre:** Antonio rediseñó la página y ahora se llama «Gasto de Proveedores». Usa 15 medidas y la verificación comprueba 5. Las 10 que agregó en la 5.7 y la 5.8 no se verifican:
+- Las del Pareto: gasto acumulado de proveedores, referencia del 80 % del gasto, y gasto por grupo hasta el 80 % y después del 80 %.
+- Top 10 y top 100 contra reparto parejo.
+- Gasto promedio por proveedor.
+- Ejecución del presupuesto.
+- Fecha de corte.
+- La conclusión de la concentración de proveedores.
+
+Además, algunas medidas que agregué en la 5.4 ya no aparecen en la página, aunque se siguen verificando sin diferencias. Entre ellas están las de las tarjetas del incremental, que probablemente pasaron a la página nueva «Qué cambió con el incremental». No lo confirmé.
+
+## Gerson Cifuentes
+
+Sí, ampliarla
+
+## Claude
+
+Ya agregué las consultas DAX y SQL de la curva de Pareto y de los textos de apoyo; ahora corro la verificación ampliada.
+
+Pasó sin diferencias. Hago una prueba de control: altero a propósito un texto para confirmar que la comparación de textos sí detecta fallas, y corro la regresión de la página 1.
+
+La prueba de control marcó **FALLA** con 101 diferencias (100 de la curva y 1 de texto) y el archivo quedó restaurado; la página 1 sigue sin diferencias. Registro el resultado en la evidencia.
+
+Amplié la verificación y ahora cubre las 15 medidas de la página «Gasto de Proveedores»; salió **sin diferencias**.
+
+| # | Comparación | Filas | Diferencias |
+|---|---|---|---|
+| 1–4 | Tarjetas, top 15, segmentos y gasto diario (las que ya existían) | 328 | 0 |
+| 5 | **Curva de Pareto:** gasto acumulado por cada 1 % de proveedores, barras hasta y después del 80 % y la línea del 80 % | 100 | 0 |
+| 6 | **Indicadores y textos:** ejecución del presupuesto, fecha de corte, textos de apoyo de las tarjetas y conclusión dinámica, comparados palabra por palabra | 1 | 0 |
+
+La corrida tarda unos 13 s (8.0 s en SQL y 4.9 s en DAX). Las 4 cifras de la línea base también coinciden.
+
+**Qué confirma SQL de lo que dice la página:**
+- El 20 % de proveedores con más gasto explica solo el 21 % del gasto.
+- Para llegar al 80 % del gasto hacen falta 1,580 de 2,000 proveedores.
+- La ejecución del presupuesto de meses completos es 692.77 %.
+- El gasto promedio es de 2.71 millones por proveedor.
+
+**Prueba de control:** alteré a propósito una copia, con una diferencia mínima en el gasto acumulado y un espacio de más en un texto. El script marcó FALLA con 101 diferencias y salió con código de error 1. Después restauré el archivo.
+
+**Regresión:** la verificación de la página 1 sigue sin diferencias con el script modificado.
+
+**Archivos que cambiaron:**
+- `powerbi/verificacion/pagina2.dax` y `fabric/sql/metricas/04_verificacion_pagina2.sql`: las consultas 5 y 6.
+- `scripts/verificar_tablero.ps1`: las dos comparaciones nuevas y la comparación exacta de textos.
+- Evidencia de la 5.4 y hoja de evidencia: el resultado y los tiempos.
+
+## Gerson Cifuentes
+
+Sí, commit y push
+
+## Claude
+
+La verificación ampliada ya está en GitHub, en `main` (`b012764`). El error de PowerShell que apareció es solo el aviso de progreso de git; el push terminó bien.
+
+El commit lleva las consultas 5 y 6 de la página «Gasto de Proveedores» (`pagina2.dax` y `04_verificacion_pagina2.sql`). También incluye el script `verificar_tablero.ps1` con la comparación de textos y la evidencia de la 5.4 con la hoja de evidencia actualizadas.
+
+Antes de subir traje un cambio nuevo de Antonio: amplió su historial `evidence/prompt-tono.md` con 1,771 líneas.
+
+## Gerson Cifuentes
+
+pull
+
+## Claude
+
+El repositorio quedó al día en `074852c`.
+
+El primer intento del pull mostró «unable to update local ref». Fue un choque con la sincronización automática del repositorio, que actualizó la referencia remota al mismo tiempo. Completé la actualización con un `merge --ff-only` sin conflictos.
+
+Llegaron 3 commits nuevos de la Fase 6 (observaciones):
+- `3c71b57`: vista `gold.vw_desviaciones` en `fabric/sql/vistas/01_vw_desviaciones.sql`, para la app de observaciones (6.2).
+- `0c9dada`: plan de la Fabric App y hallazgos del despliegue (6.1).
+- `074852c`: la Fabric App «Control de Gastos» en `fabric/app/control-de-gastos/`, para registrar y consultar observaciones sobre desviaciones, con el tema de Solcomp en modo claro y oscuro (6.2).
+
+## Gerson Cifuentes
+
+pull
+
+## Claude
+
+El repositorio quedó al día en `4150ab8`. La sincronización automática al reabrir la sesión ya había traído el commit nuevo, y no quedan cambios locales pendientes.
+
+`4150ab8` es de la tarea 6.3 y muestra en el tablero las observaciones registradas en la app:
+- **Página nueva:** «Observaciones», con su ícono en el panel de navegación y un acceso directo desde las otras páginas.
+- **Modelo semántico:** tabla nueva `Observaciones`, unida al modelo con nuevas relaciones, y medidas nuevas en `Medidas.tmdl`.
+- **Evidencia:** `6.3-observaciones-en-el-tablero.md`, con su captura, más filas nuevas en la bitácora y en la hoja de evidencia.
+
+## Gerson Cifuentes
+
+verifica la pagina 1 con verificar_tablero
+
+## Claude
+
+La verificación de la página 1 salió **sin diferencias**, pero hoy cubre solo 5 de las 22 medidas que usa esa página.
+
+Corrí `verificar_tablero.ps1` (1.4 s en SQL, 5.9 s en DAX, código de salida 0):
+
+| Comprobación | Filas | Diferencias |
+|---|---|---|
+| Indicadores de las tarjetas | 1 | 0 |
+| Gasto mensual por región | 136 | 0 |
+| Desviación por sucursal | 12 | 0 |
+| Matriz de artículos | 120 | 0 |
+| Gasto y presupuesto por año | 3 | 0 |
+| Gasto por región | 4 | 0 |
+| Línea base de la carga inicial (3.6): 11 cifras | 11 | 0 |
+
+Antonio rediseñó la página, que ahora se llama «Desviaciones del presupuesto». Las 17 medidas que no se verifican son de cinco grupos:
+- **Comparación con el año anterior:** gasto neto, presupuesto y ejecución contra el año anterior, cada uno con su variación.
+- **Cascada del presupuesto al gasto:** `Valor de la cascada` y `Conclusión de la cascada`.
+- **Prioridad de partidas (pregunta 4):** `Prioridad de revisión`, `Por qué revisarla` y `Tendencia reciente de la desviación`.
+- **Aporte y conclusiones:** `Aporte a la desviación`, `Conclusión del aporte por sucursal` y `Conclusión de la desviación relativa`.
+- **Otros indicadores:** las dos medidas de `Partidas sobre su presupuesto` y `Fecha de corte`.
+
+## Gerson Cifuentes
+
+Sí, ampliarla
+
+## Claude
+
+Estoy leyendo cómo usan los visuales de la página 1 esas 17 medidas (filtros y segmentadores), para que las consultas de verificación reproduzcan el mismo contexto.
+
+Encontré tres posibles fallas de lógica en las medidas nuevas; las confirmo con una verificación independiente. Reviso los nombres de columnas en gold para escribir el SQL.
+
+Confirmé las causas. Pruebo en una consulta las correcciones que propondría, con las medidas redefinidas solo para esa consulta y sin tocar el modelo, para ver si así coinciden con SQL.
+
+La verificación ampliada de la página 1 encontró **errores reales en la tabla «Partidas a revisar»**; las otras 13 comparaciones coinciden con SQL.
+
+| # | Comparación | Filas | Resultado |
+|---|---|---|---|
+| 1–6 | Lo que ya se verificaba en la 5.5 | 276 | OK |
+| 7 | Partidas sobre su presupuesto y fecha de corte (todos los años y 2026) | 2 | OK |
+| 8 | Comparación con el año anterior (2026 contra 2025) | 1 | OK |
+| 9–11 | Aporte y desviación relativa por sucursal y por familia, y mapa de calor | 142 | OK |
+| 12 | Cascada del presupuesto al gasto | 11 | OK |
+| 13 | **Partidas a revisar** | 120 | **FALLA** |
+| 14 | Conclusiones en texto (cascada, aporte, desviación relativa) | 1 | OK |
+
+**Errores que causan la falla:**
+1. **La tendencia usa 2 meses en vez de 3.** La medida toma los «últimos 3 meses» de una lista que incluye diciembre 2026, que no tiene datos. Por eso compara solo septiembre y octubre. Ejemplo: el artículo 0056 dice «mejora 381 pp» y con agosto a octubre serían 424 pp.
+2. **La prioridad cuenta 122 partidas en vez de 120.** Incluye el miembro «Desconocido» y una fila en blanco. Por eso la razón dice «#4 de 122», y en la tabla aparece «Desconocido» con prioridad 1 y un texto vacío («empeora  pp»). Junto con el primer error, 81 partidas quedan en una posición distinta.
+
+**Problema que la verificación no marca:** la comparación con el año anterior coincide porque la verifiqué con 2026 seleccionado. Sin filtro de año, la tarjeta compara 34 meses contra 22 y muestra «▲ 59.3%» y «▼ 202.3 pp», cifras que no significan nada.
+
+**Corrección probada:** redefiní las 3 medidas solo dentro de una consulta, sin tocar el modelo publicado. La tendencia toma solo meses con presupuesto, y la prioridad excluye las partidas sin datos. Con esos cambios, la tabla de partidas queda en **0 diferencias en 120 filas**. Las medidas son de Antonio (5.8): aplicar el cambio modifica el modelo y el tablero publicados.
+
+Dejé el detalle y la propuesta de corrección en [5.8-verificacion-ampliada-pagina-1.md](evidence/resultados_pruebas/5.8-verificacion-ampliada-pagina-1.md). También agregué una fila en la hoja de evidencia y las consultas nuevas en `pagina1.dax` y `03_verificacion_tablero.sql`. Hasta que se corrija el modelo, `verificar_tablero.ps1` de la página 1 saldrá con error, que es lo correcto.
+
+## Gerson Cifuentes
+
+Sí, aplicarla
+
+## Claude
+
+Edité las 3 medidas en la copia del modelo publicado y en el TMDL del repo. Publico el modelo y verifico.
+
+Las dos páginas pasan sin diferencias: la 1 con sus 14 comparaciones y la 2 con sus 6. Actualizo la evidencia.
+
+La corrección ya está aplicada en el modelo publicado, y las dos páginas del tablero pasan la verificación **sin diferencias**.
+
+**Qué cambié en las 3 medidas** (en el modelo publicado y en `Medidas.tmdl` del repositorio):
+- **`Tendencia reciente de la desviación`:** ahora solo cuenta meses con presupuesto, así que compara agosto a octubre 2026 contra los meses anteriores.
+- **`Prioridad de revisión` y `Por qué revisarla`:** ordenan solo las partidas con datos. La razón dice «de 120» y la fila «Desconocido» ya no aparece en la tabla.
+- Por ejemplo, el artículo 0056 queda con prioridad 1 y «mejora 424 pp».
+
+**Verificación después del cambio:**
+
+| Página | Comparaciones | Resultado |
+|---|---|---|
+| 1 «Desviaciones del presupuesto» | 14 (13.2 s SQL, 12.7 s DAX) | Sin diferencias |
+| 2 «Gasto de Proveedores» | 6 | Sin diferencias |
+
+**Cómo lo publiqué:** descargué la definición publicada, que solo difería del repositorio en formato. Edité las medidas y la publiqué con `updateDefinition`, que terminó con estado Succeeded.
+
+**Pendiente:**
+- La tarjeta del año anterior sin filtro de año sigue mostrando una comparación sin sentido (34 meses contra 22). Corregirla requiere una decisión de diseño de Antonio: dejarla vacía cuando no haya un solo año seleccionado, o fijar el año por defecto.
+- No revisé el reporte en el navegador, porque solo cambió el cálculo de las medidas y no los visuales.
+- Conviene avisar a Antonio de que cambiaron tres medidas suyas de la 5.8.
+
+Todo quedó documentado en [5.8-verificacion-ampliada-pagina-1.md](evidence/resultados_pruebas/5.8-verificacion-ampliada-pagina-1.md) y en la hoja de evidencia.
+
+## Gerson Cifuentes
+
+Sí, commit y push
+
+## Claude
+
+La corrección y la verificación ampliada ya están en GitHub, en `main` (`68605df`). El error de PowerShell que apareció es solo el aviso de progreso de git; el push terminó bien.
+
+El commit lleva las 3 medidas corregidas en `Medidas.tmdl`, igual que el modelo publicado. También incluye las 8 comparaciones nuevas de la página 1 (`pagina1.dax` y `03_verificacion_tablero.sql`), el script de verificación y la evidencia con la hoja de evidencia.
+
+Sigue pendiente avisarle a Antonio de que cambiaron tres medidas suyas de la 5.8. Él tiene que decidir qué hacer con la tarjeta del año anterior cuando no hay filtro de año.
+
+## Gerson Cifuentes
+
+verifica la pagina 3, 4 y 5 del tablero
+
+## Claude
+
+Ya identifiqué las páginas y sus medidas; reviso si los segmentadores de esas páginas tienen valores preseleccionados antes de escribir las consultas.
+
+Hay 1 observación registrada en la app. Escribo las consultas DAX y SQL de las tres páginas.
+
+Ahora actualizo el script para que acepte las páginas 3 a 5.
+
+Las páginas 3 y 5 pasan sin diferencias. En la 4 (Observaciones) difieren la fecha de la última observación y la llave de la tabla; reviso los valores.
+
+Las páginas 3, 4 y 5 pasan sin diferencias, la prueba de control detecta los cambios y las páginas 1 y 2 siguen bien. Saco las cifras clave de la página 3 para la evidencia.
+
+Las páginas 3, 4 y 5 del tablero pasan la verificación **sin diferencias**.
+
+Numeré las páginas en el orden del reporte sin contar «Inicio», que no tiene datos, igual que las páginas 1 y 2 de la verificación.
+
+| Página | Nombre | Medidas cubiertas | Filas comparadas | Resultado |
+|---|---|---|---|---|
+| 3 | Qué cambió con el incremental | 19 de 19 | 335 | Sin diferencias |
+| 4 | Observaciones | 4 de 4 | 2 | Sin diferencias |
+| 5 | TT Tendencia (tooltip oculto de las gráficas de sucursal y familia) | 3 de 3 | 298 | Sin diferencias |
+
+**Lo que confirma SQL en la página 3:** un día del incremental gasta 4.72 veces un día normal. Los documentos por día pasan de 1,160 a 4,904 y el ticket promedio sube 11.7 %. La conclusión del tablero dice que el 93 % del aumento viene de más documentos y que el reparto por sucursal casi no cambió (máximo 0.3 puntos). También coinciden las cifras de la línea base de 4.1 y 4.2.
+
+**En la página 4** la primera corrida mostró 1 segundo de diferencia en la fecha de la observación (21:51:29.91). El modelo la redondea a :30 y SQL la trunca a :29, así que no es un error de datos. Ahora se compara al minuto, como la muestra el tablero. Hoy hay 1 observación registrada.
+
+**Prueba de control:** alteré a propósito una copia de la página 3 y el script marcó FALLA con 2 diferencias, como debía. Restauré el archivo. Las páginas 1 y 2 siguen sin diferencias.
+
+**Archivos:**
+- Consultas: `pagina3.dax` a `pagina5.dax` y `05` a `07_verificacion_paginaN.sql`.
+- Script: `verificar_tablero.ps1` acepta ahora `-Pagina 3`, `-Pagina 4` y `-Pagina 5`.
+- Evidencia: [5.8-verificacion-paginas-3-a-5.md](evidence/resultados_pruebas/5.8-verificacion-paginas-3-a-5.md) y una fila nueva en la hoja de evidencia.
+
+## Gerson Cifuentes
+
+Sí, commit y push
+
+## Claude
+
+La verificación de las páginas 3 a 5 ya está en GitHub, en `main` (`3402e73`). El error de PowerShell que apareció es solo el aviso de progreso de git; el push terminó bien.
+
+El commit lleva las consultas DAX y SQL de las tres páginas, el script `verificar_tablero.ps1` con `-Pagina 3`, `-Pagina 4` y `-Pagina 5`, y la evidencia junto con la hoja de evidencia.
+
+Con esto, las 5 páginas con datos del tablero tienen todas sus medidas verificadas contra SQL y salen sin diferencias. La única que no se verifica es «Inicio», porque no muestra datos.
+
+## Gerson Cifuentes
+
+que esta pendiente?
+
+## Claude
+
+Según la hoja de planificación, quedan las Fases 7 y 8 y las consolidaciones de bitácora: unas **8.5 h**. Hoy, 10 de diciembre, es la fecha de cierre del reto.
+
+**Tus tareas como responsable**
+
+| # | Tarea | Horas | Apoyo |
+|---|---|---|---|
+| 7.1 | Confirmar si la capacidad de Fabric permite Copilot o Data agent (F2 o superior), o definir la alternativa | 0.25 | Ismael |
+| 7.4 | Verificar las respuestas de la IA contra las consultas SQL | 0.5 | Marcela |
+| 8.3 | Provocar un fallo controlado y demostrar la alerta sin perder integridad (prueba 5) | 0.75 | Ismael |
+
+También eres apoyo en la 7.3, 8.2, 8.4 y 8.5.
+
+**Pendientes del resto del equipo**
+
+| # | Tarea | Responsable | Horas |
+|---|---|---|---|
+| 7.2 | Las 5 consultas agregadas, una por pregunta | Marcela | 0.5 |
+| 7.3 | Consulta con IA que responde las 5 preguntas y muestra su fuente | Ismael | 1.25 |
+| 8.1 | Diseño del agente de seguimiento | Marcela | 0.5 |
+| 8.2 | Construcción del agente (estado, duración, filas y alerta) | Ismael | 1.25 |
+| 8.4 | Pruebas controladas: duplicado, referencia inexistente, cantidad faltante e importe inconsistente | Antonio | 0.75 |
+| 8.5 | Documentación técnica final | Marcela | 1.0 |
+| 8.7 | Ensayo y demostración final en Teams | Mirna | 0.5 |
+| 4.E a 8.E | Consolidar bitácora y evidencia de las Fases 4 a 8 | Mirna | 1.25 |
+
+**Orden sugerido:** la 7.1 va primero, porque de ella depende cómo se construyen la 7.3 y la 7.4. La F2 «solcomp» estaba inactiva y en la capacidad de prueba no funcionan Copilot ni Data agent, así que probablemente toque definir la alternativa. La 8.3 depende de que exista el agente (8.1 y 8.2).
+
+**Inconsistencias en la hoja**
+- La 6.4 está Hecha en la pestaña de Mirna, pero Pendiente en la de Ismael, que es su apoyo.
+- La 8.6 está Hecha en la pestaña de Mirna, pero Pendiente en la de Antonio.
+- La 3.E está Hecha en la pestaña de Mirna, pero En curso en la de Marcela.
+
+**Pendientes que salieron de las verificaciones de hoy**
+- Avisarle a Antonio que cambiaron 3 medidas suyas de la 5.8.
+- Que Antonio decida qué hacer con la tarjeta del año anterior cuando no hay filtro de año: hoy compara 34 meses contra 22.
+- Siguen sin completar los prompts reales de Ismael (3.2 y 3.4) y de Antonio (3.5) en la bitácora, y la captura de la ejecución del DDL.
+
+## Gerson Cifuentes
+
+Sí, la 7.1
+
+## Claude
+
+La conclusión de la 7.1 es que **Copilot y el Data agent de Fabric no se pueden usar en el proyecto**, así que propongo una alternativa con Claude.
+
+**Lo que encontré:**
+
+| Comprobación | Resultado |
+|---|---|
+| Capacidad del workspace «Control de Gastos» | De prueba (FTL64, West US): no admite Copilot ni Data agent |
+| Capacidad pagada `solcomp` | Es **F8** (antes la teníamos registrada como F2) y está **inactiva**, en South Central US |
+| Acceso a `solcomp` | No está en nuestra suscripción de Azure: solo quien la administra puede reanudarla, y genera costo |
+| Configuración del tenant | No se puede leer sin ser administrador de Fabric (error 403) |
+
+Además, aunque se reanudara `solcomp`, el workspace no se puede pasar a otra región sin borrar el Lakehouse y volver a cargar los datos. La alternativa sería un workspace nuevo en South Central US, y eso depende de personas fuera del equipo.
+
+**Alternativa propuesta (opción C):** que Claude responda las 5 preguntas usando las consultas agregadas de la 7.2 como herramientas, sobre el endpoint SQL y el modelo publicado, y que cada respuesta cite la consulta de la que sale cada cifra. Así se cumple la regla de no cargar millones de filas, y se apoya en lo que ya funciona en la verificación del tablero. Con esto:
+- **7.3 (Ismael):** haría un script tipo `consultar_ia.ps1 -Pregunta N`.
+- **7.4 (tú):** compararías las respuestas contra SQL y contra el tablero.
+
+El servidor FabricIQ, que haría algo parecido con lenguaje natural, no se pudo conectar en este equipo por un problema de autenticación, así que no dependemos de él.
+
+Dejé la decisión, las opciones y las fuentes en [capacidad-consulta-ia.md](docs/arquitectura/capacidad-consulta-ia.md), y agregué una fila en la hoja de evidencia. Nada está en git todavía y la 7.1 sigue sin marcar como hecha.
+
+Fuentes:
+- [Capacidad de prueba de Fabric](https://learn.microsoft.com/en-us/fabric/fundamentals/fabric-trial)
+- [Habilitar Copilot en Fabric](https://learn.microsoft.com/en-us/fabric/fundamentals/copilot-enable-fabric)
+- [Licencias del Data agent (Microsoft Q&A)](https://learn.microsoft.com/en-us/answers/questions/5921000/licence-clarification-for-fabric-data-agent)
+- [Copilot en PPU y capacidad de prueba (Microsoft Q&A)](https://learn.microsoft.com/en-us/answers/questions/5804829/power-bi-copilot-not-enabled-on-ppu-fabric-trial)
+- [Fabric Copilot Capacity](https://learn.microsoft.com/en-us/fabric/enterprise/fabric-copilot-capacity)
+- [Restricciones al reasignar capacidad](https://learn.microsoft.com/en-us/fabric/admin/portal-workspace-capacity-reassignment)
+
+## Gerson Cifuentes
+
+no entiendo el punto 71., todo el proyecto se trabajo en un Trial de Fabric, todo se realizo con Claude y un repositorio en Github, cual es el fin de la tarea 7.1?
+
+## Claude
+
+Tienes razón: la 7.1 aporta poco en este proyecto.
+
+**De dónde salió:** el reto pide consultas con IA para las 5 preguntas de negocio. El plan inicial contemplaba hacerlas con la IA de Fabric (Copilot o Data agent), y esas funciones no corren en la capacidad de prueba. Por eso, cuando agregué las tareas de las Fases 4 a 8 a la hoja, incluí la 7.1 como un paso previo: comprobar si había capacidad pagada antes de construir la 7.3 y, si no, definir otra forma.
+
+**Por qué ya no hace falta:** el proyecto completo se hizo en la capacidad de prueba y con Claude como IA, y el reto no exige que la consulta use la IA de Fabric. La conclusión era previsible: la consulta con IA se hace con Claude, consultando resultados agregados. Eso ya es lo que hemos venido haciendo, por ejemplo en las verificaciones del tablero.
+
+**Lo único útil que dejó la revisión:**
+- Confirmar con fuentes de Microsoft que la capacidad de prueba no admite Copilot ni Data agent, por si en la presentación preguntan por qué no se usaron.
+- Corregir un dato que teníamos mal: `solcomp` es F8, no F2.
+
+**Mi recomendación:** dar la 7.1 por hecha con esa decisión de una línea, «la consulta con IA se hace con Claude sobre consultas agregadas», y pasar a lo que sí falta. Eso es la 7.2 (Marcela), la 7.3 (Ismael) y tu 7.4. El documento que dejé (`docs/arquitectura/capacidad-consulta-ia.md`) es más largo de lo que la tarea merece. Si quieres, lo reduzco a unas líneas o lo descarto; todavía no está en git.
+
+¿Lo reduzco y marco la 7.1 como hecha?
+
+## Gerson Cifuentes
+
+sí, redúcelo y marca la 7.1 como hecha
+
+## Claude
+
+Reduje el documento y marqué la 7.1 como hecha. El documento y la hoja de evidencia no están en git todavía.
+
+- **Documento:** [capacidad-consulta-ia.md](docs/arquitectura/capacidad-consulta-ia.md) quedó en un párrafo con la decisión: la consulta con IA se hace con Claude, que ejecuta las consultas agregadas de la 7.2 y cita la consulta de la que sale cada cifra. Mantiene una línea con el motivo y la fuente de Microsoft.
+- **Hoja de planificación:** la 7.1 está como Hecha en tu pestaña (responsable) y en la de Ismael (apoyo).
+- **Hoja de evidencia:** la fila de la 7.1 ahora dice solo eso.
+
+En la Fase 7 queda la 7.2 de Marcela, de la que dependen la 7.3 (Ismael) y tu 7.4.
+
+## Gerson Cifuentes
+
+Sí, commit y push
+
+## Claude
+
+La decisión de la 7.1 ya está en GitHub, en `main` (`b408463`). El error de PowerShell que apareció es solo el aviso de progreso de git; el push terminó bien.
+
+El commit lleva `docs/arquitectura/capacidad-consulta-ia.md` con la decisión: la consulta con IA se hace con Claude sobre consultas agregadas. También incluye la fila actualizada de la hoja de evidencia.
+
+## Gerson Cifuentes
+
+que esta pendiente de la fase 7?
+
+## Claude
+
+En la Fase 7 ya está hecha la 7.1; quedan **4 tareas, unas 2.5 h**, y en el repositorio no hay avance de ninguna.
+
+| # | Tarea | Responsable | Apoyo | Horas | Depende de |
+|---|---|---|---|---|---|
+| 7.2 | Definir las 5 consultas agregadas, una por pregunta de negocio, con su cálculo y su fuente | Marcela | Ismael | 0.5 | — |
+| 7.3 | Construir la consulta con IA (Claude) que responde las 5 preguntas y muestra de qué consulta sale cada resultado | Ismael | Gerson | 1.25 | 7.2 |
+| 7.4 | Verificar las respuestas de la IA contra las consultas SQL y guardar la evidencia | **Gerson** | Marcela | 0.5 | 7.3 |
+| 7.E | Consolidar bitácora y evidencia de la Fase 7 | Mirna | Marcela | 0.25 | 7.4 |
+
+**La 7.2 bloquea a las demás.** Mucho de lo que necesita ya existe: las 5 preguntas se responden en el tablero, y las consultas SQL de verificación de las páginas 1 a 3 ya calculan esas cifras de forma independiente. Por ejemplo, la página 1 trae las desviaciones por sucursal y familia (pregunta 1) y las partidas a revisar (pregunta 4). La 3 trae lo que cambió con el incremental (pregunta 5). La 7.2 puede partir de ahí en lugar de escribir todo desde cero.
+
+**Tu parte (7.4):** depende de que la 7.3 de Ismael esté lista. Mientras tanto puedes apoyarlo en la 7.3, que es tu tarea como apoyo.
+
+## Gerson Cifuentes
+
+voy a tomar como responsable las tareas de la 7.2 a la 7.4
+
+## Claude
+
+Ya quedaste como responsable de la 7.2, 7.3 y 7.4 en la hoja de planificación.
+
+| Tarea | Antes | Ahora | Horas |
+|---|---|---|---|
+| 7.2 Las 5 consultas agregadas | Marcela (responsable), Ismael (apoyo) | **Gerson**; apoyo: Ismael y Marcela | 0.5 |
+| 7.3 Consulta con IA | Ismael (responsable), Gerson (apoyo) | **Gerson**; apoyo: Ismael | 1.25 |
+| 7.4 Verificar las respuestas de la IA | Gerson (responsable), Marcela (apoyo) | **Gerson**; apoyo: Marcela | 0.5 |
+
+**Cambios en la hoja:**
+- En tu pestaña agregué la fila de la 7.2 y cambié la 7.3 a responsable.
+- En las pestañas de Marcela (7.2) e Ismael (7.3) quedaron como apoyo, sin horas.
+- Anoté la reasignación con la fecha en las notas de cada fila.
+- En la 7.3 cambié el entregable a «Consulta con Claude sobre las consultas agregadas», según la decisión de la 7.1.
+
+**Resumen de horas** (se recalcula solo): tú pasas de 5.25 a 7 h, Marcela de 4 a 3.5 h e Ismael de 5.75 a 4.5 h. El total del equipo sigue en 28.75 h.
+
+Conviene avisarles a Marcela e Ismael del cambio, para que no empiecen las mismas tareas.
+
+## Gerson Cifuentes
+
+Sí, la 7.2
+
+## Claude
+
+Escribí las 5 consultas; las ejecuto contra el endpoint SQL con el script de calidad, que ya acepta otra carpeta.
+
+Las 5 consultas de la 7.2 corren contra el endpoint SQL en 26 s, y sus cifras coinciden con el tablero ya verificado. Cada una devuelve 35 filas como máximo, así que la IA lee solo resultados agregados.
+
+| # | Pregunta | Consulta | Respuesta corta |
+|---|---|---|---|
+| 1 | ¿Qué sucursales y conceptos explican las desviaciones? | `01_desviaciones_por_sucursal_y_concepto.sql` | Ninguna sucursal explica la desviación sola: todas superan su presupuesto entre 522 % y 683 %, y aportan de 8.2 % a 8.5 % cada una. Equipamiento es la familia que más aporta (12 %). |
+| 2 | ¿Cómo evoluciona el gasto mensual por región? | `02_gasto_mensual_por_region.sql` | Parejo entre las 4 regiones y más alto de octubre a diciembre. Noviembre 2026 es parcial (5 días) y se marca aparte. |
+| 3 | ¿Qué proveedores concentran el gasto? | `03_concentracion_de_proveedores.sql` | No hay concentración: los 10 mayores suman 0.57 %, y para llegar al 80 % del gasto hacen falta 1,575 de 2,000 proveedores. |
+| 4 | ¿Qué partidas revisar primero y por qué? | `04_partidas_a_revisar.sql` | Los artículos 0056, 0072, 0029, 0034 y 0093, con su razón en texto. |
+| 5 | ¿Qué cambió tras el incremental? | `05_cambio_tras_el_incremental.sql` | Un día del incremental gasta 4.7 veces un día normal, sobre todo por más documentos (de 1,160 a 4,904 por día). |
+
+**Detalles de diseño:**
+- **Pregunta 5:** separa los lotes con la marca de agua del lote inicial en `silver.etl_lote`, como pedía la matriz de requisitos, en lugar de una fecha escrita a mano.
+- **Pregunta 3:** da 1,575 proveedores para el 80 % y el tablero muestra 1,580. No es un error: la consulta cuenta proveedor por proveedor y la curva del tablero agrupa de 1 % en 1 %. Quedó anotado.
+- **Cómo se ejecutan:** con el script que ya teníamos, `ejecutar_calidad.ps1 -Carpeta consultas`.
+
+En [fabric/sql/consultas/LEEME.md](fabric/sql/consultas/LEEME.md) dejé, por pregunta, el cálculo, la fuente, la página del tablero y los resultados. También agregué una fila en la hoja de evidencia.
+
+## Gerson Cifuentes
+
+Sí, ambas
+
+## Claude
+
+Las consultas de la 7.2 ya están en GitHub, en `main` (`e403593`), y la 7.2 quedó marcada como hecha. El error de PowerShell que apareció es solo el aviso de progreso de git; el push terminó bien.
+
+- **Commit:** lleva las 5 consultas y el `LEEME.md` de `fabric/sql/consultas/`, junto con la fila nueva de la hoja de evidencia.
+- **Hoja de planificación:** la 7.2 está como Hecha en tu pestaña (responsable) y en las de Marcela e Ismael (apoyo).
+
+Lo siguiente es la 7.3: la consulta con IA, en la que Claude usa estas 5 consultas como herramientas y cita de cuál sale cada cifra.
+
+## Gerson Cifuentes
+
+Quiero continuar con la tarea 7.3
+
+## Claude
+
+Ya funciona la herramienta. Ahora escribo la skill del proyecto que le indica a Claude cómo responder con ella.
+
+Las 5 corridas funcionan (entre 1.7 y 4.1 s cada una). Redacto las respuestas tal como las da la skill, con su fuente, para la evidencia de la 7.3.
+
+La consulta con IA de la 7.3 ya funciona: Claude responde las 5 preguntas usando las consultas agregadas y cita de qué consulta sale cada cifra.
+
+**Las tres piezas:**
+
+| Pieza | Archivo | Qué hace |
+|---|---|---|
+| Herramienta | `scripts/consultar_ia.ps1 -Pregunta N` | Ejecuta la consulta de la pregunta en el endpoint SQL y devuelve JSON con el archivo de origen, la hora y los resultados. Es de solo lectura y rechaza resultados de más de 100 filas. |
+| Instrucciones para Claude | `.claude/skills/consulta-gastos/SKILL.md` | Skill del proyecto: Claude elige la pregunta, ejecuta la herramienta, responde solo con las cifras del JSON y cierra con la fuente. No escribe SQL nuevo contra el detalle ni responde de memoria. |
+| Consultas | `fabric/sql/consultas/` (7.2) | Les agregué el nombre a los resultados de las consultas 2 y 4, para que la fuente se pueda citar. |
+
+**Cómo se usa:** cualquiera del equipo, en Claude Code dentro del repo y con `az login` hecho, pregunta por ejemplo «¿dependemos de pocos proveedores?». La skill se activa sola, o se llama directo con `/consulta-gastos`.
+
+**Prueba:** hice las 5 preguntas con otras palabras («¿dónde nos estamos pasando del presupuesto?», «¿qué cambió con la última carga?», etc.). La skill eligió la consulta correcta en todas, y cada una tardó entre 1.7 y 4.1 s. Las respuestas, con sus tablas y su línea de fuente, están en [7.3-consulta-ia.md](evidence/resultados_pruebas/7.3-consulta-ia.md). El JSON de cada corrida quedó en `7.3-corridas/` para que la 7.4 las verifique contra SQL y el tablero.
+
+Agregué una fila en la hoja de evidencia.
+
+## Gerson Cifuentes
+
+Nos recomiendas hacer una aplicación, para poder usar esta skill, para tener un agente como se planteaba originalmente en la 7.1?
+
+## Claude
+
+No te lo recomiendo ahora. La skill ya es un agente que cumple lo que pide el reto, y el tiempo rinde más en otras tareas pendientes.
+
+**La skill ya es el agente.** El Data agent de Fabric habría hecho esto: recibir una pregunta en lenguaje natural, elegir una consulta, ejecutarla y responder con su origen. Eso hace hoy Claude con la skill y la herramienta, y el reto pide consultas con IA que muestren de dónde sale cada cifra, no una aplicación. Lo único que no tiene es una pantalla para alguien que no use Claude Code.
+
+**El «agente» que pide el reto es otro.** Es el de la Fase 8: supervisar las cargas (estado, duración y filas) y alertar ante un fallo. Está sin empezar (8.1 y 8.2), y de él depende tu 8.3. Se puede construir con el mismo patrón: una herramienta de solo lectura sobre `etl_lote`, `etl_ejecucion` y `dq_rechazos`, y una skill que diga a Claude cómo resumir y cuándo alertar.
+
+**Si de todos modos quieren una aplicación,** estas son las opciones, de menor a mayor esfuerzo:
+
+| Opción | Qué es | Esfuerzo | Contra |
+|---|---|---|---|
+| Servidor MCP con las 5 consultas como herramientas | Cualquiera con Claude Desktop lo conecta y pregunta | ~1 h | Cada persona necesita acceso de lectura al endpoint SQL y `az login` |
+| Panel «Pregúntale a Claude» en la Fabric App de la 6.2 | La app llama a la API de Claude con las 5 consultas como herramientas | 3–4 h | Requiere una clave de la API de Anthropic guardada de forma segura, costo por uso y tocar la app de Ismael; es la opción con más riesgo |
+
+La fecha de cierre del reto ya pasó (10 de diciembre). Por eso cerraría la 7.3 con la skill y pasaría a tu 7.4 y a la Fase 8. En la presentación se puede mostrar la consulta con IA en vivo desde Claude Code.
+
+## Gerson Cifuentes
+
+Sí, cerrar la 7.3
+
+## Claude
+
+La 7.3 quedó cerrada y subida a GitHub, en `main` (`6a7f30d`). El error de PowerShell que apareció es solo el aviso de progreso de git; el push terminó bien.
+
+- **Commit:** lleva la herramienta `scripts/consultar_ia.ps1`, la skill `.claude/skills/consulta-gastos/SKILL.md`, las consultas 2 y 4 con nombre en sus resultados, la evidencia con las 5 respuestas y los JSON de cada corrida, y la fila de la hoja de evidencia.
+- **Hoja de planificación:** la 7.3 está como Hecha en tu pestaña (responsable) y en la de Ismael (apoyo).
+
+Cualquiera del equipo que haga pull puede usar la skill en Claude Code con `/consulta-gastos`, o simplemente preguntando por el gasto o el presupuesto.
+
+## Gerson Cifuentes
+
+Sí, la 7.4
+
+## Claude
+
+Escribí el DAX equivalente de las 5 consultas. Ahora el script que compara SQL contra el modelo y revisa cada cifra citada en las respuestas.
+
+La verificación de la consulta con IA salió **sin diferencias**. Revisa dos cosas: que las consultas den lo mismo que el modelo del tablero, y que las cifras que escribió Claude sean las que leyó.
+
+**A. Consultas contra el modelo:** cada uno de los 10 resultados de las 5 consultas se comparó con un cálculo independiente hecho con las medidas del modelo publicado. Coinciden todos.
+
+**B. Lo que Claude escribió contra lo que leyó:** 43 de 43 cifras de las respuestas coinciden con la corrida que cada respuesta cita como fuente. Además, esas corridas siguen dando lo mismo que el SQL de hoy.
+
+**Lo que se corrigió en el camino:**
+- **Consulta 3:** la participación de cada proveedor se truncaba en el sexto decimal, por cómo T-SQL divide decimales. La corregí y repetí esa corrida; la respuesta no cambia.
+- **Un falso positivo de mi comprobación:** marcaba «508 pp» donde la respuesta dice «507 pp». La respuesta estaba bien (el valor es 507.45); la comprobación redondeaba dos veces. Ahora lee la cifra de la razón, que es la que citó Claude.
+
+**Para el tablero:** si alguien agrupa la tabla de partidas por artículo y familia a la vez, la prioridad se calcularía dentro de cada familia («de 12» en vez de «de 120»). Hoy la tabla agrupa solo por artículo, así que no pasa, pero conviene tenerlo en cuenta si se rediseña.
+
+**Prueba de control:** alteré a propósito una cifra de una corrida y otra del DAX. El script marcó FALLA con 39 diferencias, como debía, y después restauré los archivos.
+
+Dejé todo en [7.4-verificacion-consulta-ia.md](evidence/resultados_pruebas/7.4-verificacion-consulta-ia.md), con el script `verificar_consulta_ia.ps1` y una fila en la hoja de evidencia.
+
+## Gerson Cifuentes
+
+Sí, ambas
+
+## Claude
+
+La verificación de la 7.4 ya está en GitHub, en `main` (`6431d55`), y la tarea quedó como Hecha en la hoja. El error de PowerShell que apareció es solo el aviso de progreso de git; el push terminó bien.
+
+- **Commit:** lleva el script `verificar_consulta_ia.ps1`, el DAX equivalente (`consultas_ia.dax`), la corrección de la consulta 3 con su corrida repetida, la evidencia de la 7.3 y la 7.4, y la hoja de evidencia.
+- **Hoja de planificación:** la 7.4 está como Hecha en tu pestaña (responsable) y en la de Marcela (apoyo).
+
+Con esto cerraste tus cuatro tareas de la Fase 7 (7.1 a 7.4). De esa fase solo queda la 7.E, la consolidación de la bitácora, que es de Mirna. Tus siguientes tareas como responsable son de la Fase 8: la 8.3 (fallo controlado), que depende de que exista el agente de seguimiento de la 8.1 y la 8.2.
+
+## Gerson Cifuentes
+
+quiero tomar la responsabilidad de las tareas 8.1, 8.2 y 8.3
+
+## Claude
+
+Ya eres responsable de la 8.1, 8.2 y 8.3 en la hoja de planificación.
+
+| Tarea | Antes | Ahora | Horas |
+|---|---|---|---|
+| 8.1 Diseñar el agente de seguimiento | Marcela (responsable), Ismael (apoyo) | **Gerson**; apoyo: Ismael y Marcela | 0.5 |
+| 8.2 Construir el agente | Ismael (responsable), Gerson (apoyo) | **Gerson**; apoyo: Ismael | 1.25 |
+| 8.3 Fallo controlado y alerta (prueba 5) | Gerson (responsable), Ismael (apoyo) | Sin cambio | 0.75 |
+
+**Cambios en la hoja:**
+- En tu pestaña agregué la 8.1 y cambié la 8.2 a responsable.
+- Marcela (8.1) e Ismael (8.2) quedaron como apoyo, sin horas.
+- Anoté la reasignación con la fecha en las notas de cada fila.
+
+**Resumen de horas** (se recalcula solo): tú pasas de 7 a 8.75 h, con 6.25 h hechas. Marcela baja de 3.5 a 3 h e Ismael de 4.5 a 3.25 h. El total del equipo sigue en 28.75 h.
+
+Conviene avisarles a Marcela e Ismael del cambio. El agente se puede construir con el mismo patrón que la consulta con IA: una herramienta de solo lectura sobre `etl_lote`, `etl_ejecucion` y `dq_rechazos`, y una skill que le diga a Claude cómo resumir y cuándo alertar.
+
+## Gerson Cifuentes
+
+Sí, la 8.1
+
+## Claude
+
+Revisé las tablas de control, cómo registra fallos el notebook y lo que pide el reto. Redacto el diseño del agente.
+
+El diseño del agente de seguimiento (8.1) quedó en [agente-seguimiento.md](docs/arquitectura/agente-seguimiento.md). El agente es Claude con una herramienta de solo lectura y una skill, igual que la consulta con IA.
+
+**Cómo funciona:**
+- **La herramienta decide si hay alerta.** Aplica reglas fijas, así que la alerta no depende de cómo redacte la IA y se puede probar. Sale con código 1 si la alerta es crítica, por si después se quiere programar.
+- **Claude redacta el resumen y la acción sugerida.** Solo lee filas de control y conteos, nunca el detalle de los datos.
+
+**Qué lee:** `etl_lote`, `etl_ejecucion` y `dq_rechazos`, los conteos y la huella de gold, y `MANIFIESTO.json` para saber cuántas filas esperar de cada archivo.
+
+**Cuándo alerta:**
+
+| Nivel | Reglas |
+|---|---|
+| Crítica | R1 carga fallida (con su mensaje de error), R2 gold no cuadra con los lotes exitosos, R3 carga colgada más de 30 min |
+| Advertencia | R4 filas leídas ≠ cargadas + rechazadas, R5 distinto del manifiesto, R6 registros en cuarentena (en un lote de tipo `Prueba` es la «prueba fallida» que pide el reto) |
+| Información | R7 carga lenta (menos de un tercio de la velocidad habitual de su proceso) |
+
+**Qué resumen emite:** el estado general, las alertas con su causa y la acción sugerida, una tabla de cargas con duración y filas, la integridad de gold y la fuente.
+
+**Prueba 5 (8.3):** hará dos fallos controlados. Uno de calidad, inyectando un archivo de `03_pruebas_controladas`, debe disparar R6 sin tocar los 5,000,000 de filas válidas. El otro es una carga que se interrumpe a propósito y debe disparar R1. Para el primero dependemos de la carga de pruebas de la 8.4 de Antonio; si no está lista, la 8.3 inyecta el archivo por su cuenta y lo documenta.
+
+**Con los datos de hoy,** el agente respondería «OK con observaciones»: los 10 lotes y las 13 ejecuciones son exitosos, no hay rechazos, y R7 marcaría que el `MERGE` del incremental fue mucho más lento que la carga inicial.
+
+También agregué una fila en la hoja de evidencia.
+
+## Gerson Cifuentes
+
+Sí, ambas
+
+## Claude
+
+El diseño del agente ya está en GitHub, en `main` (`a4b2d43`), y la 8.1 quedó como Hecha en la hoja. El error de PowerShell que apareció es solo el aviso de progreso de git; el push terminó bien.
+
+- **Commit:** lleva `docs/arquitectura/agente-seguimiento.md` y la fila de la hoja de evidencia.
+- **Hoja de planificación:** la 8.1 está como Hecha en tu pestaña (responsable) y en las de Marcela e Ismael (apoyo).
+
+Sigue la 8.2: construir la herramienta `agente_cargas.ps1` con las 7 reglas y la skill `agente-cargas`. Con los datos de hoy, debería responder «OK con observaciones» por la lentitud del `MERGE` incremental.
+
+## Gerson Cifuentes
+
+Sí, la 8.2
+
+## Claude
+
+Las dos corridas funcionan; el código 1 al final viene de la foto simulada, como corresponde. Redacto los dos resúmenes como los emite la skill y la evidencia de la 8.2.
+
+El agente de seguimiento de la 8.2 ya funciona sobre Fabric. Con los datos reales responde «OK con observaciones», y con fallos simulados detecta los 7 tipos de alerta.
+
+**Piezas:**
+- **Herramienta (`scripts/agente_cargas.ps1`):** lee las tablas de control y los conteos de gold, compara con el manifiesto y aplica las reglas R1 a R7. Es de solo lectura, tarda unos 5 s y sale con código 1 si hay una alerta crítica.
+- **Skill (`/agente-cargas`):** Claude ejecuta la herramienta y redacta el resumen: estado general, alertas con causa y acción sugerida, tabla de cargas, integridad y fuente.
+
+**Con los datos reales:**
+- 10 lotes, todos exitosos.
+- Integridad intacta: 5,000,000 filas, igual que los lotes y el manifiesto, con la misma huella.
+- La única observación es R7: el `MERGE` del incremental procesó unas 2,330 filas por segundo, contra una mediana de 38,699.
+
+**Prueba de las reglas:** la herramienta puede evaluar una «foto» guardada de los datos (`-Datos`). Agregué fallos a una copia de la foto real:
+- un lote fallido;
+- 3 filas de más en gold;
+- una carga colgada;
+- un lote con filas que no cuadran;
+- un conteo distinto del manifiesto;
+- 3 registros en cuarentena de una prueba.
+
+Se dispararon las 7 reglas (4 críticas, 3 advertencias y 1 de información) y la salida fue código 1. No toqué Fabric para esta prueba.
+
+**Ajuste al diseño:** R7 ahora solo evalúa ejecuciones de 30 s o más. Sin ese mínimo marcaba como lentas las cargas a bronce de archivos chicos, que tardan casi todo en arranque. Actualicé el documento de la 8.1.
+
+Los dos resúmenes del agente, el real y el simulado, están en [8.2-agente-seguimiento.md](evidence/resultados_pruebas/8.2-agente-seguimiento.md). Las fotos y las salidas quedaron en `8.2-fotos/`, y agregué una fila en la hoja de evidencia.
+
+## Gerson Cifuentes
+
+Sí, ambas
+
+## Claude
+
+El agente de seguimiento ya está en GitHub, en `main` (`a73e68c`), y la 8.2 quedó como Hecha en la hoja. El error de PowerShell que apareció es solo el aviso de progreso de git; el push terminó bien.
+
+- **Commit:** lleva la herramienta `scripts/agente_cargas.ps1`, la skill `.claude/skills/agente-cargas/SKILL.md`, la evidencia con los dos resúmenes del agente, las fotos de prueba, el ajuste de R7 en el diseño y la hoja de evidencia.
+- **Hoja de planificación:** la 8.2 está como Hecha en tu pestaña (responsable) y en la de Ismael (apoyo).
+
+Te queda la 8.3, la prueba 5: provocar un fallo controlado real en Fabric y mostrar que el agente lo alerta sin tocar los 5,000,000 de filas válidas.
+
+## Gerson Cifuentes
+
+Sí, la 8.3
+
+## Claude
+
+Subí el archivo roto y creé el notebook `nb_carga_prueba` en Fabric. Ejecuto el primer fallo controlado: la prueba de calidad con `importe_inconsistente.csv`.
+
+Los dos fallos se comportaron como se esperaba. Confirmo además que bronce no cambió y que los controles de calidad 3.5 siguen pasando con los lotes de prueba nuevos.
+
+Los controles 3.5 vuelven a pasar sin fallas y las verificaciones del tablero siguen sin diferencias. Escribo la evidencia de la prueba 5.
+
+La prueba 5 quedó demostrada en Fabric: el agente alertó los dos fallos controlados y los datos válidos no cambiaron.
+
+| Fallo provocado | Qué pasó | Alerta del agente |
+|---|---|---|
+| **Prueba de calidad:** `importe_inconsistente.csv` inyectado como lote de prueba | La línea fue a cuarentena por `ImporteInconsistente`: el archivo trae total −1.00 y el cálculo da 556.80 | **R6** advertencia: «prueba fallida (esperada)» |
+| **Carga fallida:** un archivo sin la columna `cantidad` | El lote y la ejecución quedaron `Fallido` con el mensaje «faltan cantidad» | **R1** crítica; la herramienta salió con código 1 |
+
+Gold y bronce quedaron igual: `fact_gastos` mantiene 5,000,000 filas y la misma huella, y bronce sigue con 5,000,000 líneas.
+
+**Lo que tuve que hacer:**
+- **Notebook de pruebas aparte (`nb_carga_prueba`):** el notebook de carga normal habría escrito las filas de prueba en bronce, mezclándolas con los datos válidos, cosa que el reto prohíbe. El nuevo aplica las mismas reglas de calidad y manda a cuarentena lo que falla. Nunca escribe en bronce ni en gold, y al terminar comprueba que gold no cambió.
+- **Archivo roto aparte:** lo dejé en `Files/pruebas_agente/`, fuera de los archivos fuente del reto.
+- **Ajuste a un control de la 3.5 (de Antonio):** el control de `dq_rechazos` esperaba 0 registros y marcó FALLA por el registro de la prueba. Ahora cuenta solo los rechazos de lotes de datos válidos; los de prueba los vigila el agente con R6. Tras el ajuste, los controles 3.5 pasan sin fallas y las verificaciones del tablero siguen sin diferencias.
+
+**Para la 8.4 de Antonio:** el mismo notebook sirve para las cuatro pruebas controladas, una por vez, y `importe_inconsistente.csv` ya quedó probado. Conviene avisarle, junto con el cambio al control 3.5.
+
+El resumen del agente, los JSON de cada corrida y los tiempos están en [8.3-fallo-controlado.md](evidence/resultados_pruebas/8.3-fallo-controlado.md). También agregué una fila en la hoja de evidencia.
+
+## Gerson Cifuentes
+
+Sí, ambas
+
+## Claude
+
+La prueba 5 ya está en GitHub, en `main` (`bde57db`), y la 8.3 quedó como Hecha en la hoja. El error de PowerShell que apareció es solo el aviso de progreso de git; el push terminó bien.
+
+- **Commit:** lleva el notebook aislado `notebooks/carga_prueba.py`, la evidencia con los dos fallos y sus JSON, el archivo roto de prueba, el ajuste del control 20 de la 3.5 y la hoja de evidencia.
+- **Hoja de planificación:** la 8.3 está como Hecha en tu pestaña (responsable) y en la de Ismael (apoyo).
+
+Con esto terminaste todas tus tareas como responsable. Hay dos avisos pendientes para Antonio:
+- **Su 8.4:** puede usar `nb_carga_prueba` para las cuatro pruebas controladas, y `importe_inconsistente.csv` ya está probado.
+- **Su control 3.5:** cambió el control de `dq_rechazos`.
+
+Otros pendientes del equipo: la 8.4, la 8.5, la 8.7 y las consolidaciones de bitácora de las Fases 4 a 8.
+
+## Gerson Cifuentes
+
+pull
+
+## Claude
+
+El repositorio ya estaba al día en `7d53fff`, el último commit de Antonio, porque la sincronización automática lo trajo al reabrir la sesión. No hay cambios locales pendientes.
+
+Antonio terminó la **8.4**: ejecutó las cuatro pruebas controladas de error (duplicado, referencia inexistente, cantidad faltante e importe inconsistente). Según su commit, los cuatro casos quedaron en cuarentena, gold no cambió y el agente de seguimiento los alertó. La evidencia está en `evidence/resultados_pruebas/8.4-pruebas-controladas.md`, con la salida del agente en `8.4-archivos/`; además actualizó la bitácora y la hoja de evidencia.
+
+Con esto, de la Fase 8 quedan la 8.5 (documentación técnica final, de Marcela), la 8.7 (ensayo y demostración, de Mirna) y las consolidaciones de bitácora.
+
+## Gerson Cifuentes
+
+que esta pendiente?
+
+## Claude
+
+Según la hoja de planificación, al equipo le quedan unas **2.75 h**, sobre todo de documentación y cierre. Todas tus tareas como responsable están hechas.
+
+| # | Tarea | Responsable | Apoyo | Horas |
+|---|---|---|---|---|
+| 8.5 | Documentación técnica final: arquitectura, modelo, configuración, cargas, controles, consultas, agente, pasos para reproducir, limitaciones y mediciones | Marcela | **Gerson** | 1.0 |
+| 8.7 | Ensayo y demostración final en Teams | Mirna | Marcela | 0.5 |
+| 4.E a 8.E | Consolidar la bitácora y la evidencia de las Fases 4 a 8 | Mirna | Marcela | 1.25 |
+
+**Tu parte:** solo el apoyo en la 8.5. Puedes aportar la sección de cargas, controles, consultas con IA y agente; ya está escrita en la evidencia y en `docs/arquitectura/`, y basta con referenciarla.
+
+**Inconsistencias en la hoja:**
+- La 8.6 (propuesta y presentación final) está Hecha en la pestaña de Mirna, pero Pendiente en la de Antonio, que es apoyo.
+- La 3.E está Hecha en la pestaña de Mirna, pero En curso en la de Marcela.
+
+**Pendientes fuera de la hoja:**
+- **Tus prompts en la bitácora:** `prompts-gerson.md` llega hasta el 9 de diciembre (prompt 40). Faltan las verificaciones del tablero, la Fase 7 completa y la 8.1 a la 8.3. El historial `prompt-gerson.md` también es del 10 de diciembre.
+- **Avisos a Antonio:** que cambiaron 3 medidas suyas de la 5.8, que la tarjeta del año anterior sin filtro de año sigue mostrando una comparación sin sentido, y que cambió su control 3.5 de `dq_rechazos`.
+- **Del inicio del proyecto:** los prompts reales de Ismael (3.2 y 3.4) y de Antonio (3.5) en la bitácora, y la captura de la ejecución del DDL.
+
+## Gerson Cifuentes
+
+Sí, actualizar
+
+## Claude
+
+Escribo los prompts 41 a 64 en `prompts-gerson.md` y tus filas en la bitácora.
+
+Ahora regenero el historial completo de la sesión.
