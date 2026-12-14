@@ -4811,3 +4811,198 @@ Tus tareas de la hoja siguen completas: la 6.3 y la 8.4 están marcadas como hec
 ## Antonio
 
 actualiza mis prompts en prompt-tono.md
+
+## Claude
+
+Actualicé [evidence/prompt-tono.md](evidence/prompt-tono.md) con lo que hicimos desde la exportación anterior hasta tu mensaje de ahora. Sigue sin commit ni push, solo está guardado en el disco.
+
+**Qué agregué**
+- **Mensajes:** 15 tuyos y 15 respuestas de Claude, con el mismo formato: `## Antonio` con tu texto y `## Claude` con todo lo que escribí entre dos mensajes tuyos.
+- **Alcance:** la subida del historial anterior, los pulls, la 6.3 completa (cómo exponer la base de la app, el acceso directo, la página "Observaciones" y tu decisión de quitar las columnas de la tabla de partidas), la 8.4 con las cuatro pruebas controladas, la marca de ambas tareas en la hoja y este pedido.
+- **Tamaño:** el archivo pasó de 284 KB a 305 KB, con 228 mensajes tuyos y 226 míos en total.
+
+**Qué dejé fuera**, igual que antes: las llamadas a herramientas y sus resultados, mi razonamiento interno, los recordatorios del sistema, las capturas, y el comando `/model` con el que cambiaste de modelo.
+
+**Comprobaciones:** no hay contraseñas, tokens ni claves en lo agregado. La única coincidencia es una respuesta anterior que dice que no los hay. Tampoco hay caracteres dañados por la codificación.
+
+¿Lo subo a `main` con commit y push?
+
+## Antonio
+
+Sí, sube el archivo con commit y push
+
+## Claude
+
+Subí el historial actualizado a `main` con el commit `0048bbb`. El push salió bien y `main` quedó igual que `origin/main`.
+
+El commit solo contiene `evidence/prompt-tono.md`. El `pull --rebase` trajo un commit nuevo del equipo, `ef7509a`, que agrega la documentación técnica final (8.5) con la plantilla de Documentación de Proyecto, y no hubo conflictos.
+
+Siguen sin subir, a propósito, los dos cambios que guardó Desktop: la página activa y el redondeo de la posición de la tabla de partidas.
+
+## Antonio
+
+haz pull
+
+## Claude
+
+Hice el pull y ya estás al día con `origin/main`, sin conflictos. Bajó un commit nuevo de Ismael, que no toca nada tuyo.
+
+**Lo que llegó: Ismael, `1b6904f` ("Integración cotización y actualización de la app")**, 30 archivos, todos de la Fabric App de observaciones y de dos vistas SQL:
+- **Pantallas nuevas en la app:** un mapa de calor por sucursal y mes, una pantalla de prioridades, y una serie histórica dentro del detalle de cada desviación, cada una con sus pruebas.
+- **Dos vistas nuevas en el Lakehouse:** `02_vw_calor_sucursal_mes.sql` y `03_vw_prioridades.sql`, que la app lee con su conector.
+- **No toca** el modelo semántico, el reporte de Power BI ni la evidencia, así que tu tablero y la página "Observaciones" quedan igual.
+
+Siguen sin subir, a propósito, los dos cambios menores que guardó Desktop.
+
+## Antonio
+
+pull
+
+## Claude
+
+Hice el pull y no había nada nuevo: ya estabas al día con `origin/main`. El último commit sigue siendo `1b6904f`, el de Ismael con las pantallas nuevas de la app.
+
+Solo siguen sin subir, a propósito, los dos cambios menores que guardó Desktop.
+
+## Antonio
+
+instala la siguiente skill https://github.com/latent-spaces/brag
+
+## Claude
+
+Instalé la skill `brag` como plugin de Claude Code. Quedó activada, en la versión 0.6.0 y para tu usuario, así que está disponible en todos tus proyectos.
+
+**Qué revisé antes de instalarla**
+- **El repositorio:** `latent-spaces/brag` es público, con licencia MIT y unas 24 mil estrellas.
+- **El contenido:** son instrucciones de la skill, efectos de sonido, música y un script de Python que analiza los tiempos de la música. No encontré nada que actúe al instalar.
+
+**Qué hace**
+Convierte el proyecto en el que estás trabajando en un video corto de lanzamiento, de 15 a 25 segundos, para compartir. Lee el código del proyecto y escribe un guion. Después arma el video con una herramienta llamada Hyperframes y redacta un texto para acompañarlo.
+
+Incluye dos comandos: `/brag` y `/brag-slim`, una versión más ligera. Con el modelo que estás usando ahora, Opus 5.5, la skill pasa sola a `/brag-slim`, salvo que pidas la versión completa o la narración con `--voice`.
+
+**Cómo usarla:** escribe `/brag` en una sesión nueva o reiníciala, porque los plugins nuevos se cargan al arrancar. Admite opciones como `--tone polished`, `--format vertical` o `--no-music`.
+
+Al usarla, la skill descarga y ejecuta Hyperframes, que no venía en el repositorio y no revisé. Todavía no lo he corrido.
+
+## Antonio
+
+/brag crea un video corto (maximo 20 segundos) con finalidad comercial utiliza el motor hyper frames, crea la interfaz real de la fabric app y el tablero. Estos son los links
+
+fabric app:
+https://fast-dew-ed0e4cb832-westus.webapp.fabricapps.net/
+tablero:
+-busca el tablero en fabric en el workdspace: control de gastos
+
+Utiliza la extension de Claude en chrome
+
+## Claude
+
+Pediste el motor Hyperframes, así que uso el flujo completo de `/brag` y no `/brag-slim`, que es el que tocaría por defecto con Opus 5.5.
+
+I'll send HyperFrames a usage note, linked to your account if you're signed in; tell me if you'd rather skip it.
+
+Estoy recorriendo la app en Chrome para copiar su interfaz real; ya vi la pantalla de desviaciones. Ahora abro el detalle de una desviación, donde se registra la observación.
+
+Ya tengo la app: el tema oscuro de Solcomp, la tabla de desviaciones, el detalle con la historia de 35 meses y el formulario "Registrá una observación". Ahora abro el tablero publicado en Fabric.
+
+Ya revisé la app y el tablero en Chrome y tengo los colores y la fuente reales (Poppins, azul `#0A2240`, celeste `#00A7E0`). Ahora elijo la música y escribo el plan del video.
+
+Ya elegí la pista. Escribo el plan y el brief de composición.
+
+Ahora escribo el plan y el brief.
+
+Ahora escribo la composición: el archivo raíz y una escena por momento del video.
+
+Ya hice el gancho y la escena del tablero; sigo con la tabla de prioridad, la app y el cierre.
+
+Ahora el cierre.
+
+Los fotogramas se ven bien. Solo veo un detalle: en la cascada, los nombres de las familias quedan pegados entre sí ("EquipamientoMantenimientoAdministracion"). Los achico un poco y luego renderizo.
+
+La cascada ya se lee bien. Abro la vista previa y renderizo el video.
+
+El fotograma de portada se ve bien, pero la última línea de los KPIs queda pegada al borde inferior de la tarjeta. Lo corrijo, renderizo de nuevo y mido el audio.
+
+El audio quedó en −19.9 LUFS, algo bajo para redes, donde lo habitual es −16 a −14. Normalizo solo el audio, sin tocar el video.
+
+El video comercial está listo: 20 segundos en 1920×1080, en [brag-output/brag.mp4](brag-output/brag.mp4). Lo hice con Hyperframes y recrea las pantallas reales de la app y del tablero, que recorrí en Chrome.
+
+**Qué cuenta, escena por escena**
+1. **Gancho (0–3.5 s):** "464%" cuenta hacia arriba sobre el azul Solcomp, "del presupuesto ejecutado.", y luego "¿Dónde se fue el gasto?".
+2. **El tablero (3.5–9.2 s):** la página "Desviaciones del presupuesto" con sus cuatro indicadores (1.62bn, 349.29M, 464.25 % y 110 partidas) y la cascada, que sube familia por familia de 349M hasta 1,622M.
+3. **Qué revisar primero (9.2–12.2 s):** la tabla "Partidas a revisar primero" con su razón; se ilumina la partida #1, Concepto sintetico 0029.
+4. **La app (12.2–17.7 s):** esa misma partida abierta en la Fabric App (Q 320,412.18 contra Q 22,167.00). Se escribe una observación, el cursor hace clic en "Guardar observación" y aparece en el historial.
+5. **Cierre (17.7–20 s):** el logo de Solcomp, "Control de gastos y presupuesto" y "Microsoft Fabric · Power BI · Claude".
+
+Lleva música de fondo y algunos efectos donde pasa algo en pantalla: la cifra que aterriza, las teclas al escribir, el clic y una campana con el logo.
+
+**Lo que cambié a propósito**
+- **Observación y autor ficticios:** la observación del video es un texto de ejemplo, y el autor es `analista@empresa.com`. Así no aparece el correo real de Ismael. Tampoco se ve la URL de la app.
+- **Los datos de la tabla de prioridad son los de hoy:** después de la corrección de Gerson, la partida #1 "empeora 75 pp" y no 85.
+
+**Cómo lo comprobé**
+- La revisión de HyperFrames pasa sin errores, con el contraste de 84 textos verificado. Quedan algunos avisos de letra chica en la interfaz recreada, que copia el tamaño real de la app y del tablero.
+- Revisé el video por fotogramas.
+- Medí el sonido, pero no lo escuché: dejé el volumen en −15 LUFS, el nivel habitual para redes, sin picos que saturen.
+- No hice que el fondo reaccione a la música; lo dejé fijo para mantenerlo sobrio.
+
+La portada (`brag.jpg`) es el tablero con la cascada completa, y quedó como primer fotograma del video, así que es la miniatura que verán en redes. El texto para publicar está en [share-copy.txt](brag-output/share-copy.txt).
+
+Puedes seguir editándolo en la vista previa de HyperFrames, que dejé abierta en http://localhost:3002/#project/composition, o con Framey en la app de escritorio de HyperFrames. La carpeta `brag-output/` la excluí del repositorio, así que no se subirá con un commit.
+
+## Antonio
+
+Incluye en el video unos segundos de la fabric app, que en el inicio al dar click en un registro muestra el detalle y la historia y deja al final el ingreso de una observacion. Si tienes que ampliar el tiempo del video puedes hacerlo sin problema.
+
+## Claude
+
+Agrego la parte de la app: abrir el detalle desde la lista, la historia de 35 meses, y al final el registro de la observación. Primero traigo la serie mensual real de esa partida para dibujar la gráfica.
+
+Ya tengo la serie real: 35 meses de la Sucursal 10 para el artículo 0029, de enero 2024 a noviembre 2026. Genero la gráfica de historia con esos datos.
+
+Escribo la escena de la lista con el clic sobre el registro.
+
+Escribo la escena del detalle con la historia de 35 meses.
+
+La revisión pasa sin errores. Doy un poco más de tiempo a la observación guardada y al globo de la gráfica para que se alcancen a leer.
+
+En el eje vertical se cortaba la "Q" de "Q 400 mil". Achico esas etiquetas y renderizo el video.
+
+En la tarjeta "Desviación" del detalle, la pastilla roza el borde inferior. Le doy un poco más de alto y renderizo por última vez.
+
+Ya está la nueva versión del video, con más tiempo de la Fabric App: dura 28.7 s, antes 20, y sigue en [brag-output/brag.mp4](brag-output/brag.mp4).
+
+**Cómo queda la parte de la app (12.2–26.4 s)**
+1. **La lista (12.2–15.2 s):** la pantalla "Desviaciones" de la app, con sus pestañas, los filtros y los 5 primeros registros reales. El cursor llega al primero, Concepto sintetico 0029 de la Sucursal 10, y hace clic.
+2. **El detalle (15.2–20.2 s):** entra la pantalla del registro con sus tres tarjetas y la "Historia de 35 meses". La gráfica se dibuja de enero 2024 a noviembre 2026 con la serie real de esa partida, que traje del modelo publicado. Aparecen "Meses sobre presupuesto: 35 de 35", "Mayor exceso: Q 298,245.18 en 2026-10" y "Tendencia últimos 6 meses: sube", más el globo de oct 2026 y la marca de mes parcial.
+3. **La observación, al final (20.2–26.4 s):** la pantalla baja hasta "Registrá una observación", se escribe el texto, se hace clic en "Guardar observación" y aparece en el historial, arriba de la observación anterior.
+
+El paso de la tabla de prioridad a la app es continuo: la misma partida #1 del tablero es el registro que se abre en la app.
+
+**Datos:** las cifras y la gráfica son reales. Los autores de las dos observaciones son ficticios (`analista@empresa.com` y `planeacion@empresa.com`), para no mostrar correos del equipo. El texto de la observación anterior es el real.
+
+La revisión de HyperFrames pasa sin errores, revisé los fotogramas de cada escena nueva y corregí lo que encontré. El audio quedó en −14.8 LUFS sin picos: lo medí, no lo escuché.
+
+La portada sigue siendo el tablero con la cascada completa, y la tengo puesta como primer fotograma para la miniatura. La vista previa para seguir editando sigue en http://localhost:3002/#project/composition. La carpeta `brag-output/` sigue fuera del repositorio.
+
+## Antonio
+
+tengo alguna tarea pendiente
+
+## Claude
+
+No, en tu pestaña de la hoja de tareas ya no te queda nada pendiente: las 23 tareas están marcadas como **Hecha**.
+
+Las últimas que se cerraron:
+- **6.3** (observaciones en el tablero) y **8.4** (pruebas controladas): las marcamos nosotros.
+- **8.6** (propuesta, cotización y presentación finales): ya aparece como hecha. Ahí eras apoyo de Mirna.
+
+Lo único que queda fuera de la hoja, por si te sirve:
+- **Video comercial:** está en `brag-output/`, pero esa carpeta quedó excluida del repositorio. Si quieres que el equipo lo vea, hay que subirlo a otro lado o pedirme que lo agregue.
+- **Historial de prompts:** `evidence/prompt-tono.md` llega hasta la 8.4; no incluye el trabajo del video ni el de hoy.
+- **Cambios locales de Desktop:** la página activa del reporte y un redondeo en la posición de la tabla de partidas. Son menores y no vale la pena subirlos.
+
+## Antonio
+
+actualiza mis prompts en prompt-tono.md.
